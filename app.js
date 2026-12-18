@@ -1,14 +1,49 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const F=[
+const CATS=[
+['Figures','People in poses and gestures',[
 ['s0r1','The café regular','Seated, leaning in'],['s0r2','The last throw','Pétanque, one knee down'],['s0r3','Dancing in the rain','Kicked heel, closed umbrella'],['s0r4','Walking home','Back view, wicker basket'],
 ['s1r1','Eyes to the sky','Umbrella, mid-stride'],['s1r2','Lamppost swing','Leaning out, one hand'],['s1r3','The net mender','Seated on a crate'],['s1r4','Two under one umbrella','Walking away'],
 ['s2r1','Bench and newspaper','Legs crossed'],['s2r2','The flower seller','Stall and buckets'],['s2r3','Kite runner','Full stride'],['s2r4','Pouring the wine','Elbow on the table'],
 ['s3r1','Harbour rail','Hand shading eyes'],['s3r2','In the doorway','Pipe, foot against the wall'],['s3r3','Skipping','Rope in the air'],['s3r4','Up the steps','Basket on the back'],
-['s4r1','Cards at the café','Two old friends'],['s4r2','Washing line','Arms raised'],['s4r3','The cyclist','Baguette in the basket'],['s4r4','The dancer','Skirt flaring']];
+['s4r1','Cards at the café','Two old friends'],['s4r2','Washing line','Arms raised'],['s4r3','The cyclist','Baguette in the basket'],['s4r4','The dancer','Skirt flaring'],
+['l10r1','The waiter','Tray held high'],['l10r2','At the easel','Seen from behind'],['l10r3','Shopping bag','Walking stick, slightly bent'],['l10r4','The balloon','Child looking up']]],
+['Boats','Small boats and harbours',[
+['l11r1','Beached boat','Fisherman sitting on the side'],['l11r2','Dinghy','Leaning in the wind'],['l11r3','Rowing boat','Oars shipped, tied up'],['l11r4','Two at the quay','Small fishing boats'],
+['l12r1','Yacht','Three-quarter front'],['l12r2','Hauling rope','Fishing boat, man at the bow'],['l12r3','Upturned hull','Man sitting beside it'],['l12r4','Canopy boat','Moored in the harbour'],
+['l13r1','Two rowers','Side view'],['l13r2','Tall ship','Rigging at the harbour wall'],['l13r3','The slipway','Pushing a boat up'],['l13r4','Approaching the jetty','Small passenger boat']]],
+['Cars','Vintage cars and vehicles',[
+['l14r1','Cream city car','Cobbled street'],['l14r2','Open tourer','Side view'],['l14r3','Three-wheeled van','Delivery'],['l14r4','Little hatchback','Beside a white wall'],
+['l15r1','Hill-road bus','Vintage, side view'],['l15r2','Café taxi','Three-quarter view'],['l15r3','Estate car','Luggage on the roof'],['l15r4','Scooter','Rider and basket']]],
+['Madeira churches','Chapels, towers and facades',[
+['l16r1','White chapel','Red tiles, bell gable'],['l16r2','Baroque twin towers','Across the square'],['l16r3','Clock tower','Seen from a stepped street'],['l16r4','Roadside chapel','Wooden door and cross'],
+['l17r1','Pilgrimage steps','Church on the hill'],['l17r2','Palms and tower','Octagonal belfry'],['l17r3','Stone facade','Rose window and arch'],['l17r4','Cliff chapel','Cypress above the sea'],
+['l18r1','Arcaded porch','Village church'],['l18r2','Dome over rooftops','Slim bell tower'],['l18r3','Through the archway','White chapel'],['l18r4','End of the street','Cobbled approach']]],
+['Sea and sunsets','Skies, waves and light',[
+['l19r1','Low sun','Bands of cloud'],['l19r2','Breaking waves','Dark rocks'],['l19r3','Cumulus','Open ocean'],['l19r4','Sea stack','Evening spray'],
+['l20r1','Sea of clouds','Mountain viewpoint'],['l20r2','Storm and light','A shaft over the sea'],['l20r3','Pebble beach','Gentle waves'],['l20r4','Streaked sky','A tiny sail'],
+['l21r1','Headland at dusk','Crescent moon'],['l21r2','Cliff edge','Green terraces below'],['l21r3','Morning mist','A faint sun'],['l21r4','Boat silhouette','Low sun behind cloud']]],
+['Mountains','Ridges, valleys and slopes',[
+['l22r1','Volcanic ridge','Above the clouds'],['l22r2','Terraces','Banana plants, white houses'],['l22r3','Green valley','Water channel path'],['l22r4','Laurel forest','Mist between trees'],
+['l23r1','Zigzag path','Climbing a rugged peak'],['l23r2','Sea cliff','A tiny platform'],['l23r3','Eucalyptus hills','Rolling and tall'],['l23r4','Mountain village','Church tower on a slope'],
+['l24r1','Ridge walk','A lone walker'],['l24r2','Cloud over the pass','Rolling mist'],['l24r3','Waterfall','Green gorge'],['l24r4','Dark crags','Heather and rocks'],
+['l25r1','Vineyard terraces','A stone hut'],['l25r2','Peak at dusk','Warm light'],['l25r3','Layered ridges','Fading mist'],['l25r4','Stone steps','Between hydrangeas']]],
+['Trees','Trunks, crowns and plants',[
+['l26r1','Tall pine','Layered crown'],['l26r2','Laurel','Twisted trunk and roots'],['l26r3','Three palms','Different heights'],['l26r4','Jacaranda','In bloom'],
+['l27r1','Old olive','Hollow trunk'],['l27r2','Eucalyptus grove','Peeling bark'],['l27r3','Banana plant','Big leaves, hanging bunch'],['l27r4','Cypress pair','Beside a wall']]],
+['Iconic buildings','Houses, forts and landmarks',[
+['l28r1','Thatched A-frame','Santana style'],['l28r2','Waterfront fort','Ochre walls'],['l28r3','Market hall','Arches and fruit crates'],['l28r4','Cable car','Over the rooftops'],
+['l29r1','Lighthouse','On the cliff'],['l29r2','Pastel townhouse','Iron balcony'],['l29r3','Stone bridge','Over a narrow river'],['l29r4','Windmill','On a grassy hill'],
+['l30r1','Tiled house','Blue door'],['l30r2','Stair between houses','A flower pot'],['l30r3','Market square tower','With a clock'],['l30r4','Seafront pavilion','Low wall and lamp']]],
+['Everyday Funchal','Corners, doors and small life',[
+['l31r1','Café table','Coffee and pastry'],['l31r2','Painted door','Brass handle, stone step'],['l31r3','Shuttered window','Flower pot on the sill'],['l31r4','Bird of paradise','Bloom and leaves'],
+['l32r1','Hen','Pecking'],['l32r2','Cow','In the field'],['l32r3','Cat','On a doorstep'],['l32r4','Market stall','Striped awning'],
+['l33r1','Washing line','Between old houses'],['l33r2','Bougainvillea','Over a white wall'],['l33r3','Lamp and bench','Quiet corner'],['l33r4','Little harbour','Moored boats']]]
+];
+const F=[];CATS.forEach((c,ci)=>c[2].forEach(it=>F.push([it[0],it[1],it[2],ci])));
+const NF=F.length,PERM=i=>(i*37)%NF;
 const LV=['Study','Sketch','Gesture','Spark'];
 const LD=['Features, hatching, 3 or 4 washes.','No face. Light and shadow carry it.','Broken outline, a few structure lines, 2 washes.','About 12 to 15 lines and one wash.'];
-const CATS=[['Figures',25,'20 ready'],['Boats',10],['Cars',5],['Madeira churches',10],['Sea and sunsets',10],['Mountains',15],['Trees',5],['Iconic buildings',10],['Everyday Funchal',10]];
 const START=new Date(2026,11,18);
 const I={lock:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',brush:'<svg class="i" viewBox="0 0 24 24"><path d="M20 4L10 14M9 15c-2 0-3 1-3 3s-1 2-2 2c3 1 7 0 7-3 0-1-.7-2-2-2z"/></svg>'};
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
@@ -20,7 +55,7 @@ let tid=null,fid=null,img=new Image(),imgOK=false;
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const todayD=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const figFor=d=>{const n=Math.round((d-START)/864e5);return((n%F.length)+F.length)%F.length};
+const figFor=d=>{const n=Math.round((d-START)/864e5);return PERM(((n%NF)+NF)%NF)};
 function streak(){let d=todayD(),n=0;if(!done[dk(d)])d=addD(d,-1);while(done[dk(d)]){n++;d=addD(d,-1)}return n}
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -33,9 +68,8 @@ const B=[['First study',cnt>=1],['Three in a row',st>=3],['Ten figures',cnt>=10]
 return `<div class="scr"><div class="eyebrow">${longD(t)}</div><h1 class="big">Today's study</h1><p class="note" style="margin:0 0 14px">One exercise a day. Yesterday is open, tomorrow is not.</p>
 <div class="glass" style="padding:14px;max-width:560px"><img class="sheet" src="img/figs/${f[0]}-1.jpg" alt="${f[1]}"><div style="display:flex;justify-content:space-between;align-items:end;margin-top:12px;gap:10px"><div><h3 style="font-size:28px">${f[1]}</h3><span class="note">${f[2]}</span></div><button class="btn" data-act="day" data-o="0">${done[dk(t)]?'Again':'Begin'}</button></div></div>
 <div class="days" style="max-width:560px">${days}</div><div class="eyebrow" style="margin-bottom:8px">Streak ${st} ${st==1?'day':'days'} · Badges</div><div class="badges">${B}</div></div>`}
-function lib(){if(S.cat==null)return `<div class="scr"><h1 class="big">Library</h1><p class="note" style="margin:0">Works offline. More categories arrive in the library build.</p><div class="lib">${CATS.map((c,i)=>`<button class="cat" data-act="cat" data-i="${i}"><h3>${c[0]}</h3><span>${c[2]||c[1]+' planned'}</span></button>`).join('')}</div></div>`;
-const c=CATS[S.cat];if(S.cat==0)return `<div class="scr"><button class="back" data-act="cat" data-i="-1">Library</button><h1 class="big">Figures</h1><p class="note" style="margin:0 0 14px">${F.length} ready, 25 planned.</p><div class="lib figs">${F.map((f,i)=>`<button class="cat" data-act="open" data-fig="${i}" style="padding:10px"><img class="sheet" src="img/figs/${f[0]}-2.jpg" alt="${f[1]}" loading="lazy"><h3 style="font-size:19px;margin-top:8px">${f[1]}</h3><span>${f[2]}</span></button>`).join('')}</div></div>`;
-return `<div class="scr"><button class="back" data-act="cat" data-i="-1">Library</button><h1 class="big">${c[0]}</h1><p class="note">${c[1]} exercises planned, each at four levels. Not made yet.</p></div>`}
+function lib(){if(S.cat==null)return `<div class="scr"><h1 class="big">Library</h1><p class="note" style="margin:0">${NF} exercises, each at four levels. Works offline.</p><div class="lib">${CATS.map((c,i)=>`<button class="cat" data-act="cat" data-i="${i}"><h3>${c[0]}</h3><span>${c[2].length} exercises</span></button>`).join('')}</div></div>`;
+const c=CATS[S.cat];return `<div class="scr"><button class="back" data-act="cat" data-i="-1">Library</button><h1 class="big">${c[0]}</h1><p class="note" style="margin:0 0 14px">${c[1]}. ${c[2].length} exercises.</p><div class="lib figs">${F.map((f,i)=>f[3]==S.cat?`<button class="cat" data-act="open" data-fig="${i}" style="padding:10px"><img class="sheet" src="img/figs/${f[0]}-2.jpg" alt="${f[1]}" loading="lazy"><h3 style="font-size:19px;margin-top:8px">${f[1]}</h3><span>${f[2]}</span></button>`:'').join('')}</div></div>`}
 function ex(){const f=F[S.fig],lv=S.lv;
 return `<div class="scr exs"><button class="back" data-act="close">Back</button><h1 class="big" style="font-size:34px">${f[1]}</h1><div class="ex"><div><div class="stagebox ${S.hid&&!S.reveal?'hide':''}" id="sb"><img class="sheet" src="img/figs/${f[0]}-${lv+1}.jpg" alt="${f[1]}, ${LV[lv]}"></div>
 <p class="note" style="margin:10px 0 0"><b>${LV[lv]}.</b> ${LD[lv]}</p><button class="btn ghost" id="peek" style="margin-top:10px;${S.hid&&!S.reveal?'':'display:none'}">Hold to peek</button></div>
@@ -112,6 +146,6 @@ if(a=='file'&&t.files[0]){S.ph.src=URL.createObjectURL(t.files[0]);render()}
 if(a=='cw'||a=='ch'){S.ph[a]=+t.value;save('fw.ph',{...S.ph,src:null});draw()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.act=='blur'){S.ph.blur=+t.value;$('#bl').textContent=S.ph.blur;draw()}
 if(t.dataset.act=='cw'||t.dataset.act=='ch'){S.ph[t.dataset.act]=+t.value;draw()}});
-(function(){const h=location.hash.slice(1);if(h=='lib')S.scr='lib';else if(h=='libfig'){S.scr='lib';S.cat=0}else if(h=='photo')S.scr='photo';else if(h=='sample'){S.scr='photo';S.ph.src='img/figs/s2r3-1.jpg'}else if(h=='ex'){S.scr='ex';S.fig=3}})();
+(function(){const h=location.hash.slice(1);if(h=='lib')S.scr='lib';else if(h.startsWith('cat')){S.scr='lib';S.cat=+h.slice(3)}else if(h=='photo')S.scr='photo';else if(h=='sample'){S.scr='photo';S.ph.src='img/figs/s2r3-1.jpg'}else if(h=='ex'){S.scr='ex';S.fig=3}})();
 render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

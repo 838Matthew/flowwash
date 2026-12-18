@@ -1,0 +1,20 @@
+Valley at dawn|Mist|A valley filled with dawn mist.
+Peak reflection|Lake|A mountain reflected in a still lake.
+Lone house on a hill|Clouds|A single house on a green hill under big clouds.
+Terraces in rain|Grey|Terraced fields in soft rain.
+Coast from above|Cliffs|The coastline seen from a clifftop with surf below.
+Sea at night|Moonlight|Moonlight path on a dark sea.
+Clouds over the sea|Cumulus|Big cumulus clouds building over the sea.
+Sunset clouds|Pink|Pink clouds at sunset over a headland.
+Wave on rocks|Spray|A wave exploding into spray against rocks.
+Calm cove|Turquoise|A small calm cove with turquoise water.
+Forest stream|Mossy rocks|A stream running over mossy rocks in the forest.
+Tree in fog|Silhouette|A single tree fading in fog.
+Hill road with cows|Countryside|A country road with cows grazing beside it.
+Pine forest|Path|A path through a pine forest with light beams.
+Flower meadow|Wildflowers|A meadow of wildflowers with hills behind.
+Rocky headland|Lighthouse|A rocky headland with a tiny lighthouse.
+Beach with umbrellas|From above|A beach with rows of umbrellas seen from above.
+Sea pool at dusk|Lava|A lava rock sea pool at dusk.
+Storm over the mountains|Dark|Dark storm clouds over mountain peaks.
+Sunbeams through clouds|Valley|Sunbeams breaking through clouds over a valley.

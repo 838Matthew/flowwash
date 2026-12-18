@@ -1,0 +1,28 @@
+Espresso and pastry|Counter|An espresso cup and a custard tart on a counter.
+Breakfast table|Morning|A breakfast table with coffee, bread, butter and fruit.
+Croissant|Plate|A croissant on a small plate.
+Bread loaf|Board|A crusty round loaf on a bread board with a knife.
+Cheese board|Wine|A cheese board with grapes and a glass of wine.
+Olive bowl|Olives|A small bowl of olives with a toothpick.
+Wine and corkscrew|Table|A wine bottle, corkscrew and cork on a table.
+Teacup|China|A delicate china teacup on a saucer.
+Coffee pot|Moka|A stovetop moka pot.
+Water jug|Clay|A clay water jug with a cup.
+Café sign|Hanging|A hanging café sign on an iron bracket.
+Menu board|Chalkboard|A chalkboard menu on an easel.
+Laptop and notebook|Desk|A laptop with a notebook and pen beside it.
+Phone and keys|Table|A phone, keys and sunglasses on a table.
+Handbag|Leather|A leather handbag on a chair.
+Shoes by the door|Sandals|A pair of sandals by a door.
+Straw bag|Beach|A straw beach bag with a towel.
+Book on a chair|Open|An open book on a rattan chair.
+Candle|Lantern|A candle in a glass lantern.
+Plant pot|Succulent|A small succulent in a terracotta pot.
+Cactus|Pot|A cactus in a pot on a windowsill.
+Bicycle wheel|Close|A bicycle wheel and spokes.
+Old radio|Vintage|A vintage radio on a shelf.
+Typewriter|Old|An old typewriter.
+Alarm clock|Bell|An old wind-up alarm clock.
+Paintbrushes in a jar|Studio|Paintbrushes standing in a glass jar.
+Sketchbook stack|Desk|A stack of sketchbooks with a pencil.
+Easel|Studio|A wooden easel with a canvas.

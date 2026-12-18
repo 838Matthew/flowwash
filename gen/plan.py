@@ -12,7 +12,9 @@ CATS=[('mp','Madeira people','Fishermen, markets, cafés, festas and daily life'
 ('dr','Drills','Shapes, edges, values, hands and faces','gen','drills')]
 sheets=[]
 for cid,name,desc,kind,f in CATS:
+    import os
     rows=[l.strip().split('|') for l in open(f'subj/{f}.txt') if l.strip()]
+    if os.path.exists(f'subj/{f}2.txt'): rows+=[l.strip().split('|') for l in open(f'subj/{f}2.txt') if l.strip()]
     for s in range(len(rows)//4):
         rr=rows[s*4:s*4+4];sid=f'{cid}{s+1:02d}'
         sheets.append({'id':sid,'cat':cid,'kind':kind,'rows':[{'id':f'{sid}r{i+1}','t':r[0],'s':r[1],'d':r[2]} for i,r in enumerate(rr)],'prompt':build([r[2] for r in rr],kind)})

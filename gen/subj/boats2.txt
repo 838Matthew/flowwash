@@ -1,0 +1,20 @@
+Sailboat tacking|Turning|A sailboat turning through the wind, sails flapping.
+Sailboat under spinnaker|Downwind|A sailboat with a big coloured spinnaker.
+Sailboat at dusk|Moored|A sailboat moored at dusk with its mast light on.
+Small sailboat close|Cockpit|Close view of a small sailboat cockpit with tiller and ropes.
+Classic yacht|Wooden|A classic wooden yacht with varnished hull.
+Fishing boat with gulls|Returning|A fishing boat returning with gulls behind.
+Boat on mooring buoy|Bay|A small boat tied to a buoy in a calm bay.
+Boats on a beach|Pulled up|Several fishing boats pulled up on a pebble beach.
+Fishing boat from above|Deck|A fishing boat seen from above with nets on deck.
+Boat wake|Behind|The foaming wake behind a ferry.
+Harbour entrance|Lighthouses|A harbour entrance with two small lighthouses.
+Tall ship|Under sail|A tall ship with all sails set.
+Sailing dinghy race|Small boats|Several small dinghies racing.
+Kayaks on a beach|Colourful|Colourful kayaks lined up on a beach.
+Pedal boat|Swan|A swan pedal boat on a lake.
+Boatyard|Cranes|A boatyard with boats on stands and a crane.
+Anchor and chain|Bow|An anchor hanging at a boat's bow.
+Boat in a cave|Sea cave|A small boat entering a sea cave.
+Lifeboat|Orange|An orange lifeboat.
+Paper boat|Puddle|A paper boat floating in a puddle.

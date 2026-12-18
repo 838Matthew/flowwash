@@ -1,0 +1,16 @@
+Sphere|Light and shadow|A simple sphere with a highlight, core shadow and cast shadow.
+Cube|Two-point perspective|A cube in two-point perspective with a shadow side.
+Cylinder|Ellipses|A cylinder showing top and bottom ellipses with shading.
+Cone|Shadow|A cone with a cast shadow.
+Graded wash|Sky|A simple sky with a graded wash fading from blue to white.
+Wet in wet clouds|Sky|Soft clouds painted wet into wet.
+Hard and soft edges|Stones|Three pebbles, some edges sharp and some lost.
+Three values|Simple house|A simple house drawn with three clear values: light, mid and dark.
+Hands|Relaxed|A relaxed open hand.
+Hands|Holding a cup|A hand holding a cup.
+Face|Three-quarter|A simple face in three-quarter view, mainly planes.
+Feet|In shoes|A pair of feet in shoes, one stepping.
+Tree shapes|Simple|A tree simplified into a trunk and a big leaf mass.
+Figures in the distance|Tiny people|A few tiny distant figures as simple carrot shapes with heads.
+Reflections|Water|A post and its broken reflection in rippled water.
+Perspective street|One-point|A street in one-point perspective with buildings either side.

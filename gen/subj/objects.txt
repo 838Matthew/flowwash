@@ -1,0 +1,64 @@
+Rattan chair|Café|A rattan café chair with a curved back.
+Bentwood chair|Classic|A classic bentwood café chair.
+Round café table|Marble top|A round café table with a marble top and iron legs.
+Table for two|Coffee|A small café table with two cups of coffee and a sugar bowl.
+Laptop on a table|Terrace|An open laptop on a café table beside a coffee cup.
+Espresso cup|Saucer|A small espresso cup on a saucer with a spoon.
+Galão glass|Milky coffee|A tall glass of milky galão coffee.
+Mug|Steaming|A ceramic mug with steam rising.
+Teapot|Porcelain|A rounded porcelain teapot.
+Wine glass|Red wine|A stemmed glass half full of red wine.
+Madeira wine bottle|Old|A dusty bottle of Madeira wine.
+Poncha glass|Muddler|A short glass of poncha with a wooden caralhinho stirrer.
+Water bottle|Glass|A glass water bottle and tumbler.
+Beer bottle|Coral|A beer bottle with condensation beside a glass.
+Reading glasses|Folded|A pair of folded reading glasses on a newspaper.
+Sunglasses|On a table|A pair of sunglasses lying open on a table.
+Straw hat|Panama|A panama straw hat with a black band.
+Flat cap|On a chair|A tweed flat cap resting on a chair seat.
+Coat on a hook|Hanging|A coat hanging on a wall hook with a scarf.
+Umbrella|Leaning|A closed umbrella leaning against a wall.
+Bicycle|Leaning|An old bicycle with a basket leaning against a wall.
+Moped|Parked|A small moped parked on a stand.
+Vespa|Classic|A classic Vespa scooter.
+Sandwich|Prego|A prego steak sandwich in a roll on a plate.
+Baguette|Basket|Two baguettes in a wicker basket.
+Bolo do caco|Garlic butter|A round flatbread split with garlic butter on a board.
+Pastel de nata|Custard tart|Two custard tarts on a small plate.
+Fruit bowl|Tropical|A bowl of passion fruit, bananas and custard apples.
+Bunch of bananas|Small|A bunch of small Madeiran bananas.
+Lemons|Bowl|Lemons in a blue ceramic bowl.
+Fish on a plate|Espada|A grilled fish fillet with banana on a plate.
+Espetada skewer|Hanging|A tall espetada skewer hanging from a stand over a plate.
+Wicker basket|Handle|A wicker basket with a handle.
+Wicker chair|Camacha|An armchair woven from wicker.
+Flower pot|Geraniums|A terracotta pot of red geraniums.
+Watering can|Zinc|An old zinc watering can.
+Vase of flowers|Strelitzia|A glass vase with bird of paradise flowers.
+Book and coffee|Still life|An open book beside a coffee cup.
+Newspaper|Folded|A folded newspaper on a bench.
+Camera|Vintage|A vintage film camera.
+Sketchbook and pen|Open|An open sketchbook with a pen lying across it.
+Paint box|Watercolour|An open watercolour paint box with a brush.
+Kettle|Stove|A kettle on a gas stove.
+Saucepan|Copper|A copper saucepan.
+Clay pot|Cooking|A clay cooking pot with a lid.
+Wine barrel|Oak|An oak wine barrel on its side.
+Lantern|Hanging|An old iron lantern hanging from a bracket.
+Oil lamp|Table|An old oil lamp on a table.
+Key|Old iron|A big old iron key on a table.
+Door knocker|Hand|A brass hand-shaped door knocker on a door.
+Shoes|Pair|A pair of leather shoes.
+Boots|Wellies|A pair of rubber boots by a door.
+Suitcase|Vintage|A vintage leather suitcase with straps.
+Backpack|Hiking|A hiking backpack leaning on a rock.
+Walking boots|Muddy|A pair of muddy walking boots.
+Deckchair|Striped|A striped deckchair.
+Beach umbrella|Sand|A beach umbrella planted in the sand.
+Towel and sandals|Beach|A rolled towel and sandals on a rock.
+Fishing rod|Bucket|A fishing rod and a bucket on a harbour wall.
+Lobster pot|Rope|A lobster pot with coiled rope.
+Anchor|Rusty|A rusty anchor on a quay.
+Oars|Crossed|Two wooden oars lying on the ground.
+Life ring|Wall|A life ring hanging on a wall.
+Bollard|Rope|A mooring bollard with a rope looped over it.

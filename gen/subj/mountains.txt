@@ -1,0 +1,64 @@
+Pico do Arieiro|Above the clouds|Jagged volcanic peaks rising above a sea of clouds.
+Pico Ruivo|Summit path|A narrow path climbing along a ridge to a rocky summit.
+Ridge trail|Stairs|Stone steps cut into a knife-edge ridge between peaks.
+Cloud sea|Sunrise|The sun rising over a sea of clouds with peaks poking through.
+Fanal|Old laurel trees|Ancient twisted til trees in mist on a green plateau.
+Paul da Serra|Plateau|A wide flat moorland plateau with a lonely road.
+Encumeada|Valley view|A deep green valley seen from a high pass.
+Curral valley|Cliffs|Sheer valley walls dropping to a village far below.
+Rocky pinnacle|Basalt|A tall basalt pinnacle against the sky.
+Eagle rock|Penha d'Águia|A huge flat-topped rock rising from the sea beside a village.
+Ponta de São Lourenço|Red cliffs|A thin headland of red and ochre cliffs reaching into the sea.
+Sea cliffs|North coast|Tall green cliffs plunging into the sea with waterfalls.
+Seixal beach|Black sand|A black sand beach under steep green cliffs.
+Sea stacks|Ribeira da Janela|Tall sea stacks standing off a rocky shore.
+Waves on lava|Porto Moniz|Waves crashing on black lava rocks.
+Rolling surf|Beach|A breaking wave curling over, foam spilling.
+Calm sea|Morning|A flat calm sea with a distant headland.
+Sunset over the sea|Ponta do Sol|The sun setting into the sea with glowing clouds.
+Stormy sky|Coast|Dark storm clouds over the sea with a beam of light.
+Rainbow|Valley|A rainbow over a green valley.
+Mist in the forest|Laurisilva|Tall trees fading into mist on a forest slope.
+Mossy trunk|Forest|A huge mossy tree trunk with ferns at its base.
+Tree ferns|Ravine|Tree ferns in a damp ravine.
+Eucalyptus grove|Hillside|Tall pale eucalyptus trees on a hillside.
+Dragon tree|Old|A Dracaena dragon tree with its umbrella crown.
+Pine on a ridge|Wind-bent|A single wind-bent pine on a ridge.
+Agapanthus path|Blue flowers|A path lined with blue agapanthus flowers.
+Hydrangea hedge|Road|A country road lined with blue hydrangeas.
+Terraced valley|Farms|A valley with stepped green terraces and scattered houses.
+Village in the hills|Church|A white village church among green hills.
+Mountain lake|Lagoa|A small lake among trees with reflections.
+Waterfall pool|Swimming|A waterfall pouring into a clear rock pool.
+Levada by the cliff|Railing|A levada path cut into a vertical cliff with a thin railing.
+Levada in sun|Wide view|A levada path with a sweeping view of the coast below.
+Mountain road|Hairpins|Hairpin bends climbing a steep mountainside.
+Viewpoint|Eira do Serrado|A stone viewpoint wall over a deep valley.
+Clouds rolling|Over a ridge|Clouds pouring over a mountain ridge like a waterfall.
+Peak at dusk|Silhouette|Mountain peaks in layered silhouette at dusk.
+Snow on peaks|Rare winter|A light dusting of snow on the highest peaks.
+Lava cave|Entrance|The dark mouth of a lava cave in a rock face.
+Sea arch|Rock|A natural rock arch in the sea.
+Coastal path|Clifftop|A path along a clifftop with the sea below.
+Fishing village from above|Bay|A small fishing village seen from above, wrapped around a bay.
+Harbour at dusk|Lights|A small harbour with boats and the first lights at dusk.
+Moonrise|Over the sea|The moon rising over a calm sea.
+Clouds over Funchal|Bay|Clouds clinging to the hills above Funchal bay.
+Desertas islands|On the horizon|Long flat islands on the horizon across the sea.
+Porto Santo beach|Golden sand|A long golden sand beach with gentle waves.
+Rock pool|Low tide|A rock pool with seaweed and reflections.
+Pebble beach|Smooth stones|A beach of large smooth grey pebbles at the water's edge.
+Breakwater|Waves|Waves breaking against tetrapod blocks of a breakwater.
+Old tree on a hill|Lone|A lone old chestnut tree on a hilltop.
+Chestnut wood|Autumn|Chestnut trees in autumn colour.
+Cherry blossom|Jardim da Serra|Cherry trees in blossom on a hillside.
+Palm silhouettes|Sunset|Three palm trees in silhouette against a sunset.
+Banana leaves|Close|Big torn banana leaves in sunlight.
+Strelitzia|Bird of paradise|A clump of bird of paradise flowers.
+Aloe in bloom|Red spikes|Tall red flower spikes of aloes on a rocky slope.
+Pride of Madeira|Purple|Tall purple flower spikes of pride of Madeira.
+Cliff with village|Arco|Houses clinging to a ridge between two valleys.
+Hikers on a ridge|Small figures|Tiny hikers walking along a dramatic mountain ridge.
+Road through the clouds|Mist|A mountain road vanishing into mist.
+Stone wall terraces|Close|Dry stone terrace walls stepping up a slope.
+Sea fog|Coast|Low sea fog rolling along the coastline.

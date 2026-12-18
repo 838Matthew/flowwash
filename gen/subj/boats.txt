@@ -1,0 +1,40 @@
+Sailboat side view|Heeling|A small sailing yacht heeling in the wind, seen from the side.
+Sailboat from behind|Stern|A sailboat seen from behind, sails full.
+Sailboat bow on|Coming towards|A sailboat heading towards the viewer, sails taut.
+Sailboat at anchor|Sails down|A sailboat at anchor with sails furled.
+Two sailboats|Racing|Two small sailboats racing side by side.
+Dinghy|Beached|A small sailing dinghy pulled up on a beach.
+Catamaran|Cruising|A catamaran with a big white sail.
+Old schooner|Santa Maria replica|A replica of an old wooden sailing ship with square sails.
+Fishing boat|Câmara de Lobos|A small wooden Madeiran fishing boat painted blue, red and yellow.
+Fishing boat bow|Eye|A colourful fishing boat bow on a slipway.
+Fishing boat at sea|Small|A small fishing boat out at sea with a man at the stern.
+Boats in a row|Slipway|Three colourful fishing boats in a row on a slipway.
+Upturned boat|Beach|An upturned rowing boat on a pebble beach.
+Rowing boat|Moored|A small rowing boat moored with a rope.
+Rowing boat with oars|Afloat|A rowing boat with oars resting in the rowlocks.
+Tuna boat|Harbour|A larger fishing boat with a cabin and outriggers.
+Cruise ship|Arriving|A large cruise ship arriving in a bay.
+Cruise ship|Docked|A cruise ship moored at a quay, seen from the side.
+Cruise ship bow|Close|The tall bow of a cruise ship towering above the quay.
+Ferry|Lobo Marinho|A white passenger ferry at sea.
+Container ship|Horizon|A container ship on the horizon.
+Tugboat|Pushing|A tugboat with a big fender at its bow.
+Pilot boat|Fast|A small pilot boat speeding.
+Speedboat|Wake|A speedboat leaving a white wake.
+Kayak|Paddling|A sea kayak with a paddler.
+Paddleboard|Calm|A paddleboarder on calm water.
+Yacht marina|Masts|Yachts moored stern-to in a marina.
+Motor yacht|Sleek|A sleek white motor yacht.
+Whale watching boat|Passengers|A boat with passengers looking at the sea.
+Boat on a trailer|Car park|A small boat on a trailer.
+Boat being painted|Dry dock|A fishing boat propped up on blocks being painted.
+Boat reflection|Still water|A small boat with its reflection on still water.
+Lighthouse and boat|Harbour mouth|A sailboat passing a harbour lighthouse.
+Sailing at sunset|Silhouette|A sailboat silhouetted at sunset.
+Boat in a storm|Waves|A small boat climbing a big wave.
+Boat hull|Wooden ribs|The wooden ribs of an unfinished boat.
+Old wreck|Beach|The remains of an old boat on a beach.
+Gondola style|Funchal marina|A colourful tourist boat in the marina.
+Canoe|Beached|A red canoe on the sand.
+Sailboat in harbour|Cherbourg|A sailboat moored in a harbour with old houses behind.

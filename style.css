@@ -156,6 +156,21 @@ h2.sub{font-size:24px;margin:30px 0 4px;letter-spacing:-.03em}
 .pair figcaption{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:8px}
 canvas.pan{touch-action:none;cursor:grab}
 
+/* squint, actual size, freeze */
+#sb img{transition:opacity 1s var(--ease),filter .45s var(--ease)}
+#sb.sq img{filter:blur(9px) contrast(1.15) saturate(.85)!important;opacity:1!important}
+.day.frz{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--mute)}
+.day.frz::after{content:"freeze";display:block;font:600 9px var(--sans);letter-spacing:.04em;text-transform:uppercase;margin-top:2px;color:#64d2ff}
+.fsw.act{display:flex;align-items:center;justify-content:center;overflow:visible}
+.paperA{flex:none;background:#f6f5f1;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,.6);position:relative}
+.paperA::before{content:"";position:absolute;inset:0;border:var(--tape,52px) solid rgba(222,205,160,.55);pointer-events:none}
+.actimg{position:relative;flex:none}.actimg img{width:100%;height:100%;object-fit:cover;display:block}
+.actnote{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 70px);padding:8px 16px;border-radius:980px;font-size:13px;color:#d1d1d6;white-space:nowrap;transition:opacity .5s}
+.linkb{border:0;background:none;color:#64d2ff;font:600 13px var(--sans);cursor:pointer;padding:0}
+.calib{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:22px;border-radius:22px;text-align:center;color:#f2f2ef;max-width:calc(100% - 24px);z-index:3}
+.calib .ruler{height:14px;margin:0 auto 12px;background:repeating-linear-gradient(to right,#f2f2ef 0 1.5px,transparent 1.5px 10%),#3a3a3e;border-radius:3px}
+.calib p{font-size:14px;color:#d1d1d6;margin:0 0 12px}
+.fs.bare .actnote{opacity:0}
 /* you */
 .ystats{grid-template-columns:repeat(2,1fr);margin-top:18px}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin-top:10px;max-width:100%;overflow-x:auto;justify-content:start}

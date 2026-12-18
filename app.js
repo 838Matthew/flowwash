@@ -28,7 +28,10 @@ const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const todayD=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const figFor=d=>{const n=Math.round((d-START)/864e5);return PERM(((n%NF)+NF)%NF)};
-function streak(){let d=todayD(),n=0;if(!done[dk(d)])d=addD(d,-1);while(done[dk(d)]){n++;d=addD(d,-1)}return n}
+const wkKey=d=>dk(addD(d,-((d.getDay()+6)%7)));
+let FROZEN=new Set();
+function streak(){let d=todayD(),n=0;const used=new Set();FROZEN=new Set();if(!done[dk(d)])d=addD(d,-1);
+for(let g=0;g<800;g++){const k=dk(d);if(done[k]){n++;d=addD(d,-1);continue}const w=wkKey(d),prev=addD(d,-1);if(n==0||used.has(w)||!done[dk(prev)])break;used.add(w);FROZEN.add(k);d=prev}return n}
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const longD=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
@@ -100,7 +103,7 @@ const nDone=()=>Object.keys(course).length;
 
 /* ---------- Screens ---------- */
 function today(){const t=todayD(),fi=figFor(t),f=F[fi],st=streak(),cnt=Object.keys(drawn).length,nl=nextL(),lv=S.lv;
-const days=[-3,-2,-1,0,1,2,3].map(o=>{const d=addD(t,o),k=dk(d),cls=o==0?'now':o>0?'lock':done[k]?'done':'';
+const days=[-3,-2,-1,0,1,2,3].map(o=>{const d=addD(t,o),k=dk(d),cls=o==0?'now':o>0?'lock':done[k]?'done':FROZEN.has(k)?'frz':'';
 return `<button class="day ${cls}" ${o>0?'disabled':''} data-act="day" data-o="${o}" aria-label="${DN[d.getDay()]} ${d.getDate()}${o>0?', locked':''}">${DN[d.getDay()]}<b>${d.getDate()}</b></button>`}).join('');
 const B=[['First drawing',cnt>=1],['Three in a row',st>=3],['Ten drawings',cnt>=10],['Week one',nDone()>=7],['Seven days',st>=7],['Fifty drawings',cnt>=50],['Course done',nDone()>=30]].map(b=>`<div class="badge ${b[1]?'':'off'}">${b[1]?I.brush:I.lock}${b[0]}</div>`).join('');
 const nlC=nl<0?`<div class="card more"><div><div class="eyebrow">Course</div><h3>All 30 days done</h3><span class="note">Start again at a looser level.</span></div><button class="btn ghost sm" data-act="scr" data-i="learn">Learn</button></div>`
@@ -158,7 +161,8 @@ return `<div class="scr exs"><div class="exhead"><button class="back" data-act="
 <button class="fsbtn" data-act="fs" aria-label="Full screen">${I.expand}</button>
 ${S.sprint?`<div class="sprint"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}</div>
 ${nav?`<div class="nav"><button class="btn ghost" data-act="prev" aria-label="Previous drawing">‹ Previous</button><button class="btn" data-act="next" aria-label="Next drawing">Next ›</button></div>`:''}
-<button class="btn ghost full" id="peek" style="margin-top:10px;${S.hid&&!S.reveal?'':'display:none'}">Hold to peek</button></div>
+<button class="btn ghost full" id="peek" style="margin-top:10px;${S.hid&&!S.reveal?'':'display:none'}">Hold to peek</button>
+<button class="btn ghost full sqb" style="margin-top:10px">Hold to squint</button></div>
 <div class="exR"><div class="eyebrow">${CATS[f[3]][1]}</div><h1 class="big exT">${esc(f[1])}</h1><p class="note" style="margin:4px 0 16px">${esc(f[2])}</p>
 ${S.lvSeq?'':seg('lv',LV.map((l,i)=>[i,l]),lv,'lv','wide')}
 <p class="note" style="margin:10px 0 16px"><b style="color:var(--ink)">${LV[lv]}.</b> ${LD[lv]}</p>
@@ -221,11 +225,12 @@ async function persist(){try{if(navigator.storage&&navigator.storage.persist){co
 
 /* ---------- Full screen drawing ---------- */
 function fs(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;const hid=S.hid&&!S.reveal;
-return `<div class="fs ${S.bare?'bare':''}"><div class="fsimg ${hid?'hide':''}" id="sb"><div class="fsw" id="fsw"><img class="${sl}" id="fsi" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">${S.grid?'<div class="g3" id="g3"></div>':''}</div></div>
-<div class="fstop glass"><button class="back" data-act="fsx">‹ Exit</button><button class="chip fst" data-act="gridt" aria-pressed="${!!S.grid}">Thirds</button><span class="count">${esc(f[1])}${n>1?` · ${S.pos+1} of ${n}`:''}</span>${!S.sprint&&S.tm?`<button class="chip fst" data-act="go"><span id="tmv">${fmt(S.run?S.left:S.tm*60)}</span> ${S.run?'■':'▶'}</button>`:''}</div>
+return `<div class="fs ${S.bare?'bare':''}"><div class="fsimg ${hid?'hide':''}" id="sb"><div class="fsw ${S.actual?'act':''}" id="fsw">${S.actual?actBox(f,lv,sl):`<img class="${sl}" id="fsi" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">${S.grid?'<div class="g3" id="g3"></div>':''}`}</div></div>
+<div class="fstop glass"><button class="back" data-act="fsx">‹ Exit</button><button class="chip fst" data-act="gridt" aria-pressed="${!!S.grid}">Thirds</button><button class="chip fst" data-act="actt" aria-pressed="${!!S.actual}">Actual size</button><button class="chip fst sqb">Squint</button><span class="count">${esc(f[1])}${n>1?` · ${S.pos+1} of ${n}`:''}</span>${!S.sprint&&S.tm?`<button class="chip fst" data-act="go"><span id="tmv">${fmt(S.run?S.left:S.tm*60)}</span> ${S.run?'■':'▶'}</button>`:''}</div>
 ${S.sprint?`<div class="sprint fsspr"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}
 ${n>1?`<button class="fsnav l glass" data-act="prev" aria-label="Previous">‹</button><button class="fsnav r glass" data-act="next" aria-label="Next">›</button>`:''}
 <div class="fsbot">${S.lvSeq?`<span class="glass fslab">${LV[lv]}</span>`:`<div class="glass fsseg">${seg('fslv',LV.map((l,i)=>[i,l]),lv,'lv')}</div>`}${hid||S.flash?`<button class="btn ghost sm glass" id="peek" style="${hid?'':'display:none'}">Hold to peek</button>`:''}</div>
+${S.actual?`<div class="actnote glass">${(()=>{const d=actDims();return `Actual size on ${+d.w.toFixed(1)} × ${+d.h.toFixed(1)} cm paper, 1 cm tape border`})()} · <button class="linkb" data-act="calo">Calibrate</button></div>`:''}${S.cal?calib():''}
 <p class="fshint"><span class="rot">Turn your phone sideways for a bigger view. </span>Tap to hide the controls. Double-tap or pinch to zoom.</p></div>`}
 function wireFs(){const box=$('#sb'),im=$('#fsw'),pic=$('#fsi');placeGrid();if(pic&&!pic.complete)pic.onload=placeGrid;if(!box||!im)return;const v={s:1,x:0,y:0};const pts=new Map();let d0=0,s0=1,m0=null,moved=false,t0=0,lastTap=0,tapT=0,sx=0,sy=0;
 const apply=()=>{im.style.transform=v.s==1?'':`translate(${v.x}px,${v.y}px) scale(${v.s})`};
@@ -243,7 +248,11 @@ const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size)return;d0=0;im.style
  else if(v.s==1&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3&&S.seq.length>1)step(dx<0?1:-1,!!S.sprint)};
 ['pointerup','pointercancel'].forEach(t=>box.addEventListener(t,up));
 box.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,v.s*Math.exp(-e.deltaY/300))},{passive:false})}
-function placeGrid(){const g=$('.fs #g3'),box=$('#sb'),pic=$('#fsi');if(!g||!box)return;const W=box.clientWidth,H=box.clientHeight,r=pic&&pic.naturalWidth?pic.naturalWidth/pic.naturalHeight:4/3;let w,h;if(W/H>r){h=H;w=H*r}else{w=W;h=W/r}Object.assign(g.style,{left:(W-w)/2+'px',top:(H-h)/2+'px',width:w+'px',height:h+'px'})}
+const pxcm=()=>load('fw.pxcm',Math.min(screen.width,screen.height)>=700?52:60);
+function actDims(){let [w,h]=paperDims();if(S.ph.paper!='C'&&S.ph.paper!='S'&&h>w)[w,h]=[h,w];const iw=Math.max(1,w-2),ih=Math.max(1,h-2);let a=iw,b=iw*3/4;if(b>ih){b=ih;a=ih*4/3}return{w,h,a,b}}
+function actBox(f,lv,sl){const d=actDims(),k=pxcm();return `<div class="paperA" style="width:${d.w*k}px;height:${d.h*k}px;--tape:${k}px"><div class="actimg" style="width:${d.a*k}px;height:${d.b*k}px"><img class="${sl}" id="fsi" src="${IMG(f,lv)}" alt="${esc(f[1])}" draggable="false">${S.grid?'<div class="g3" style="inset:0"></div>':''}</div></div>`}
+function calib(){const k=pxcm();return `<div class="calib glass"><div class="ruler" style="width:${10*k}px"></div><p>This bar should be exactly 10 cm. Hold a ruler to the screen and adjust.</p><div class="row" style="justify-content:center"><button class="chip" data-act="cal" data-i="-1">Smaller</button><button class="chip" data-act="cal" data-i="1">Bigger</button><button class="chip" data-act="calx">Done</button></div></div>`}
+function placeGrid(){if(S.actual)return;const g=$('.fs #g3'),box=$('#sb'),pic=$('#fsi');if(!g||!box)return;const W=box.clientWidth,H=box.clientHeight,r=pic&&pic.naturalWidth?pic.naturalWidth/pic.naturalHeight:4/3;let w,h;if(W/H>r){h=H;w=H*r}else{w=W;h=W/r}Object.assign(g.style,{left:(W-w)/2+'px',top:(H-h)/2+'px',width:w+'px',height:h+'px'})}
 function fsEnter(){S.full=true;S.bare=false;const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)}catch(e){}render()}
 function fsExit(){S.full=false;try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}render()}
 
@@ -377,6 +386,7 @@ if(S.scr=='lib'&&S.cat==null){offline();fillMine()}
 if(S.scr=='you'){fillMine();persist()}
 if(S.scr=='cmp')wireCmp();
 if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const pre=new Image();pre.src=IMG(F[nx],S.lvSeq?S.lvSeq[(S.pos+1)%S.seq.length]:S.lv)}if(S.full)wireFs();else wireSwipe()}
+$$('.sqb').forEach(b=>{const on=()=>{const x=$('#sb');x&&x.classList.add('sq')},off=()=>{const x=$('#sb');x&&x.classList.remove('sq')};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,off))});
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function render(still){const old=blobState();const go=()=>{paint(still);blobs(old)};
@@ -433,6 +443,10 @@ else if(a=='hardgo'){const ix=shuffle(catIdx(+i)).slice(0,5);practise(ix,0,{lv:M
 else if(a=='cat2'){S.scr='lib';S.cat=+i;render()}
 else if(a=='fs')fsEnter();
 else if(a=='fsx')fsExit();
+else if(a=='actt'){S.actual=!S.actual;render(true)}
+else if(a=='calo'){S.cal=true;render(true)}
+else if(a=='calx'){S.cal=false;render(true)}
+else if(a=='cal'){save('fw.pxcm',Math.max(30,Math.min(90,pxcm()+(+i)*.5)));render(true)}
 else if(a=='gridt'){S.grid=!S.grid;save('fw.grid',S.grid);render(true)}
 else if(a=='phfs'){S.phfs=!S.phfs;render(true)}
 else if(a=='theme'){pick(t);save('fw.theme',i);setTimeout(applyTheme,120)}

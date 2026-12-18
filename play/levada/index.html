@@ -105,6 +105,33 @@ svg{display:block}
 @keyframes glow{50%{filter:drop-shadow(0 0 6px #fff6c8) brightness(1.15)}}
 .petal{position:fixed;z-index:15;width:10px;height:14px;border-radius:60% 60% 60% 0;pointer-events:none}
 .flock{position:fixed;left:0;top:0;z-index:16;pointer-events:none;overflow:visible}
+/* gates, tanks, weather */
+.gb0 .a0,.gb1 .a1,.gb2 .a2,.gb3 .a3{opacity:0!important}
+.sluice{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--soft)}
+.tankw{fill:#3f86c2;opacity:0;transition:opacity .5s;transition-delay:var(--d,0s)}.wet .tankw{opacity:.95}
+.tankr{fill:none;stroke:#cfe8f7;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}.wet .tankr{animation:tankr 2.2s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes tankr{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
+.drop.low{color:#f0a37a}.drop.low b{color:#ffb38a;animation:lowp 1s ease-in-out infinite}@keyframes lowp{50%{opacity:.4}}
+.parched .crop{filter:grayscale(.8) brightness(.9)}.parched{transition:filter 1s}.parched{filter:sepia(.35) saturate(.7)}
+.bulb{animation:twinkle 2s ease-in-out infinite}@keyframes twinkle{50%{opacity:.35}}
+.mist{animation:mist 22s ease-in-out infinite alternate;pointer-events:none}.mist ellipse{animation:mist 18s ease-in-out infinite alternate}@keyframes mist{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+.fall{pointer-events:none;animation:fall 11s linear infinite}@keyframes fall{from{transform:translate(var(--x),-60px) rotate(0)}to{transform:translate(calc(var(--x) + var(--dx)),var(--h)) rotate(540deg)}}
+.board .rain{position:absolute;inset:0;pointer-events:none}.board{transition:filter 1.2s}.board.rainy{filter:brightness(.86) saturate(.8)}
+.rbow{opacity:0;animation:rbow 5s ease-in-out forwards}@keyframes rbow{30%,70%{opacity:1}}
+/* living painting */
+.vcard{height:auto;aspect-ratio:1800/780}.vcard canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vcard.lock canvas{filter:grayscale(1) brightness(.6)}
+.vcard.alive canvas{animation:alive 24s ease-in-out infinite alternate}@keyframes alive{from{transform:scale(1)}to{transform:scale(1.06) translateX(-2%)}}
+.pwrap{position:relative;margin:14px -6px 4px;border-radius:16px;overflow:hidden;background:#f6f1e6;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pwrap canvas{display:block;width:100%}
+.pcap{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font:italic 400 15px var(--serif);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));text-align:left}
+.grow{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:8px;border-radius:16px;background:rgba(255,255,255,.06);text-align:left;animation:rise .7s var(--spring) 1.2s both}
+.grow img{width:64px;height:48px;border-radius:10px;object-fit:cover}.grow small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d8b97a;font-weight:700}.grow b{font:500 18px var(--serif)}.grow span{margin-left:auto;font-size:24px;color:var(--mute);padding-right:6px}
+.pv{align-items:center}.pvbox{width:min(1100px,100%);animation:rise .6s var(--spring) both}
+.pvscroll{overflow-x:auto;border-radius:18px;background:#f6f1e6;box-shadow:0 20px 60px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}.pvscroll canvas{display:block}
+.pvt{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:16px 4px}.pvt h2{font:500 30px var(--serif);margin:0}.pvt .pl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.pvt p{color:var(--ink2);max-width:420px;margin:0;font-size:14px;text-align:right}
+.pvbox .btn{width:100%}
+@media (max-width:600px){.pvt{flex-direction:column;align-items:flex-start}.pvt p{text-align:left}}
 /* ---------- sheets */
 .ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:fade .5s var(--ease) both;padding:16px}
 .ov.out{animation:fadeo .4s var(--ease) both}
@@ -162,9 +189,9 @@ const IMG=id=>`../../img/d/${id}-1.webp`;
 const VAL=[
  {n:'Banana terraces',p:'Câmara de Lobos',ban:'ms18r4',crop:'banana',deco:['rock','banana','house','banana'],intro:'Tap a channel to turn it'},
  {n:'Vineyards',p:'Estreito',ban:'ms19r1',crop:'vine',deco:['rock','pergola','house'],intro:'One channel can feed two fields'},
- {n:'Sugar cane',p:'Porto da Cruz',ban:'mp27r2',crop:'cane',deco:['rock','cane','house','laurel'],intro:'Bigger valleys. Find the fields first'},
- {n:'Hydrangea lanes',p:'Ribeiro Frio',ban:'mm07r4',crop:'hydr',deco:['hydr','laurel','rock'],intro:'Two springs now. Water every field'},
- {n:'Bird of paradise',p:'Monte',ban:'mm15r1',crop:'strel',deco:['strel','laurel','house'],intro:'Four-way splits appear'},
+ {n:'Sugar cane',p:'Porto da Cruz',ban:'mp27r2',crop:'cane',deco:['rock','cane','house','laurel'],intro:'Stone tanks are fixed. Build around them'},
+ {n:'Hydrangea lanes',p:'Ribeiro Frio',ban:'mm07r4',crop:'hydr',deco:['hydr','laurel','rock'],intro:'Tap a sluice gate to slide its board'},
+ {n:'Bird of paradise',p:'Monte',ban:'mm15r1',crop:'strel',deco:['strel','laurel','house'],intro:'Four-way splits, and dry seasons'},
  {n:'Laurel forest',p:'Rabaçal',ban:'mm02r1',crop:'echium',deco:['laurel','laurel','fern','rock'],intro:'The great forest. Take your time'}];
 const GUIDE=[
  ['an01r1','Madeiran wall lizard','Lives only on Madeira and its small neighbouring islands. Look for it basking on warm terrace walls.'],
@@ -212,7 +239,7 @@ function cfg(L){const v=Math.min(5,Math.floor((L-1)/10)),j=(L-1)%10;
   {sz:[[5,6],[5,6],[6,6],[6,6],[6,7],[6,7],[6,7],[6,8],[6,8],[6,8]],scr:[.75],cover:.8,teeP:.55,quad:0,springs:2},
   {sz:[[6,7],[6,7],[6,7],[6,8],[6,8],[6,8],[6,8],[7,8],[7,8],[7,8]],scr:[.72],cover:.82,teeP:.6,quad:.5,springs:1},
   {sz:[[6,8],[6,8],[7,8],[7,8],[7,9],[7,9],[7,9],[7,9],[7,9],[7,9]],scr:[.75],cover:.85,teeP:.6,quad:.4,springs:2}][v];
- const [c,r]=T.sz[j];return{v,c,r,scr:T.scr[Math.min(j,T.scr.length-1)],cover:T.cover,teeP:T.teeP,quad:T.quad,springs:(v==5&&j%2==0)?1:T.springs}}
+ const [c,r]=T.sz[j],X=[[0,0],[0,0],[j<3?1:2,0],[1,j<3?1:2],[1,1],[2,2]][v];return{v,c,r,scr:T.scr[Math.min(j,T.scr.length-1)],cover:T.cover,teeP:T.teeP,quad:T.quad,springs:(v==5&&j%2==0)?1:T.springs,tanks:X[0],gates:X[1],dry:v>=4&&(j==4||j==9)}}
 function gen(C,seed){const r=rng(seed),{c:cols,r:rows}=C,n=cols*rows;
  for(let at=0;at<80;at++){const sol=Array(n).fill(0),inT=Array(n).fill(false),srcs=C.springs==2?[Math.floor(cols/4),cols-1-Math.floor(cols/4)]:[Math.floor(cols/2)];
   srcs.forEach(s=>{inT[s]=true;sol[s]|=N});const target=Math.round(n*C.cover);let cnt=srcs.length;const front=[];
@@ -222,15 +249,19 @@ function gen(C,seed){const r=rng(seed),{c:cols,r:rows}=C,n=cols*rows;
    sol[i]|=d;sol[j]|=o;inT[j]=true;cnt++;addF(j)}
   if(cnt<target*.92)continue;
   const tiles=[...Array(n).keys()].filter(i=>inT[i]),leaves=tiles.filter(i=>deg(sol[i])==1&&!srcs.includes(i));if(leaves.length<2)continue;
-  const cand=tiles.filter(i=>rot(sol[i],1)!==sol[i]);for(let i=cand.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[cand[i],cand[k]]=[cand[k],cand[i]]}
+  const B=[N,E,S,Wd],shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const q=Math.floor(r()*(i+1));[a[i],a[q]]=[a[q],a[i]]}return a};
+  const fixed=new Set(shuf(tiles.filter(i=>!srcs.includes(i)&&deg(sol[i])>=2)).sort((a,b)=>deg(sol[b])-deg(sol[a])).slice(0,C.tanks||0));
+  const gate={};shuf(tiles.filter(i=>!srcs.includes(i)&&!fixed.has(i)&&deg(sol[i])==2)).slice(0,C.gates||0).forEach(i=>{const fr=[0,1,2,3].filter(k=>!(sol[i]&B[k])),own=[0,1,2,3].filter(k=>sol[i]&B[k]);gate[i]={arms:0,b:[fr[Math.floor(r()*fr.length)],own[Math.floor(r()*own.length)]],s:1};gate[i].arms=sol[i]|B[gate[i].b[0]]});
+  const cand=tiles.filter(i=>rot(sol[i],1)!==sol[i]&&!fixed.has(i)&&!gate[i]);for(let i=cand.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[cand[i],cand[k]]=[cand[k],cand[i]]}
   // early levels: prefer scrambling tiles near the fields so the fix is visible
   const cur=sol.slice(),scr=cand.slice(0,Math.min(C.scr<1?Math.max(1,Math.round(cand.length*C.scr)):C.scr,cand.length));
   scr.forEach(i=>{const opts=[1,2,3].filter(t=>rot(sol[i],t)!==sol[i]);cur[i]=rot(sol[i],opts[Math.floor(r()*opts.length)])});
+  Object.entries(gate).forEach(([i,g])=>{cur[i]=g.arms&~B[g.b[1]]});
   if(scr.length==0)continue;
-  let par=0;tiles.forEach(i=>{for(let k=0;k<4;k++)if(rot(cur[i],k)==sol[i]){par+=k;break}});
+  let par=0;tiles.forEach(i=>{if(gate[i]){par++;return}for(let k=0;k<4;k++)if(rot(cur[i],k)==sol[i]){par+=k;break}});
   const dk=VAL[C.v].deco,deco=Array(n).fill(null);for(let i=0;i<n;i++)if(!inT[i])deco[i]=dk[Math.floor(r()*dk.length)];
   const liz=scr.filter(i=>!srcs.includes(i)&&deg(sol[i])>=2).slice(0,C.v==0&&C.c<4?0:Math.min(2,1+Math.floor(r()*2)));
-  return{cols,rows,srcs,sol,cur,inT,leaves,deco,liz,par,v:C.v,ang:Array(n).fill(0),seed:r()}}
+  return{cols,rows,srcs,sol,cur,inT,leaves,deco,liz,par,fixed,gate,limit:C.dry?par+Math.max(3,Math.round(par*.3)):0,v:C.v,ang:Array(n).fill(0),seed:r()}}
  return null}
 // ---------- progress
 const P=Object.assign({best:{},hint:{},max:1,guide:[],daily:{},streak:{n:0,last:0}},JSON.parse(localStorage.getItem('lv2')||'{}'));
@@ -245,7 +276,7 @@ const SCALE=[0,2,4,7,9,12,14,16,19,21,24,26,28,31,33,36];
 function note(step,when=0,vol=.09,type='sine',dur=.7){const a=ac();if(!a)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=392*Math.pow(2,SCALE[Math.max(0,Math.min(step,SCALE.length-1))]/12);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}
 function sndIcon(){$('#snd').innerHTML=muted?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>'}
-$('#snd').onclick=()=>{muted=!muted;localStorage.setItem('lv2.mute',muted?'1':'0');sndIcon();if(!muted)note(4,0,.08)};sndIcon();
+$('#snd').onclick=()=>{muted=!muted;if(muted)ambStop();localStorage.setItem('lv2.mute',muted?'1':'0');sndIcon();if(!muted)note(4,0,.08)};sndIcon();
 // ---------- art: little flat-colour pieces in the spirit of Madeiran folk painting
 const ART={
  rock:`<ellipse cx="52" cy="76" rx="28" ry="6" fill="#000" opacity=".08"/><path d="M24 74 Q20 52 40 46 Q58 36 72 48 Q84 60 78 74 Z" fill="#9a9488"/><path d="M36 54 Q46 46 58 49" stroke="#c9c3b5" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 70 Q70 66 74 58" stroke="#7d776c" stroke-width="3" fill="none" stroke-linecap="round"/>`,
@@ -268,15 +299,17 @@ const LIZ=`<g class="lb"><path d="M-22 2 Q-34 6 -40 -2" stroke="#6f7a3e" stroke-
 // ---------- game state
 let G=null,MODE='lv',LV=1,moves=0,won=false,prevWet=new Set(),hintUsed=false,bflies=0,coachT=0;
 function wob(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280-.5}}
-function tileSVG(i){const m=G.sol[i],w=wob(i*97+G.cols*13+7),C=50;
+function tileSVG(i){const gt=G.gate[i],m=gt?gt.arms:G.sol[i],w=wob(i*97+G.cols*13+7),C=50;
  const arm=k=>{const [dx,dy]=DV[k];return `M${C} ${C} L${C+dx*50} ${C+dy*50}`};
  const wallPath=(k,side)=>{const [dx,dy]=DV[k],px=-dy*side*11,py=dx*side*11;let d=`M${C+px+dx*9+w()*1.5} ${C+py+dy*9+w()*1.5}`;for(let t=1;t<=4;t++){const L=9+t*10.25;d+=` L${C+px+dx*L+w()*1.6} ${C+py+dy*L+w()*1.6}`}return d};
  let ch='',wl='',wt='',fl='';const ks=[0,1,2,3].filter(k=>m&[N,E,S,Wd][k]);
- ks.forEach(k=>{ch+=`<path class="ch" d="${arm(k)}" stroke-width="20"/>`;wt+=`<path class="wat" d="${arm(k)}" stroke-width="12"/>`;fl+=`<path class="flow" d="${arm(k)}" stroke-width="5"/>`;wl+=`<path class="wall" d="${wallPath(k,1)}"/><path class="wall" d="${wallPath(k,-1)}"/>`});
+ ks.forEach(k=>{ch+=`<path class="ch" d="${arm(k)}" stroke-width="20"/>`;wt+=`<path class="wat a${k}" d="${arm(k)}" stroke-width="12"/>`;fl+=`<path class="flow a${k}" d="${arm(k)}" stroke-width="5"/>`;wl+=`<path class="wall" d="${wallPath(k,1)}"/><path class="wall" d="${wallPath(k,-1)}"/>`});
  const hub=ks.length>1?`<circle cx="50" cy="50" r="10" fill="#d9cdb3"/><circle class="hubw" cx="50" cy="50" r="6"/>`:`<circle cx="50" cy="50" r="10" fill="#d9cdb3"/><circle class="hubw" cx="50" cy="50" r="6"/>`;
- return `<g class="inner"><rect width="100" height="100" fill="transparent"/>${ch}${wt}${fl}${hub}${wl}</g>`}
+ const tank=G.fixed.has(i)?`<rect x="25" y="25" width="50" height="50" rx="10" fill="#b5ab97" stroke="#5b4330" stroke-width="1.8"/><path d="M29 33 Q31 29 35 28" stroke="#d8d0bf" stroke-width="3" fill="none" stroke-linecap="round"/><rect class="tankw" x="32" y="32" width="36" height="36" rx="7"/><circle class="tankr" cx="50" cy="50" r="9"/>`:'';
+ const sl=gt?`<g class="sluice" id="sl${i}" style="transform:rotate(${gt.b[gt.s]*90}deg)"><rect width="100" height="100" fill="transparent"/><rect x="31" y="9" width="6" height="20" rx="2" fill="#4a3322"/><rect x="63" y="9" width="6" height="20" rx="2" fill="#4a3322"/><rect x="34" y="14" width="32" height="10" rx="2.5" fill="#9a6a3c" stroke="#4a2f1a" stroke-width="1.3"/><path d="M38 19 L62 19" stroke="#7a512c" stroke-width="1.2"/></g>`:'';
+ return `<g class="inner"><rect width="100" height="100" fill="transparent"/>${ch}${wt}${fl}${hub}${wl}${tank}${sl}</g>`}
 function fieldSVG(i){const x=i%G.cols,y=(i/G.cols)|0,k=[0,1,2,3].find(k=>G.sol[i]&[N,E,S,Wd][k]),[dx,dy]=DV[k],cx=x*100+50-dx*26,cy=y*100+50-dy*26;
- return `<g class="fld" id="f${i}"><g transform="translate(${cx} ${cy})"><rect class="soil" x="-21" y="2" width="42" height="18" rx="7" fill="#c9b385"/><path d="M-16 8 Q0 5 16 8 M-16 14 Q0 11 16 14" stroke="#8a6f47" stroke-width="1.2" fill="none" opacity=".55"/>${CROP[VAL[G.v].crop]}</g></g>`}
+ return `<g class="fld" id="f${i}"><g transform="translate(${cx} ${cy})"><rect class="soil" x="-21" y="2" width="42" height="18" rx="7" fill="#b08f5c" stroke="#6f5434" stroke-width="1.4"/><path d="M-16 8 Q0 5 16 8 M-16 14 Q0 11 16 14" stroke="#8a6f47" stroke-width="1.2" fill="none" opacity=".55"/>${CROP[VAL[G.v].crop]}</g></g>`}
 function build(enter){const {cols,rows}=G,st=$('#stage').getBoundingClientRect(),T=Math.floor(Math.min((st.width-24)/cols,(st.height-30)/(rows+.6)));
  const W=cols*100,H=rows*100+60;
  let s=`<svg id="bsvg" viewBox="0 -60 ${W} ${H}" width="${T*cols}" height="${Math.round(T*(rows+.6))}"><defs><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .1 0"/></filter>
@@ -287,11 +320,11 @@ function build(enter){const {cols,rows}=G,st=$('#stage').getBoundingClientRect()
  ${G.srcs.map(sx=>{const x=sx%cols*100+50;return `<g class="spring"><path d="M${x-28} -10 Q${x} -50 ${x+28} -10 Z" fill="#7d8b97" stroke="#5b4330" stroke-width="1.4"/><path d="M${x-14} -22 Q${x} -30 ${x+12} -22" stroke="#a7b3bd" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${x} -18 L${x} 0" stroke="#3f86c2" stroke-width="12" stroke-linecap="round"/><path class="flow" style="opacity:.85" d="M${x} -18 L${x} 0" stroke-width="5"/></g>`}).join('')}
  <g class="deco">${G.deco.map((d,i)=>d?`<g transform="translate(${i%cols*100} ${((i/cols)|0)*100})">${ART[d]}</g>`:'').join('')}</g>
  <g id="fields">${G.leaves.map(fieldSVG).join('')}</g>`;
- G.sol.forEach((m,i)=>{if(!G.inT[i])return;const x=i%cols,y=(i/cols)|0;s+=`<g transform="translate(${x*100} ${y*100})"><g class="tile" data-i="${i}" id="t${i}">${tileSVG(i)}</g></g>`});
+ G.sol.forEach((m,i)=>{if(!G.inT[i])return;const x=i%cols,y=(i/cols)|0,gt=G.gate[i];s+=`<g transform="translate(${x*100} ${y*100})"><g class="tile${G.fixed.has(i)?' fixed':''}${gt?' gate gb'+gt.b[gt.s]:''}" data-i="${i}" id="t${i}">${tileSVG(i)}</g></g>`});
  s+=`<g id="lk"></g><g id="fx"></g><g id="liz">${G.liz.map(i=>{const x=i%cols*100,y=((i/cols)|0)*100;return `<g class="liz" id="z${i}" style="transform:translate(${x+70}px,${y+86}px)"><g transform="rotate(${-20+((i*37)%40)})">${LIZ}</g></g>`}).join('')}</g></svg>`;
  $('#board').innerHTML=s;if(enter){$('#board').classList.remove('enter');void $('#board').offsetWidth;$('#board').classList.add('enter')}
- G.cur.forEach((m,i)=>{if(!G.inT[i])return;let k=0;while(rot(G.sol[i],k)!=m&&k<4)k++;G.ang[i]=k*90;$('#t'+i).style.transform=`rotate(${G.ang[i]}deg)`});
- prevWet=new Set();update(true)}
+ G.cur.forEach((m,i)=>{if(!G.inT[i]||G.gate[i])return;let k=0;while(rot(G.sol[i],k)!=m&&k<4)k++;G.ang[i]=k*90;$('#t'+i).style.transform=`rotate(${G.ang[i]}deg)`});
+ prevWet=new Set();scenery();update(true)}
 function flowState(){const {cols,rows,cur,srcs}=G,wet=new Map(),q=[];srcs.forEach(s=>{if(cur[s]&N){wet.set(s,0);q.push(s)}});
  while(q.length){const i=q.shift(),x=i%cols,y=(i/cols)|0;for(const [d,dx,dy,o] of DIRS){if(!(cur[i]&d))continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=cols||ny>=rows)continue;const j=ny*cols+nx;if(!(cur[j]&o)||wet.has(j))continue;wet.set(j,wet.get(i)+1);q.push(j)}}
  const leaks=[];wet.forEach((_,i)=>{const x=i%cols,y=(i/cols)|0;DIRS.forEach(([d,dx,dy,o],k)=>{if(!(cur[i]&d))return;if(srcs.includes(i)&&d==N)return;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=cols||ny>=rows||!(cur[ny*cols+nx]&o))leaks.push([i,k])})});return{wet,leaks}}
@@ -306,13 +339,19 @@ function update(first){const {wet,leaks}=flowState(),tot=G.inT.filter(Boolean).l
  prevWet=new Set(wet.keys());
  $('#lk').innerHTML=leaks.map(([i,k])=>{const [dx,dy]=DV[k],x=i%cols,y=(i/cols)|0;return `<circle class="spill" cx="${x*100+50+dx*44}" cy="${y*100+50+dy*44}" r="8" style="--d:${first?0:(wet.get(i)-d0)*.07+.3}s"/>`}).join('');
  $('#wt').textContent=Math.round(wet.size/tot*100)+'%';$('#mv').textContent=moves;$('#par').textContent=G.par;
- if(wet.size==tot&&leaks.length==0&&!won&&!first){won=true;setTimeout(win,Math.max(...wet.values())*70+700)}}
+ if(G.limit){const left=Math.max(0,G.limit-moves),el=$('#wl');if(el){el.textContent=left;el.parentNode.classList.toggle('low',left<=3)}}
+ if(wet.size==tot&&leaks.length==0&&!won&&!first){won=true;setTimeout(win,Math.max(...wet.values())*70+700)}
+ else if(G.limit&&moves>=G.limit&&!won&&!first&&!failed){failed=true;setTimeout(dryFail,700)}}
 function ripple(i){const x=i%G.cols*100+50,y=((i/G.cols)|0)*100+50;const fx=$('#fx');if(!fx)return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','rip');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',16);fx.appendChild(c);setTimeout(()=>c.remove(),1100)}
 function butterfly(i){const x=i%G.cols*100+50,y=((i/G.cols)|0)*100+30,fx=$('#fx');if(!fx)return;bflies++;const col=Math.random()<.7?['#f2e05a','#d8c63a']:['#f7f3ea','#d9d2c2'];
  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<g class="bfly" style="--t:${6+Math.random()*4}s;--x1:${-30+Math.random()*60}px;--y1:${-40+Math.random()*30}px;--x2:${-40+Math.random()*80}px;--y2:${-10+Math.random()*30}px"><g transform="translate(${x} ${y})"><g class="w"><path d="M0 0 Q-12 -12 -14 -2 Q-10 6 0 0Z M0 0 Q12 -12 14 -2 Q10 6 0 0Z" fill="${col[0]}" stroke="${col[1]}" stroke-width="1"/><path d="M0 0 Q-8 4 -7 10 Q-2 8 0 0Z M0 0 Q8 4 7 10 Q2 8 0 0Z" fill="${col[1]}"/></g><path d="M0 -4 L0 6" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round"/></g></g>`;
  g.style.opacity=0;g.style.transition='opacity 1s';fx.appendChild(g);requestAnimationFrame(()=>g.style.opacity=1)}
 // ---------- input
-$('#board').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(!t||won)return;const i=+t.dataset.i;G.cur[i]=rot(G.cur[i],1);G.ang[i]+=90;t.style.transform=`rotate(${G.ang[i]}deg)`;
+$('#board').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(!t||won||failed)return;const i=+t.dataset.i;ac();
+ if(G.fixed.has(i)){t.animate([{transform:'translateX(0)'},{transform:'translateX(4px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:280,easing:'ease-out'});knock();return}
+ if(G.limit&&moves>=G.limit)return;
+ if(G.gate[i]){toggleGate(i);moves++;clearCoach();t.classList.remove('wet');setTimeout(update,300);return}
+ G.cur[i]=rot(G.cur[i],1);G.ang[i]+=90;t.style.transform=`rotate(${G.ang[i]}deg)`;
  t.classList.remove('tap');void t.getBBox();t.classList.add('tap');moves++;tock();clearCoach();
  t.classList.remove('wet');$('#f'+i)?.classList.remove('wet');setTimeout(update,260)});
 // ---------- coach marks for the first level
@@ -320,28 +359,36 @@ function coach(txt,ms){clearCoach();const c=document.createElement('div');c.clas
 function clearCoach(){clearTimeout(coachT);$$('.coach').forEach(c=>{c.classList.add('out');setTimeout(()=>c.remove(),500)});$$('#hand').forEach(h=>h.remove())}
 function handOn(i){const x=i%G.cols*100+50,y=((i/G.cols)|0)*100+50,fx=$('#fx');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='hand';g.innerHTML=`<circle class="hand" cx="${x}" cy="${y}" r="30" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="3"/>`;fx.appendChild(g)}
 // ---------- start, win
-function start(L,daily){clearCoach();$$('.ov').forEach(o=>o.remove());$$('.petal,.flock').forEach(p=>p.remove());won=false;moves=0;hintUsed=false;bflies=0;
- if(daily){MODE='daily';const n=dayN(),v=n%6;G=gen({v,c:5,r:6,scr:.75,cover:.8,teeP:.55,quad:.3,springs:n%3==0?2:1},n*7919+3);$('#pt').textContent='Daily valley';$('#ps').textContent='No. '+n+' · '+VAL[v].p}
+function start(L,daily){clearCoach();failed=false;$$('.ov').forEach(o=>o.remove());$$('.petal,.flock').forEach(p=>p.remove());won=false;moves=0;hintUsed=false;bflies=0;
+ if(daily){MODE='daily';const n=dayN(),v=n%6;G=gen({v,c:5,r:6,scr:.75,cover:.8,teeP:.55,quad:.3,springs:n%3==0?2:1,tanks:1,gates:n%2},n*7919+3);$('#pt').textContent='Daily valley';$('#ps').textContent='No. '+n+' · '+VAL[v].p}
  else{MODE='lv';LV=L;const C=cfg(L);G=gen(C,L*104729+11);$('#pt').textContent='Level '+L;$('#ps').textContent=VAL[C.v].n+' · '+VAL[C.v].p}
- show('play');requestAnimationFrame(()=>{build(true);
+ $('.stats').innerHTML=`<span>Turns <b id="mv">0</b> / par <b id="par">0</b></span>${G.limit?`<span class="drop"><svg viewBox="0 0 24 24" width="14" height="14" fill="#6fb0e0"><path d="M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3z"/></svg> <b id="wl">${G.limit}</b> turns of water</span>`:`<span>Watered <b id="wt">0%</b></span>`}`;
+ if(!$('#wt')){const h=document.createElement('b');h.id='wt';h.hidden=true;$('.stats').appendChild(h)}
+ show('play');ambStart(G.v);requestAnimationFrame(()=>{build(true);weather(daily?dayN():L);
+  if(G.limit)setTimeout(()=>coach(`Dry season: only ${G.limit} turns of water`,3600),900);
+  else if(!daily&&Object.keys(G.gate).length&&!P.seenGate){P.seenGate=1;save();setTimeout(()=>{coach('Tap the wooden sluice gate to slide its board');handOn(+Object.keys(G.gate)[0])},800)}
+  else if(!daily&&G.fixed.size&&!P.seenTank){P.seenTank=1;save();setTimeout(()=>coach('Stone tanks are fixed. Build around them',3400),800)}
   if(!daily&&L==1){const i=G.inT.findIndex((t,i)=>t&&G.cur[i]!==G.sol[i]);setTimeout(()=>{coach('Tap the channel to turn it');handOn(i)},700)}
-  else if(!daily&&(L-1)%10==0)setTimeout(()=>coach(VAL[cfg(L).v].intro,3200),600);
+  else if(!daily&&(L-1)%10==0&&L>1&&L<21)setTimeout(()=>coach(VAL[cfg(L).v].intro,3200),600);
   else if(!daily&&L==2)setTimeout(()=>coach('Fill every field with no spills',3000),600)})}
 function win(){const stars=hintUsed?Math.min(2,moves<=G.par?3:2):moves<=G.par?3:moves<=G.par+Math.max(2,Math.round(G.par*.4))?2:1;
  $('#bsvg').classList.add('won');[0,4,7,12].forEach((s,k)=>note(s+3,k*.12,.08,'triangle',1.2));
- petals();pigeon();let unlock=-1;
- if(MODE=='lv'){const k='l'+LV,first=!P.best[k];if(!P.best[k]||P.best[k]<stars)P.best[k]=stars;if(LV>=P.max)P.max=LV+1;const gi=guideFor(LV);if(gi>=0&&gi<GUIDE.length&&!P.guide.includes(gi)){P.guide.push(gi);unlock=gi}P.just=first?LV:0}
+ petals();pigeon();let unlock=-1,firstWin=false;
+ if(MODE=='lv'){const k='l'+LV,first=!P.best[k];if(!P.best[k]||P.best[k]<stars)P.best[k]=stars;if(LV>=P.max)P.max=LV+1;const gi=guideFor(LV);if(gi>=0&&gi<GUIDE.length&&!P.guide.includes(gi)){P.guide.push(gi);unlock=gi}P.just=first?LV:0;firstWin=first}
  else{const n=dayN();if(!P.daily[n]){P.daily[n]=stars;P.streak.n=P.streak.last==n-1?P.streak.n+1:1;P.streak.last=n}else P.daily[n]=Math.max(P.daily[n],stars)}
  save();
  setTimeout(()=>{const ov=document.createElement('div');ov.className='ov';const v=VAL[G.v];
   ov.innerHTML=`<div class="box"><h2>${MODE=='daily'?'The valley is watered':['The terraces drink','Every field is watered','Water reaches every terrace'][LV%3]}</h2>
   <div class="stars">${[0,1,2].map(k=>`<i class="${k<stars?'':'off'}" style="animation-delay:${.3+k*.16}s">★</i>`).join('')}</div>
   <p>${moves} turns · par ${G.par}${hintUsed?' · hint used':''}</p>${MODE=='daily'?`<p>Streak: ${P.streak.n} day${P.streak.n==1?'':'s'}</p>`:''}
-  ${unlock>=0?`<div class="new"><div class="card"><img src="${IMG(GUIDE[unlock][0])}" alt=""><div class="ct"><small>New in your field guide</small><b>${GUIDE[unlock][1]}</b><p>${GUIDE[unlock][2]}</p></div></div></div>`:''}
+  ${MODE=='lv'?`<div class="pwrap"><canvas id="rpc"></canvas><div class="pcap" id="pcap">${v.n}</div></div>`:''}
+  ${unlock>=0?`<button class="grow" data-a="guide" data-g="${unlock}"><img src="${IMG(GUIDE[unlock][0])}" alt=""><div><small>New in your field guide</small><b>${GUIDE[unlock][1]}</b></div><span>›</span></button>`:''}
   <div class="acts"><button class="btn" data-a="map">Map</button>${MODE=='daily'?'<button class="btn main" data-a="share">Share</button>':`<button class="btn" data-a="again">Replay</button><button class="btn main" data-a="next">Next</button>`}</div></div>`;
   document.body.appendChild(ov);ov.onclick=async e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+   if(a=='guide'){bigCard(+e.target.closest('[data-g]').dataset.g);return}
    if(a=='map'){close(ov);showMap()}if(a=='next'){close(ov);start(LV+1)}if(a=='again'){close(ov);start(LV)}
-   if(a=='share'){const t=`Levada No. ${dayN()} ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}\n${moves} turns (par ${G.par})`;try{navigator.share?await navigator.share({text:t}):(await navigator.clipboard.writeText(t),toast('Copied'))}catch(e){}}}},1700)}
+   if(a=='share'){const t=`Levada No. ${dayN()} ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}\n${moves} turns (par ${G.par})`;try{navigator.share?await navigator.share({text:t}):(await navigator.clipboard.writeText(t),toast('Copied'))}catch(e){}}};
+  if(MODE=='lv')panoReward(G.v,(LV-1)%10,firstWin)},1700)}
 function close(ov){ov.classList.add('out');setTimeout(()=>ov.remove(),400)}
 function petals(){const r=$('#board').getBoundingClientRect(),cols={banana:['#e8c43a','#8bc34a'],vine:['#7d3d78','#8bc34a'],cane:['#c7d36b','#8fb04a'],hydr:['#7d9ad6','#b3a4dc'],strel:['#f08a24','#2f5fb3'],echium:['#6c5fbf','#8f83de']}[VAL[G.v].crop];
  for(let k=0;k<26;k++){const p=document.createElement('div');p.className='petal';p.style.background=cols[k%2];document.body.appendChild(p);const x=r.left+Math.random()*r.width,dx=(Math.random()-.5)*120,rt=Math.random()*720-360;
@@ -379,15 +426,85 @@ function pigeon(){// a small flock of andorinhas (swallows) swoops across the wa
  requestAnimationFrame(step)}
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1600)}
 $('#hint').onclick=()=>{if(won||!G)return;const {wet}=flowState(),wrong=G.inT.map((t,i)=>t&&G.cur[i]!==G.sol[i]?i:-1).filter(i=>i>=0);wrong.sort((a,b)=>(wet.has(b)?1:0)-(wet.has(a)?1:0));const j=wrong.length?wrong[0]:-1;
- if(j<0)return;hintUsed=true;const t=$('#t'+j);let k=0;while(rot(G.cur[j],k)!=G.sol[j])k++;G.cur[j]=G.sol[j];G.ang[j]+=k*90;moves+=k;t.style.transform=`rotate(${G.ang[j]}deg)`;t.classList.add('glow');setTimeout(()=>t.classList.remove('glow'),2100);tock();setTimeout(update,300)};
+ if(j<0)return;hintUsed=true;const t=$('#t'+j);if(G.gate[j]){toggleGate(j);moves++;t.classList.add('glow');setTimeout(()=>t.classList.remove('glow'),2100);setTimeout(update,300);return}let k=0;while(rot(G.cur[j],k)!=G.sol[j])k++;G.cur[j]=G.sol[j];G.ang[j]+=k*90;moves+=k;t.style.transform=`rotate(${G.ang[j]}deg)`;t.classList.add('glow');setTimeout(()=>t.classList.remove('glow'),2100);tock();setTimeout(update,300)};
 $('#rst').onclick=()=>MODE=='daily'?start(0,true):start(LV);
 $('#back').onclick=()=>showMap();
+// ---------- gates, tanks, dry season
+let failed=false;
+function toggleGate(i){const g=G.gate[i],t=$('#t'+i),B=[N,E,S,Wd],from=g.b[g.s];g.s=1-g.s;const to=g.b[g.s];G.cur[i]=g.arms&~B[to];
+ let d=((to-from)%4+4)%4;d=d==3?-1:d;g.ang=(g.ang??from*90)+d*90;$('#sl'+i).style.transform=`rotate(${g.ang}deg)`;
+ t.classList.remove('gb0','gb1','gb2','gb3');t.classList.add('gb'+to);clunk()}
+function knock(){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+.12);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.2)}
+function clunk(){tock();setTimeout(()=>{const a=ac();if(!a)return;const t=a.currentTime,len=a.sampleRate*.25|0,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;const g=a.createGain();g.gain.value=.12;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)},120)}
+function dryFail(){const ov=document.createElement('div');ov.className='ov';$('#bsvg')?.classList.add('parched');
+ ov.innerHTML=`<div class="box"><h2>The terraces dried out</h2><p>The dry season only allowed ${G.limit} turns. Look for the fields first, then trace back to the spring.</p><div class="acts"><button class="btn" data-a="map">Map</button><button class="btn main" data-a="again">Try again</button></div></div>`;
+ document.body.appendChild(ov);ov.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='map'){close(ov);showMap()}if(a=='again'){close(ov);MODE=='daily'?start(0,true):start(LV)}}}
+function bigCard(k){const g=GUIDE[k],bg=document.createElement('div');bg.className='big';bg.innerHTML=`<div class="card"><img src="${IMG(g[0])}" alt=""><div class="ct"><small>Field guide</small><b>${g[1]}</b><p>${g[2]}</p></div></div>`;document.body.appendChild(bg);bg.onclick=()=>{bg.style.transition='opacity .3s';bg.style.opacity=0;setTimeout(()=>bg.remove(),300)}}
+// ---------- the living painting: each valley's panorama comes to life, one wash at a time
+const PAR=1800/780,PI={};
+function loadPano(v){if(!PI[v]){const c=new Image(),s=new Image();c.src=`pano/${v}.webp`;s.src=`pano/${v}s.webp`;PI[v]={c,s,ready:Promise.all([c,s].map(i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>i.onload=r)))}}return PI[v]}
+function blobs(v){const r=rng(v*977+5),o=[];for(let j=0;j<10;j++)o.push({x:(j+.5)/10+(r()-.5)*.05,y:(j%2?.64:.36)+(r()-.5)*.1,R:.125+r()*.035,s:r()*20,sat:[0,1,2].map(()=>({dx:(r()-.5)*.16,dy:(r()-.5)*.5,R:.04+r()*.04,s:r()*20,d:.25+r()*.4}))});return o}
+const revealed=v=>Array.from({length:10},(_,j)=>j).filter(j=>P.best['l'+(v*10+j+1)]);
+function blobPath(m,cx,cy,R,sd){m.beginPath();for(let a=0;a<=72;a++){const t=a/72*Math.PI*2,rr=R*(1+.12*Math.sin(3*t+sd)+.07*Math.sin(5*t+sd*2)+.04*Math.sin(11*t+sd*3));const x=cx+Math.cos(t)*rr,y=cy+Math.sin(t)*rr*.9;a?m.lineTo(x,y):m.moveTo(x,y)}m.closePath()}
+function blobFill(m,b,p,W,H){if(p<=0)return;const e=1-Math.pow(1-Math.min(1,p),3);const put=(cx,cy,R,sd)=>{const g=m.createRadialGradient(cx,cy,0,cx,cy,R*1.18);g.addColorStop(0,'#000');g.addColorStop(.66,'#000');g.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=g;blobPath(m,cx,cy,R,sd);m.fill()};
+ put(b.x*W,b.y*H,b.R*W*e,b.s);b.sat.forEach(q=>{const pp=Math.max(0,(p-q.d)/(1-q.d));if(pp>0)put((b.x+q.dx)*W,(b.y+q.dy)*H,q.R*W*(1-Math.pow(1-pp,3)),q.s)})}
+const OFF=[document.createElement('canvas'),document.createElement('canvas')];
+function drawPano(cv,v,set,anim,full){const pi=PI[v],ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.globalAlpha=1;ctx.drawImage(pi.s,0,0,W,H);
+ if(full>=1){ctx.drawImage(pi.c,0,0,W,H);return}
+ const [m,t]=OFF;[m,t].forEach(c=>{if(c.width!=W||c.height!=H){c.width=W;c.height=H}});const mc=m.getContext('2d'),tc=t.getContext('2d'),B=blobs(v);mc.clearRect(0,0,W,H);
+ set.forEach(k=>blobFill(mc,B[k],1,W,H));if(anim)blobFill(mc,B[anim.k],anim.p,W,H);
+ tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);tc.drawImage(pi.c,0,0,W,H);tc.globalCompositeOperation='destination-in';tc.drawImage(m,0,0);tc.globalCompositeOperation='source-over';ctx.drawImage(t,0,0);
+ if(full>0){ctx.globalAlpha=full;ctx.drawImage(pi.c,0,0,W,H);ctx.globalAlpha=1}}
+function sizeCv(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px'}
+function paintCard(cv,v){const w=cv.parentNode.clientWidth;sizeCv(cv,w,w/PAR);const pi=loadPano(v);pi.ready.then(()=>{const set=revealed(v);drawPano(cv,v,set,null,set.length>=10?1:0)})}
+function panoReward(v,k,first){const cv=$('#rpc');if(!cv)return;const w=cv.parentNode.clientWidth;sizeCv(cv,w,w/PAR);const pi=loadPano(v),set=revealed(v).filter(j=>j!=k||!first),cap=$('#pcap');
+ pi.ready.then(()=>{drawPano(cv,v,set,null,set.length>=10?1:0);if(!first){cap.textContent=`${VAL[v].n} · ${revealed(v).length} of 10`;return}
+  cap.textContent='Your water brings the valley to life';const t0=performance.now()+500,last=revealed(v).length>=10;note(9,.5,.05,'sine',1.6);
+  const step=now=>{if(!document.body.contains(cv))return;const p=(now-t0)/2200;if(p<0){requestAnimationFrame(step);return}
+   if(p<=1){drawPano(cv,v,set,{k,p});requestAnimationFrame(step)}
+   else if(last&&p<=2){drawPano(cv,v,set.concat([k]),null,Math.min(1,p-1));requestAnimationFrame(step)}
+   else{drawPano(cv,v,set.concat([k]),null,last?1:0);cap.textContent=last?`The whole of ${VAL[v].n} is alive`:`${VAL[v].n} · ${revealed(v).length} of 10`;if(last)[0,4,7,9,12].forEach((s,q)=>note(s+5,q*.14,.07,'triangle',1.4))}};requestAnimationFrame(step)})}
+function panoView(v){const ov=document.createElement('div');ov.className='ov pv';const n=revealed(v).length,locked=P.max<v*10+1;
+ ov.innerHTML=`<div class="pvbox"><div class="pvscroll"><canvas id="pvc"></canvas></div><div class="pvt"><div><div class="pl">${VAL[v].p}</div><h2>${VAL[v].n}</h2></div><p>${locked?'Reach level '+(v*10+1)+' to begin this valley.':n>=10?'Every part of this valley is alive.':`${n} of 10 parts brought to life. Each level you finish washes colour into the next.`}</p></div><button class="btn main" data-x>Close</button></div>`;
+ document.body.appendChild(ov);const sc=ov.querySelector('.pvscroll'),h=Math.min(innerHeight*.6,sc.clientWidth/PAR*(innerWidth<700?1.9:1)),w=h*PAR,cv=$('#pvc');sizeCv(cv,w,h);
+ loadPano(v).ready.then(()=>{const set=revealed(v);drawPano(cv,v,set,null,set.length>=10?1:0);const nx=blobs(v)[Math.min(9,set.length)];sc.scrollLeft=Math.max(0,nx.x*w-sc.clientWidth/2)});
+ ov.onclick=e=>{if(e.target.closest('[data-x]')||e.target==ov)close(ov)}}
+// ---------- seasons, weather and mist
+function season(){const d=new Date(),m=d.getMonth(),dd=d.getDate();if((m==11)||(m==0&&dd<=6))return'xmas';if(m>=2&&m<=4)return'spring';if(m>=5&&m<=7)return'summer';if(m>=8&&m<=10)return'autumn';return'winter'}
+function scenery(){const W=G.cols*100,sv=$('#bsvg');if(!sv)return;let s='';const se=season();
+ if(se=='xmas'){const pts=[];for(let x=-10;x<=W+10;x+=W/22)pts.push(x);const y=x=>-44+18*Math.pow(Math.sin(Math.PI*((x+10)/(W+20))*3),2);
+  s+=`<path d="${pts.map((x,k)=>(k?'L':'M')+x+' '+y(x)).join(' ')}" stroke="#3b3b36" stroke-width="1.4" fill="none" opacity=".7"/>`+pts.slice(1,-1).map((x,k)=>`<circle class="bulb" cx="${x}" cy="${y(x)+5}" r="4.2" fill="${['#e2483d','#f2c14e','#4caf6a','#4a8fe0','#f07fb0'][k%5]}" style="animation-delay:${(k*.37)%2}s"/>`).join('');
+  G.deco.forEach((d,i)=>{if(d!='house')return;const x=i%G.cols*100,y0=((i/G.cols)|0)*100;s+=[[30,76],[36,62],[42,48],[50,30],[58,48],[64,62],[70,76]].map(([a,b],k)=>`<circle class="bulb" cx="${x+a}" cy="${y0+b}" r="2.8" fill="${['#f2c14e','#e2483d','#4caf6a'][k%3]}" style="animation-delay:${(k*.41+i*.13)%2}s"/>`).join('')})}
+ if(G.v==3||G.v==5)s+=`<g class="mist"><ellipse cx="${W*.3}" cy="${G.rows*40}" rx="${W*.45}" ry="60" fill="url(#mistg)"/><ellipse cx="${W*.8}" cy="${G.rows*70}" rx="${W*.4}" ry="50" fill="url(#mistg)" style="animation-delay:-9s"/></g>`;
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='scen';g.innerHTML=`<defs><radialGradient id="mistg"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`+s;sv.appendChild(g);
+ const fall={spring:['#8f6fd0','#a98be0'],autumn:['#c8742c','#a8502a'],xmas:null,summer:null,winter:null}[se];
+ if(fall)for(let k=0;k<5;k++){const p=document.createElementNS('http://www.w3.org/2000/svg','ellipse');p.setAttribute('class','fall');p.setAttribute('rx',5);p.setAttribute('ry',3);p.setAttribute('fill',fall[k%2]);p.style.setProperty('--x',(Math.random()*W)+'px');p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--h',(G.rows*100+80)+'px');p.style.animationDelay=(-Math.random()*12)+'s';p.style.animationDuration=(9+Math.random()*5)+'s';g.appendChild(p)}}
+function weather(seed){if(seed<4)return;const r=rng(seed*31+7);if(r()>.24)return;const bd=$('#board'),cv=document.createElement('canvas');cv.className='rain';const W=bd.clientWidth,H=bd.clientHeight;sizeCv(cv,W,H);bd.appendChild(cv);bd.classList.add('rainy');rainSound(3.4);
+ const ctx=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);ctx.scale(d,d);const drops=Array.from({length:90},()=>({x:Math.random()*W*1.3,y:Math.random()*H,l:10+Math.random()*14,v:9+Math.random()*6}));const t0=performance.now();
+ const step=now=>{const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);const a=t<.6?t/.6:t>3?Math.max(0,1-(t-3)/.8):1;ctx.strokeStyle=`rgba(90,120,150,${.45*a})`;ctx.lineWidth=1.3;ctx.beginPath();
+  drops.forEach(p=>{p.y+=p.v;p.x-=p.v*.25;if(p.y>H){p.y=-20;p.x=Math.random()*W*1.3}ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.l*.25,p.y-p.l)});ctx.stroke();
+  if(t<3.8&&document.body.contains(cv))requestAnimationFrame(step);else{cv.remove();bd.classList.remove('rainy');rainbow()}};requestAnimationFrame(step)}
+function rainbow(){const sv=$('#bsvg');if(!sv)return;const W=G.cols*100,g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','rbow');
+ g.innerHTML=['#e2483d','#f2a13e','#f2d24e','#6dbb5a','#4a8fe0','#7a5fc0'].map((c,k)=>`<path d="M${W*.15} 40 A ${W*.42-k*7} ${W*.28-k*6} 0 0 1 ${W*.85-0} 40" transform="translate(${k*7} 0)" stroke="${c}" stroke-width="7" fill="none" opacity=".5"/>`).join('');sv.insertBefore(g,sv.querySelector('.deco'));setTimeout(()=>g.remove(),5200)}
+// ---------- atmosphere: running water, the sea or the wind, and canaries
+let AMB=null,NB=null;
+function noise(a){if(!NB){const len=a.sampleRate*2,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.6+l*3}NB=b}return NB}
+function ambStart(v){ambStop();const a=ac();if(!a)return;const out=a.createGain();out.gain.setValueAtTime(0,a.currentTime);out.gain.linearRampToValueAtTime(1,a.currentTime+2.5);out.connect(a.destination);
+ const src=a.createBufferSource();src.buffer=noise(a);src.loop=true;
+ const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=1.1;const g1=a.createGain();g1.gain.value=.014;src.connect(bp);bp.connect(g1);g1.connect(out);
+ const lfo=a.createOscillator();lfo.frequency.value=.37;const lg=a.createGain();lg.gain.value=900;lfo.connect(lg);lg.connect(bp.frequency);
+ const sea=v==0||v==2,lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=sea?480:850;const g2=a.createGain();g2.gain.value=sea?.05:.022;src.connect(lp);lp.connect(g2);g2.connect(out);
+ const sw=a.createOscillator();sw.frequency.value=sea?.085:.05;const sg=a.createGain();sg.gain.value=sea?.04:.018;sw.connect(sg);sg.connect(g2.gain);lfo.start();sw.start();src.start();
+ const t=setInterval(()=>{if(Math.random()<.45)canary()},2300);AMB={out,src,lfo,sw,t}}
+function ambStop(){if(!AMB||!AC)return;const {out,src,lfo,sw,t}=AMB,a=AC;AMB=null;clearInterval(t);try{out.gain.cancelScheduledValues(a.currentTime);out.gain.setValueAtTime(out.gain.value,a.currentTime);out.gain.linearRampToValueAtTime(0,a.currentTime+.7);setTimeout(()=>{try{src.stop();lfo.stop();sw.stop();out.disconnect()}catch(e){}},800)}catch(e){}}
+function canary(){const a=ac();if(!a||!AMB)return;const t0=a.currentTime,n=3+Math.floor(Math.random()*6),base=2400+Math.random()*1600;for(let k=0;k<n;k++){const t=t0+k*.075,o=a.createOscillator(),g=a.createGain();o.type='sine';const f=base*(1+(k%2?.18:0)+Math.random()*.06);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.065);o.connect(g);g.connect(AMB.out);o.start(t);o.stop(t+.08)}}
+function rainSound(sec){const a=ac();if(!a)return;const s=a.createBufferSource();s.buffer=noise(a);s.loop=true;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1400;const g=a.createGain(),t=a.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.6);g.gain.setValueAtTime(.05,t+sec-.6);g.gain.linearRampToValueAtTime(0,t+sec+.4);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);s.stop(t+sec+.5)}
 // ---------- screens
 function show(id){['map','play'].forEach(s=>$('#'+s).classList.toggle('off',s!=id))}
 function stoneXY(j,v,w){return[w/2+Math.sin(j*.95+v*1.7)*(w*.3),70+j*78]}
-function showMap(){show('map');clearCoach();const w=Math.min(720,innerWidth)-40,max=P.max;let h='';
+function showMap(){show('map');clearCoach();ambStop();const w=Math.min(720,innerWidth)-40,max=P.max;let h='';
  VAL.forEach((v,vi)=>{const L0=vi*10+1,done=Array.from({length:10},(_,j)=>P.best['l'+(L0+j)]?1:0).reduce((a,b)=>a+b,0),locked=max<L0;
-  h+=`<div class="vcard ${locked?'lock':''}"><img src="${IMG(v.ban)}" alt="" loading="lazy">${done==10?'<div class="seal">FULL</div>':''}<div class="vt"><div><div class="pl">${v.p}</div><h2>${v.n}</h2></div><span class="cnt">${locked?'Opens at level '+L0:done+' / 10'}</span></div></div>`;
+  h+=`<div class="vcard ${locked?'lock':''} ${done==10?'alive':''}" data-v="${vi}"><canvas class="pcv" data-v="${vi}"></canvas>${done==10?'<div class="seal">FULL</div>':''}<div class="vt"><div><div class="pl">${v.p}</div><h2>${v.n}</h2></div><span class="cnt">${locked?'Opens at level '+L0:done+' / 10'}</span></div></div>`;
   const pts=Array.from({length:10},(_,j)=>stoneXY(j,vi,w)),H=pts[9][1]+60;
   const path=pts.map((p,j)=>j?`Q ${(pts[j-1][0]+p[0])/2+(j%2?40:-40)} ${(pts[j-1][1]+p[1])/2} ${p[0]} ${p[1]}`:`M ${p[0]} ${p[1]-70}`).join(' ');
   let dn=Math.max(0,Math.min(10,max-L0));
@@ -395,13 +512,13 @@ function showMap(){show('map');clearCoach();const w=Math.min(720,innerWidth)-40,
   h+=`<div class="trail" style="height:${H}px"><svg class="tp" viewBox="0 0 ${w} ${H}"><path class="bed" d="${path}"/>${max>=L0?`<path class="wa" id="wa${vi}" d="${wpath}"/><path class="fl" d="${wpath}"/>`:''}</svg>
   ${pts.map((p,j)=>{const L=L0+j,b=P.best['l'+L],cls=b?'done':L==max?'cur':L<max?'done':'lock';return `<button class="stone ${cls} ${P.just&&L==P.just+1?'pop':''}" data-l="${L}" style="left:${p[0]}px;top:${p[1]}px" ${cls=='lock'?'disabled':''}>${L}${b?`<span class="st">${'★'.repeat(b)}${'☆'.repeat(3-b)}</span>`:''}</button>`}).join('')}</div>`});
  h+=`<p class="tag" style="text-align:center;margin-top:24px">More valleys follow level 60</p>`;
- $('#trail').innerHTML=h;
+ $('#trail').innerHTML=h;$$('.pcv').forEach(cv=>paintCard(cv,+cv.dataset.v));
  // water flows on to the newly opened stone
  if(P.just){const vi=Math.floor(P.just/10)<6?Math.floor((P.just)/10):5,el=$('#wa'+Math.floor(Math.min(P.just,59)/10));if(el&&P.just%10){const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=Math.min(L,90);el.getBoundingClientRect();el.style.transition='stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .3s';el.style.strokeDashoffset=0}P.just=0;save()}
  const cur=$('.stone.cur');if(cur){const m=$('#map');m.scrollTo({top:Math.max(0,cur.getBoundingClientRect().top+m.scrollTop-innerHeight*.55),behavior:'smooth'})}
  const n=dayN(),dd=P.daily[n];$('#dly').innerHTML=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#9fd0f2" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3z"/></svg><div style="text-align:left"><div class="dn">Daily valley</div><small>No. ${n}${P.streak.n&&P.streak.last>=n-1?` · ${P.streak.n} day streak`:''}</small></div><span class="go ${dd?'done':''}">${dd?'★'.repeat(dd):'Play'}</span>`;
  $('#gcount').textContent=P.guide.length+' / '+GUIDE.length}
-$('#trail').onclick=e=>{const b=e.target.closest('.stone');if(b&&!b.disabled){tock();start(+b.dataset.l)}};
+$('#trail').onclick=e=>{const vc=e.target.closest('.vcard');if(vc){panoView(+vc.dataset.v);return}const b=e.target.closest('.stone');if(b&&!b.disabled){tock();start(+b.dataset.l)}};
 $('#dly').onclick=()=>start(0,true);
 $('#gbtn').onclick=()=>{const ov=document.createElement('div');ov.className='ov';ov.style.alignItems='start';
  ov.innerHTML=`<div class="box" style="width:min(760px,100%);text-align:left"><h2>Field guide</h2><p>${P.guide.length} of ${GUIDE.length} found. Each one is a painting from the Flow &amp; Wash library, collected by watering the valleys.</p>

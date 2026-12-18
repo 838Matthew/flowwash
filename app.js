@@ -11,9 +11,12 @@ const LD=['Features, hatching, three or four washes.','No face. Light and shadow
 const START=new Date(2026,11,18);
 const I={check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',lock:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
  brush:'<svg class="i" viewBox="0 0 24 24"><path d="M20 4L10 14M9 15c-2 0-3 1-3 3s-1 2-2 2c3 1 7 0 7-3 0-1-.7-2-2-2z"/></svg>',dl:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
- arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',link:'<svg class="i" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 01-1 1H6a1 1 0 01-1-1V8a1 1 0 011-1h4"/></svg>'};
+ expand:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',link:'<svg class="i" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 01-1 1H6a1 1 0 01-1-1V8a1 1 0 011-1h4"/></svg>'};
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const THEMES={grey:'#1a1a1c',chalk:'#f5f5f7'};
+function applyTheme(){const t=load('fw.theme','grey'),r=t=='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'grey':'chalk'):t;document.documentElement.dataset.theme=r;const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content',THEMES[r])}
+applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 const SHELL=FW.shell||'fw-shell',IMGC='fw-img';
 let done=load('fw.done',{}),drawn=load('fw.drawn',{}),course=load('fw.course',{});
 const PH0={mode:'3',blur:0,bal:0,mir:false,grid:'2',paper:'A5',ori:'P',cw:15,ch:20,z:1,cx:.5,cy:.5,src:null};
@@ -60,7 +63,7 @@ const L=[
 ['The line that wanders','Charles Reid','One continuous line, broken where light hits it.',['Start at the head or the top edge.','Keep the pen on the paper. Let the line leave and come back.','Break the line where the light is strongest.','Add one wash. Let it run past the lines.'],'p:fr:1:10:3'],
 ['Ink first, no pencil','Marc Taro Holmes','Commit. No rubbing out. It makes you look harder.',['Put the pencil away.','Start with the biggest, simplest shape.','A wrong line stays. Draw the right one next to it.','Ten minutes, then one wash.'],'p:ms:1:10:3'],
 ['Lost and found edges','Charles Reid','Not every edge needs a line. Let some melt away.',['Find the edges that touch something the same value.','Leave those open. The eye fills them in.','Keep the hardest edge where you want people to look.','Gesture level drawings show this well.'],'p:mp:2:5:4'],
-['The level ladder','Flowwash','Same subject, four levels, faster each time.',['Study for 10 minutes.','Sketch for 5 minutes.','Gesture for 2 minutes.','Spark for 1 minute. Compare all four. Which feels most alive?'],'lad'],
+['The level ladder','Flow & Wash','Same subject, four levels, faster each time.',['Study for 10 minutes.','Sketch for 5 minutes.','Gesture for 2 minutes.','Spark for 1 minute. Compare all four. Which feels most alive?'],'lad'],
 ['Tea, milk and honey','Marc Taro Holmes','Three passes: thin and light, then medium, then thick darks.',['Tea: one pale wash over almost everything, wet into wet.','Let it dry. Milk: the middle shapes, a little thicker.','Honey: small, thick, dark accents. Few of them.','Stop at three passes. Really.'],'p:ms:1:15:2'],
 ['Wet into wet','Joseph Zbukvic','Timing is the skill: paint into paint at the right moment.',['Wet a sky with tea-strength colour.','Wait until the shine just starts to go.','Drop in cream-strength colour for distant hills.','Soft edges mean it worked.'],'p:mm:2:5:4'],
 ['Charge the colour','Alvaro Castagnet','Drop a second colour into a wet wash and let them mix on the paper.',['Paint a boat hull in one colour.','While wet, touch a second colour into one end.','Do not stir. Let the water do it.','Leave a white gap at the waterline.'],'p:bt:2:10:3'],
@@ -84,7 +87,7 @@ const DR=[
 ['Tea, milk and honey','Holmes','Three passes, light to dark, thin to thick.',14],
 ['Shapes, not things','Castagnet','Two values only. Find the one big shape.',1],
 ['Value thumbnail','Blaukopf','A 5-minute plan before you paint.',2],
-['The level ladder','Flowwash','One subject at all four levels, faster each time.',13]];
+['The level ladder','Flow & Wash','One subject at all four levels, faster each time.',13]];
 const TEACH=[
 ['Joseph Zbukvic','Mood, light and water control. His ladder: tea, coffee, milk, cream, butter. Big shapes, few darks.','https://principlegallery.com/gallery/joseph-zbukvic/'],
 ['Alvaro Castagnet','Shapes, not things. Bold darks, charged colour, fearless big brushes.','https://mymodernmet.com/alvaro-castagnet-paintings/'],
@@ -108,7 +111,8 @@ return `<div class="scr today"><div class="thead"><div class="eyebrow">${longD(t
 <div class="stats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${cnt}</b><span>drawn</span></div><div class="card stat"><b>${nDone()}<small style="font-size:16px;color:var(--mute)">/30</small></b><span>course days</span></div></div>
 <div class="days">${days}</div>
 <div class="badges">${B}</div>
-<div class="card more"><div><h3>Want more?</h3><span class="note">${NF.toLocaleString()} drawings, one after another.</span></div><button class="btn ghost sm" data-act="pall">Practise freely</button></div></div></div>`}
+<div class="card more"><div><h3>Want more?</h3><span class="note">${NF.toLocaleString()} drawings, one after another.</span></div><button class="btn ghost sm" data-act="pall">Practise freely</button></div>
+<div class="card more" style="flex-direction:column;align-items:stretch"><div><h3>Appearance</h3><span class="note">Space grey, chalk, or follow your device.</span></div>${seg('theme',[['grey','Space grey'],['chalk','Chalk'],['auto','Auto']],load('fw.theme','grey'),'theme','wide')}</div></div></div>`}
 
 const itemCard=(i,j)=>{const f=F[i];return `<button class="cat item" data-act="open" data-fig="${i}" style="--j:${Math.min(j,24)}"><img class="sheet" src="${TH(f)}" alt="" loading="lazy"><h3>${esc(f[1])}</h3><span>${esc(f[2])}</span></button>`};
 function results(){const q=S.q.trim().toLowerCase();if(!q)return '';const r=[];for(let i=0;i<NF&&r.length<60;i++){const f=F[i];if((f[1]+' '+f[2]+' '+CATS[f[3]][1]).toLowerCase().includes(q))r.push(i)}
@@ -151,6 +155,7 @@ function ex(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,nav
 const tms=[[0,'Off'],[1,'1'],[2,'2'],[5,'5'],[10,'10'],[15,'15']];
 return `<div class="scr exs"><div class="exhead"><button class="back" data-act="close">‹ Close</button>${nav?`<span class="count">${S.lvSeq?LV[lv]+' · ':''}${S.pos+1} of ${n}</span>`:''}</div>
 <div class="ex"><div class="exL"><div class="stagebox ${S.hid&&!S.reveal?'hide':''}" id="sb"><img class="sheet ${sl}" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">
+<button class="fsbtn" data-act="fs" aria-label="Full screen">${I.expand}</button>
 ${S.sprint?`<div class="sprint"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}</div>
 ${nav?`<div class="nav"><button class="btn ghost" data-act="prev" aria-label="Previous drawing">‹ Previous</button><button class="btn" data-act="next" aria-label="Next drawing">Next ›</button></div>`:''}
 <button class="btn ghost full" id="peek" style="margin-top:10px;${S.hid&&!S.reveal?'':'display:none'}">Hold to peek</button></div>
@@ -170,13 +175,40 @@ ${MY[f[0]]?`<button class="chip" style="width:100%;margin-top:8px" data-act="cmp
 <button class="chip" style="width:100%;margin:12px 0 0;text-align:left" data-act="tip">Tape and hatching tips ${S.tip?'−':'+'}</button>
 ${S.tip?`<div class="card tip" style="margin-top:8px">Tape a 1 cm border on your sheet for a clean white edge.<br>Hatch the shadow side at about 45 degrees, lines 2 mm apart. Light comes from the upper left.<br>Wash the pale colour first, the darker shadow second.</div>`:''}</div></div></div>`}
 
+/* ---------- Full screen drawing ---------- */
+function fs(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;const hid=S.hid&&!S.reveal;
+return `<div class="fs ${S.bare?'bare':''}"><div class="fsimg ${hid?'hide':''}" id="sb"><img class="${sl}" id="fsi" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false"></div>
+<div class="fstop glass"><button class="back" data-act="fsx">‹ Exit</button><span class="count">${esc(f[1])}${n>1?` · ${S.pos+1} of ${n}`:''}</span>${!S.sprint&&S.tm?`<button class="chip fst" data-act="go"><span id="tmv">${fmt(S.run?S.left:S.tm*60)}</span> ${S.run?'■':'▶'}</button>`:''}</div>
+${S.sprint?`<div class="sprint fsspr"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}
+${n>1?`<button class="fsnav l glass" data-act="prev" aria-label="Previous">‹</button><button class="fsnav r glass" data-act="next" aria-label="Next">›</button>`:''}
+<div class="fsbot">${S.lvSeq?`<span class="glass fslab">${LV[lv]}</span>`:`<div class="glass fsseg">${seg('fslv',LV.map((l,i)=>[i,l]),lv,'lv')}</div>`}${hid||S.flash?`<button class="btn ghost sm glass" id="peek" style="${hid?'':'display:none'}">Hold to peek</button>`:''}</div>
+<p class="fshint"><span class="rot">Turn your phone sideways for a bigger view. </span>Tap to hide the controls. Double-tap or pinch to zoom.</p></div>`}
+function wireFs(){const box=$('#sb'),im=$('#fsi');if(!box||!im)return;const v={s:1,x:0,y:0};const pts=new Map();let d0=0,s0=1,m0=null,moved=false,t0=0,lastTap=0,tapT=0,sx=0,sy=0;
+const apply=()=>{im.style.transform=v.s==1?'':`translate(${v.x}px,${v.y}px) scale(${v.s})`};
+const clamp=()=>{const r=box.getBoundingClientRect();v.s=Math.max(1,Math.min(5,v.s));const W=r.width,H=r.height;v.x=Math.min(0,Math.max(W-W*v.s,v.x));v.y=Math.min(0,Math.max(H-H*v.s,v.y));if(v.s==1){v.x=0;v.y=0}};
+const zoomAt=(cx,cy,ns)=>{const r=box.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,k=ns/v.s;v.x=px-(px-v.x)*k;v.y=py-(py-v.y)*k;v.s=ns;clamp();apply()};
+im.style.transformOrigin='0 0';
+box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;t0=Date.now();sx=e.clientX;sy=e.clientY;im.style.transition='none';
+ if(pts.size==2){const q=[...pts.values()];d0=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);s0=v.s;m0={x:(q[0].x+q[1].x)/2,y:(q[0].y+q[1].y)/2}}});
+box.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true;o.x=e.clientX;o.y=e.clientY;
+ if(pts.size==2&&d0>0){const q=[...pts.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y),m={x:(q[0].x+q[1].x)/2,y:(q[0].y+q[1].y)/2};zoomAt(m.x,m.y,s0*d/d0);v.x+=m.x-m0.x;v.y+=m.y-m0.y;m0=m;clamp();apply()}
+ else if(pts.size==1&&v.s>1){v.x+=dx;v.y+=dy;clamp();apply()}});
+const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size)return;d0=0;im.style.transition='';const dx=e.clientX-sx,dy=e.clientY-sy;
+ if(!moved&&Date.now()-t0<300){const now=Date.now();if(now-lastTap<320){clearTimeout(tapT);lastTap=0;im.style.transition='transform .45s cubic-bezier(.22,1,.36,1)';zoomAt(e.clientX,e.clientY,v.s>1?1:2.5)}
+  else{lastTap=now;tapT=setTimeout(()=>{S.bare=!S.bare;const f=$('.fs');f&&f.classList.toggle('bare',S.bare)},330)}}
+ else if(v.s==1&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3&&S.seq.length>1)step(dx<0?1:-1,!!S.sprint)};
+['pointerup','pointercancel'].forEach(t=>box.addEventListener(t,up));
+box.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,v.s*Math.exp(-e.deltaY/300))},{passive:false})}
+function fsEnter(){S.full=true;S.bare=false;const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)}catch(e){}render()}
+function fsExit(){S.full=false;try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}render()}
+
 /* ---------- Photo tool ---------- */
 const PS={A6:[10.5,14.8],A5:[14.8,21],A4:[21,29.7],S:[20,20]};
 function paperDims(){const p=S.ph;let w,h;if(p.paper=='C'){w=+p.cw||10;h=+p.ch||10}else{[w,h]=PS[p.paper];if(p.paper!='S'&&p.ori=='L')[w,h]=[h,w]}return[Math.max(1,w),Math.max(1,h)]}
 function photo(){const p=S.ph;const g=(k,l)=>seg('ph'+k,l,p[k],'ph',k=='mode'?'wide':'').replace(/data-act="ph"/g,`data-act="ph" data-k="${k}"`);const vm='235'.includes(p.mode);
 return `<div class="scr phs"><h1 class="big">Photo</h1><p class="lead">Load a reference, see it simply, crop it and grid it for your paper.</p>
-<div class="ex"><div class="exL">${p.src?`<div class="canvwrap"><canvas id="cv"></canvas><div class="gridov" id="gov"></div></div>
-<div class="row" style="justify-content:center;margin-top:4px"><button class="btn ghost sm" id="cmp">Hold to see original</button><button class="chip" data-act="rcrop">Reset crop</button></div>
+<div class="ex"><div class="exL">${p.src?`<div class="${S.phfs?'phfs':''}"><div class="canvwrap"><canvas id="cv"></canvas><div class="gridov" id="gov"></div></div>
+<div class="row phrow" style="justify-content:center;margin-top:4px"><button class="btn ghost sm" id="cmp">Hold to see original</button><button class="chip" data-act="phfs">${S.phfs?'Exit full screen':I.expand+' Full screen'}</button>${S.phfs?'':'<button class="chip" data-act="rcrop">Reset crop</button>'}</div></div>
 <div class="eyebrow" style="margin-top:14px">Zoom <span id="zv">${p.z.toFixed(1)}</span>×. Drag to move, pinch to zoom.</div><input type="range" min="1" max="5" step="0.05" value="${p.z}" data-act="zoom" class="rng">
 <p class="note" id="cap"></p>`:`<div class="empty">No photo yet<label class="btn" style="cursor:pointer">Choose a photo<input type="file" accept="image/*" data-act="file" style="display:none"></label><button class="btn ghost" data-act="sample">Try a sample</button></div>`}</div>
 <div class="exR">${p.src?`<label class="btn ghost sm" style="margin-bottom:14px;cursor:pointer">Change photo<input type="file" accept="image/*" data-act="file" style="display:none"></label>`:''}
@@ -278,7 +310,7 @@ function fillMine(){$$('img[data-my]').forEach(el=>IDB.get(el.dataset.my).then(b
 /* ---------- Offline: app + previews precached, full drawings saved as you go or all at once ---------- */
 const ALLIMG=()=>F.flatMap(f=>[0,1,2,3].map(l=>IMG(f,l)));
 let dlRun=false;
-async function offline(){const el=$('#offl');if(!el)return;if(!('caches' in window)||!navigator.serviceWorker){el.textContent='This browser cannot save Flowwash for offline use.';return}
+async function offline(){const el=$('#offl');if(!el)return;if(!('caches' in window)||!navigator.serviceWorker){el.textContent='This browser cannot save Flow &amp; Wash for offline use.';return}
 try{const sh=(await (await caches.open(SHELL)).keys()).length,im=(await (await caches.open(IMGC)).keys()).length,tot=NF*4,need=FW.shellN||0;const e2=$('#offl');if(!e2)return;
 const appOK=sh>=need;const bar=$('#dlbar');bar&&(bar.style.width=Math.min(100,im/tot*100)+'%');
 e2.innerHTML=(appOK?`${I.check}App and all ${NF.toLocaleString()} previews saved. `:`Saving the app: ${sh} of ${need} files. `)+`Full drawings saved: <b>${im.toLocaleString()} of ${tot.toLocaleString()}</b>. ${im>=tot?'Everything works with no signal.':'Drawings you open save themselves.'}`;
@@ -291,14 +323,14 @@ function toast(msg,fn){let t=$('.toast');if(t)t.remove();t=document.createElemen
 
 /* ---------- Render ---------- */
 const TABS=[['today','Today'],['lib','Library'],['learn','Learn'],['photo','Photo']];
-function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'learn':b=learn();break;case'lsn':b=lesson();break;case'photo':b=photo();break;case'cmp':b=cmp();break;default:b=ex()}
+function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'learn':b=learn();break;case'lsn':b=lesson();break;case'photo':b=photo();break;case'cmp':b=cmp();break;default:b=S.full?fs():ex()}
 const tb=['today','lib','learn','photo'].includes(S.scr);
 $('#app').innerHTML=b+(tb?`<nav class="tabbar glass">${seg('tab',TABS,S.scr,'scr')}</nav>`:'');
 const sc=$('.scr');if(sc){if(still)sc.classList.add('still');[...sc.children].forEach((el,n)=>el.style.setProperty('--i',Math.min(n,8)))}
 if(S.scr=='photo'&&S.ph.src){wirePhoto();if(img.src&&imgOK&&img.src.endsWith(S.ph.src.replace(/^\.?\//,'')))draw();else loadSrc(S.ph.src)}
 if(S.scr=='lib'&&S.cat==null){offline();fillMine()}
 if(S.scr=='cmp')wireCmp();
-if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const pre=new Image();pre.src=IMG(F[nx],S.lvSeq?S.lvSeq[(S.pos+1)%S.seq.length]:S.lv)}wireSwipe()}
+if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const pre=new Image();pre.src=IMG(F[nx],S.lvSeq?S.lvSeq[(S.pos+1)%S.seq.length]:S.lv)}if(S.full)wireFs();else wireSwipe()}
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function render(still){const old=blobState();const go=()=>{paint(still);blobs(old)};
@@ -322,8 +354,8 @@ else if(a.startsWith('ph:')){S.ph.mode=a.split(':')[1];savePh();S.scr='photo';re
 else if(a.startsWith('sp:')){const p=a.split(':'),sec=+(S.sprSel||p[1]);practise(shuffle(catsIdx(p[2])).slice(0,40),0,{sprint:sec,lv:sec<=60?2:3})}
 else if(a=='lad'){const pool=catsIdx('mp,fr,bt,ms'),fi=pool[Math.random()*pool.length|0];practise([fi,fi,fi,fi],0,{lvSeq:[0,1,2,3],tm:10})}}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px');b.classList.remove('drop');void b.offsetWidth;b.classList.add('drop')},{passive:true});
-const leave=()=>{stop();S.sprint=0;S.lvSeq=null;S.lv=load("fw.lv",S.lv);S.scr=S.from||'today';if(S.scr=='ex')S.scr='today';render()};
-document.addEventListener('keydown',e=>{if(S.scr=='cmp'&&e.key=='Escape'){S.scr='ex';render();return}if(S.scr!='ex'||e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')step(1,!!S.sprint);else if(e.key=='ArrowLeft')step(-1,!!S.sprint);else if(e.key=='Escape')leave()});
+const leave=()=>{stop();S.full=false;S.sprint=0;S.lvSeq=null;S.lv=load("fw.lv",S.lv);S.scr=S.from||'today';if(S.scr=='ex')S.scr='today';render()};
+document.addEventListener('keydown',e=>{if(S.scr=='cmp'&&e.key=='Escape'){S.scr='ex';render();return}if(S.scr=='photo'&&S.phfs&&e.key=='Escape'){S.phfs=false;render(true);return}if(S.scr!='ex'||e.target.tagName=='INPUT')return;if(S.full&&e.key=='Escape'){fsExit();return}if(e.key=='ArrowRight')step(1,!!S.sprint);else if(e.key=='ArrowLeft')step(-1,!!S.sprint);else if(e.key=='Escape')leave()});
 document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.cat,.day,.sg,.lesson,.drill')&&navigator.vibrate)navigator.vibrate(8);const t=e.target.closest('[data-act]');if(!t||t.tagName=='INPUT')return;const a=t.dataset.act,i=t.dataset.i;
 if(a=='scr'){if(i==S.scr&&S.cat==null)return;stop();S.scr=i;S.cat=null;render()}
 else if(a=='cat'){S.cat=+i<0?null:+i;render()}
@@ -349,6 +381,10 @@ else if(a=='ph'){pick(t);S.ph[t.dataset.k]=i;savePh();setTimeout(()=>render(true
 else if(a=='rcrop'){Object.assign(S.ph,{z:1,cx:.5,cy:.5});savePh();const zr=$('[data-act=zoom]');zr&&(zr.value=1);draw()}
 else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
 else if(a=='dlall')dlAll();
+else if(a=='fs')fsEnter();
+else if(a=='fsx')fsExit();
+else if(a=='phfs'){S.phfs=!S.phfs;render(true)}
+else if(a=='theme'){pick(t);save('fw.theme',i);setTimeout(applyTheme,120)}
 else if(a=='lsn'){S.lsn=+i;S.scr='lsn';render();$('.scr')&&($('.scr').scrollTop=0)}
 else if(a=='lback'){S.scr='learn';render()}
 else if(a=='lgo')lessonGo(+i);
@@ -377,5 +413,5 @@ addEventListener('resize',()=>blobs());
 else if(h=='sample'){S.scr='photo';S.ph.src='img/figs/s2r3-1.jpg'}else if(h=='ex'){S.scr='ex';S.seq=catIdx(0);S.pos=3;S.fig=S.seq[3]}else if(h=='sprint'){S.from='today';setTimeout(()=>practise(catsIdx(PEOPLE).slice(0,9),0,{sprint:30,lv:2}),0)}})();
 render(true);
 if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller;
-navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('A new version of Flowwash is ready. Tap to update.',()=>location.reload());had=true;offline()});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('A new version of Flow & Wash is ready. Tap to update.',()=>location.reload());had=true;offline()});
 addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{}))}

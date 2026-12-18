@@ -113,3 +113,13 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stro
  .exT{font-size:44px}
 }
 @media(min-width:1100px){.lib.figs{grid-template-columns:repeat(5,1fr)}.lib.cats{grid-template-columns:repeat(4,1fr)}}
+/* v5: rating, compare, your paintings */
+.rate{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr;gap:12px}
+.pair figure{margin:0}.pair canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(60,50,40,.12)}
+.pair figcaption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+canvas.pan{touch-action:none;cursor:grab}
+h2.sub{font-size:30px;margin:28px 0 10px}
+.mine{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,220px);gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.mine .cat{scroll-snap-align:start;padding:10px}
+@media(min-width:700px){.pair{grid-template-columns:1fr 1fr;gap:20px}.pair.one{grid-template-columns:1fr;max-width:calc((100dvh - 330px)*4/3)}.scr.cmps{padding-top:calc(env(safe-area-inset-top) + 24px)}}

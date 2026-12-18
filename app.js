@@ -77,8 +77,11 @@ const gv=$('#gov'),gr=p.grid;gv.style.backgroundImage='none';gv.style.boxShadow=
 if(gr!='0'){const cm=gr=='3'?null:+gr;const bw=cm?cm/w*100:33.333,bh=cm?cm/h*100:33.333;gv.style.backgroundImage='linear-gradient(to right,rgba(255,255,255,.85) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.85) 1px,transparent 1px)';gv.style.backgroundSize=`${bw}% ${bh}%`;gv.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,.85)'}
 const nm=p.paper=='C'?'Custom':{A6:'A6',A5:'A5',A4:'A4',S:'Square'}[p.paper];
 $('#cap').textContent=`${nm} · ${+w.toFixed(1)} × ${+h.toFixed(1)} cm`+(gr=='0'?'':gr=='3'?' · thirds':` · each square is ${gr} cm on your paper`)+' · cropped to paper shape'}
-function render(){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'photo':b=photo();break;default:b=ex()}
-const tb=S.scr!='ex';$('#app').innerHTML=b+(tb?`<nav class="tabbar glass">${[['today','Today'],['lib','Library'],['photo','Photo']].map(t=>`<button data-act="scr" data-i="${t[0]}" aria-current="${S.scr==t[0]}">${t[1]}</button>`).join('')}</nav>`:'');
+function render(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'photo':b=photo();break;default:b=ex()}
+const tb=S.scr!='ex';const TB=['today','lib','photo'];const pi=Math.max(0,TB.indexOf(S.scr)),pp=S.prevTab==null?pi:S.prevTab;
+$('#app').innerHTML=b+(tb?`<nav class="tabbar glass" style="--p:${pp}"><span class="ind"></span>${[['today','Today'],['lib','Library'],['photo','Photo']].map(t=>`<button data-act="scr" data-i="${t[0]}" aria-current="${S.scr==t[0]}">${t[1]}</button>`).join('')}</nav>`:'');
+const sc=$('.scr');if(sc){if(still)sc.classList.add('still');[...sc.children].forEach((el,n)=>el.style.setProperty('--i',n));sc.querySelectorAll('.day').forEach((el,n)=>el.style.setProperty('--j',n))}
+if(tb){S.prevTab=pi;requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('.tabbar');n&&n.style.setProperty('--p',pi)}))}
 if(S.scr=='photo'&&S.ph.src){S.ph.src.startsWith('blob:')?loadSrc(S.ph.src):loadSrc(S.ph.src)}
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
 function stop(){clearInterval(tid);clearInterval(fid);S.run=false;S.hid=false}
@@ -86,18 +89,19 @@ function flashOn(){clearInterval(fid);const upd=()=>{const b=$('#sb'),pk=$('#pee
 if(!S.flash||S.reveal){S.hid=false;upd();return}let c=0;S.hid=false;fid=setInterval(()=>{c=(c+1)%13;S.hid=c>=5;upd()},1000)}
 function openFig(i,key){stop();S.fig=i;S.lv=0;S.dayKey=key||null;S.tip=false;S.scr='ex';render();flashOn()}
 document.addEventListener('pointerdown',e=>{const s=document.createElement('span');s.className='ring';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1700);const b=e.target.closest('.btn');if(b){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}},{passive:true});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.tagName=='INPUT')return;const a=t.dataset.act,i=t.dataset.i;
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.btn');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.cat,.day,.tabbar button')&&navigator.vibrate)navigator.vibrate(8);const t=e.target.closest('[data-act]');if(!t||t.tagName=='INPUT')return;const a=t.dataset.act,i=t.dataset.i;
 if(a=='scr'){stop();S.scr=i;S.cat=null;render()}
 else if(a=='cat'){S.cat=+i<0?null:+i;render()}
 else if(a=='open'){openFig(+t.dataset.fig,null)}
 else if(a=='day'){const o=+t.dataset.o;if(o>0)return;const d=addD(todayD(),o);openFig(figFor(d),dk(d))}
 else if(a=='close'){stop();S.scr='today';render()}
-else if(a=='lv'){S.lv=+i;render();flashOn()}
-else if(a=='tm'){stop();S.tm=+i;render();flashOn()}
+else if(a=='lv'){S.lv=+i;render(true);const im=$('#sb img');im&&im.classList.add('fade');flashOn()}
+else if(a=='tm'){stop();S.tm=+i;render(true);flashOn()}
 else if(a=='go'){if(S.run){stop();render();return}S.run=true;S.left=S.tm*60;render();tid=setInterval(()=>{S.left--;const v=$('#tmv');if(S.left<=0){stop();render();const v2=$('#tmv');v2&&(v2.textContent='Pens down');return}v&&(v.textContent=fmt(S.left))},1000);flashOn()}
-else if(a=='tip'){S.tip=!S.tip;render();flashOn()}
+else if(a=='tip'){S.tip=!S.tip;render(true);flashOn()}
 else if(a=='done'){done[S.dayKey||dk(todayD())]=true;save('fw.done',done);t.textContent='Drawn. Streak '+streak()}
-else if(a=='ph'){S.ph[t.dataset.k]=t.dataset.v;save('fw.ph',{...S.ph,src:null});render()}
+else if(a=='ph'){S.ph[t.dataset.k]=t.dataset.v;save('fw.ph',{...S.ph,src:null});render(true)}
 else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';render()}
 });
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;

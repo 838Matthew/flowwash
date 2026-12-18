@@ -58,3 +58,24 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stro
 .lib.figs{grid-template-columns:repeat(2,1fr)}
 @media(min-width:760px){.lib{grid-template-columns:repeat(3,1fr)}.lib.figs{grid-template-columns:repeat(4,1fr)}.ex{flex-direction:row}.ex>*{flex:1;min-width:0}.big{font-size:52px}.scr{padding-left:40px;padding-right:40px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--spring:cubic-bezier(.34,1.45,.64,1)}
+.btn,.chip,.cat,.day,.tabbar button,.back{transition:transform .6s var(--spring),background-color .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn:active,.chip:active,.cat:active,.day:not(.lock):active,.tabbar button:active{transform:scale(.955);transition-duration:.12s}
+.btn:hover{box-shadow:0 8px 22px rgba(43,42,40,.22)}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 70%)}
+.btn.ghost::before{background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(63,107,130,.16),transparent 70%)}
+.btn:hover::before{opacity:1}
+.scr>*{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+.scr{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.scr.still>*{animation:none}
+.days .day{animation:rise .9s var(--ease) both;animation-delay:calc(var(--j,0)*55ms + 250ms)}
+.scr.still .days .day{animation:none}
+.tabbar{overflow:hidden}
+.tabbar .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:14px;background:rgba(43,42,40,.92);transform:translateX(calc(var(--p,0)*100%));transition:transform .75s var(--spring);box-shadow:0 6px 16px rgba(43,42,40,.25)}
+.tabbar button{position:relative;z-index:1;background:none!important}
+.tabbar button[aria-current=true]{color:#fff}
+.fade{animation:fadeimg .8s var(--ease)}
+@keyframes fadeimg{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.glass{transition:transform .7s var(--spring)}

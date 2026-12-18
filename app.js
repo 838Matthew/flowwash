@@ -107,7 +107,7 @@ const nlC=nl<0?`<div class="card more"><div><div class="eyebrow">Course</div><h3
 :`<button class="card tap more" data-act="lsn" data-i="${nl}" style="text-align:left;border:0;width:100%;font:inherit;color:inherit;cursor:pointer"><div><div class="eyebrow">Course · Day ${nl+1} of 30</div><h3>${L[nl][0]}</h3><span class="note">${L[nl][1]} · ${L[nl][2]}</span></div>${I.arrow}</button>`;
 return `<div class="scr today"><div class="thead"><div class="eyebrow">${longD(t)}</div><h1 class="big">Today</h1><p class="lead">One drawing a day, at your level: <b>${LV[lv]}</b>.</p></div>
 <div class="hero card"><img class="sheet" src="${IMG(f,lv)}" alt="${esc(f[1])}"><div class="herobar"><div><h3 class="title">${esc(f[1])}</h3><span class="note">${esc(f[2])} · ${CATS[f[3]][1]}</span></div><button class="btn" data-act="day" data-o="0">${done[dk(t)]?'Again':'Begin'}</button></div></div>
-<div class="trest">${nlC}
+<div class="trest">${needBackup()?`<div class="card more"><div><h3>Back up your progress</h3><span class="note">${load('fw.backup',null)?'It has been over a week.':'You have not made a backup yet.'} Takes a few seconds.</span></div><button class="btn sm" data-act="bkgo">Back up</button></div>`:''}${nlC}
 <div class="stats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${cnt}</b><span>drawn</span></div><div class="card stat"><b>${nDone()}<small style="font-size:16px;color:var(--mute)">/30</small></b><span>course days</span></div></div>
 <div class="days">${days}</div>
 <div class="badges">${B}</div>
@@ -175,6 +175,49 @@ ${S.tm?`<button class="btn full" data-act="go">${S.run?'Stop':'Start'}</button>`
 ${MY[f[0]]?`<button class="chip" style="width:100%;margin-top:8px" data-act="cmpopen" data-fig="${S.fig}">See my last one, ${MY[f[0]].d.slice(8)}/${MY[f[0]].d.slice(5,7)}</button>`:''}
 <button class="chip" style="width:100%;margin:12px 0 0;text-align:left" data-act="tip">Tape and hatching tips ${S.tip?'−':'+'}</button>
 ${S.tip?`<div class="card tip" style="margin-top:8px">Tape a 1 cm border on your sheet for a clean white edge.<br>Hatch the shadow side at about 45 degrees, lines 2 mm apart. Light comes from the upper left.<br>Wash the pale colour first, the darker shadow second.</div>`:''}</div></div></div>`}
+
+/* ---------- You: progress wall, insights, backup ---------- */
+function bestStreak(){const ks=Object.keys(done).filter(k=>done[k]).sort();let best=0,run=0,prev=null;for(const k of ks){const d=new Date(k+'T12:00:00');run=prev&&Math.round((d-prev)/864e5)==1?run+1:1;best=Math.max(best,run);prev=d}return best}
+const FIX=[[19,'Darks','Save a few butter-strength darks for the very end.'],[5,'Whites','Circle your whites in pencil first and paint around them.'],[1,'Big shapes','Squint, then paint the one big shape before any detail.']];
+function insight(){const ms=Object.values(MY).filter(m=>m.ck&&m.ck.length).sort((a,b)=>b.t-a.t).slice(0,12);if(ms.length<1)return null;
+ const hit=[0,1,2].map(i=>ms.filter(m=>m.ck[i]).length/ms.length);const w=hit.indexOf(Math.min(...hit));return{n:ms.length,hit,w}}
+function hardest(){const c={};Object.entries(RATE).forEach(([id,r])=>{const f=F.find(x=>x[0]==id);if(!f)return;const k=f[3];c[k]=c[k]||[0,0];c[k][0]++;if(r.r==2)c[k][1]++});
+ let best=null;Object.entries(c).forEach(([k,v])=>{if(v[0]>=2&&v[1]/v[0]>=.4&&(!best||v[1]/v[0]>best[1]))best=[+k,v[1]/v[0]]});return best}
+function heat(){const t=todayD(),start=addD(t,-7*12-((t.getDay()+6)%7));let h='';for(let i=0;i<7*13;i++){const d=addD(start,i);if(d>t)break;const k=dk(d);h+=`<i class="${done[k]?'on':''} ${k==dk(t)?'now':''}" title="${k}"></i>`}return h}
+function you(){const st=streak(),bs=bestStreak(),cnt=Object.keys(drawn).length,ml=myList(),ins=insight(),hd=hardest(),lb=load('fw.backup',null);
+const first=ml[ml.length-1],last=ml[0];
+const percat=CATS.map((c,i)=>{const ix=catIdx(i);const n=ix.filter(j=>drawn[F[j][0]]).length;return [c,ix.length,n,i]}).filter(x=>x[1]);
+return `<div class="scr"><h1 class="big">You</h1><p class="lead">Every drawing you make, and what to work on next.</p>
+<div class="stats ystats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${bs}</b><span>best streak</span></div><div class="card stat"><b>${cnt}</b><span>drawings done</span></div><div class="card stat"><b>${ml.length}</b><span>paintings saved</span></div></div>
+<div class="card panel" style="margin-top:14px"><div class="eyebrow">Last 13 weeks</div><div class="heat">${heat()}</div><p class="note" style="margin:8px 0 0">Each square is a day. Filled means you painted. Level now: <b style="color:var(--ink)">${LV[S.lv]}</b>.</p></div>
+${first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
+<h2 class="sub">What to work on</h2>
+${ins?`<div class="card panel">${['Darks in the right places','Whites kept','Big shape right'].map((q,i)=>`<div class="hb"><span>${q}</span><div class="bar"><i style="width:${Math.round(ins.hit[i]*100)}%"></i></div><b>${Math.round(ins.hit[i]*100)}%</b></div>`).join('')}
+<p class="note" style="margin:12px 0 12px">From your last ${ins.n} marked ${ins.n==1?'painting':'paintings'}. Your weak spot is <b style="color:var(--ink)">${FIX[ins.w][1].toLowerCase()}</b>. ${FIX[ins.w][2]}</p><button class="btn sm" data-act="lsn" data-i="${FIX[ins.w][0]}">Practise ${FIX[ins.w][1].toLowerCase()}</button></div>`
+:`<div class="card panel"><p class="note" style="margin:0">Photograph a painting with <b style="color:var(--ink)">Compare</b> and tick the three checks. After one or two, this shows your weak spot and the lesson that fixes it.</p></div>`}
+${hd?`<div class="card more" style="margin-top:12px"><div><h3>${CATS[hd[0]][1]} feel hard</h3><span class="note">You rated ${Math.round(hd[1]*100)}% of them hard. Try a few one level looser.</span></div><button class="btn ghost sm" data-act="hardgo" data-i="${hd[0]}">Practise 5</button></div>`:''}
+<h2 class="sub">Collections</h2><p class="note" style="margin:0">Fill each one by marking drawings as drawn.</p>
+<div class="colls">${percat.map(([c,n,k,i])=>`<button class="card tap coll" data-act="cat2" data-i="${i}"><div class="ring" style="--p:${k/n*100}"><span>${k}</span></div><div><h3>${c[1]}</h3><span class="note">${k} of ${n}</span></div></button>`).join('')}</div>
+${ml.length?`<h2 class="sub">All your paintings</h2><div class="lib figs">${ml.map(([id,m],j)=>`<button class="cat" data-act="cmpopen" data-fig="${F.findIndex(f=>f[0]==id)}" style="--j:${Math.min(j,20)}"><img class="sheet" data-my="${id}" alt=""><h3 style="margin-top:2px">${esc((F.find(f=>f[0]==id)||[,''])[1])}</h3><span>${LV[m.lv]} · ${m.d.slice(8)}/${m.d.slice(5,7)}${m.sc!=null?' · '+m.sc+' of 3':''}</span></button>`).join('')}</div>`:''}
+<h2 class="sub">Backup</h2><div class="card panel"><p class="note" style="margin:0 0 12px">Saves your streak, course, ratings, settings and painting photos to one file. Keep it in Files or iCloud Drive. If anything goes wrong, Restore puts it all back.</p>
+<div class="row"><button class="btn sm" data-act="bk">Back up now</button><label class="btn ghost sm" style="cursor:pointer">Restore from file<input type="file" accept=".json,application/json" data-act="rs" style="display:none"></label></div>
+<p class="note" id="bkmsg" style="margin:12px 0 0">${lb?'Last backup: '+lb.slice(8)+'/'+lb.slice(5,7)+'/'+lb.slice(0,4)+'.':'No backup yet.'} <span id="pst"></span></p></div></div>`}
+function needBackup(){const lb=load('fw.backup',null),has=Object.keys(drawn).length||Object.keys(MY).length||nDone();if(!has)return false;if(!lb)return true;return (todayD()-new Date(lb+'T00:00:00'))/864e5>=7}
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+async function backup(){const m=$('#bkmsg');m&&(m.textContent='Preparing…');const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('fw.'))ls[k]=localStorage.getItem(k)}
+ const pics={};for(const id of Object.keys(MY)){const b=await IDB.get(id);if(b)pics[id]=await b64(b)}
+ const data={app:'Flow & Wash',v:1,date:new Date().toISOString(),ls,pics};const name=`flow-and-wash-backup-${dk(todayD())}.json`;
+ const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),file=new File([blob],name,{type:'application/json'});
+ let ok=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});ok=true}}catch(e){if(e&&e.name=='AbortError'){m&&(m.textContent='Backup cancelled.');return}}
+ if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+ save('fw.backup',dk(todayD()));const m2=$('#bkmsg');m2&&(m2.textContent=`Backed up today (${Math.max(1,Math.round(blob.size/1024))} KB). Save it to Files or iCloud Drive.`)}
+async function restore(file){let d;try{d=JSON.parse(await file.text())}catch(e){toast('That file is not a Flow & Wash backup.');return}
+ if(!d||d.app!='Flow & Wash'||!d.ls){toast('That file is not a Flow & Wash backup.');return}
+ toast(`Restore the backup from ${d.date.slice(8,10)}/${d.date.slice(5,7)}? It replaces your progress here. Tap to confirm.`,async()=>{
+  Object.keys(localStorage).filter(k=>k.startsWith('fw.')).forEach(k=>localStorage.removeItem(k));Object.entries(d.ls).forEach(([k,v])=>localStorage.setItem(k,v));
+  for(const [id,u] of Object.entries(d.pics||{})){try{const b=await (await fetch(u)).blob();await IDB.set(id,b)}catch(e){}}
+  location.reload()})}
+async function persist(){try{if(navigator.storage&&navigator.storage.persist){const p=await navigator.storage.persisted()||await navigator.storage.persist();const el=$('#pst');el&&(el.textContent=p?'Storage is set to keep.':'');return p}}catch(e){}return false}
 
 /* ---------- Full screen drawing ---------- */
 function fs(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;const hid=S.hid&&!S.reveal;
@@ -324,13 +367,14 @@ await Promise.all([1,2,3,4,5,6].map(work))}catch(e){}dlRun=false;offline();const
 function toast(msg,fn){let t=$('.toast');if(t)t.remove();t=document.createElement('button');t.className='toast glass';t.textContent=msg;t.onclick=()=>{t.remove();fn&&fn()};document.body.appendChild(t)}
 
 /* ---------- Render ---------- */
-const TABS=[['today','Today'],['lib','Library'],['learn','Learn'],['photo','Photo']];
-function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'learn':b=learn();break;case'lsn':b=lesson();break;case'photo':b=photo();break;case'cmp':b=cmp();break;default:b=S.full?fs():ex()}
-const tb=['today','lib','learn','photo'].includes(S.scr);
+const TABS=[['today','Today'],['lib','Library'],['learn','Learn'],['photo','Photo'],['you','You']];
+function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'learn':b=learn();break;case'you':b=you();break;case'lsn':b=lesson();break;case'photo':b=photo();break;case'cmp':b=cmp();break;default:b=S.full?fs():ex()}
+const tb=['today','lib','learn','photo','you'].includes(S.scr);
 $('#app').innerHTML=b+(tb?`<nav class="tabbar glass">${seg('tab',TABS,S.scr,'scr')}</nav>`:'');
 const sc=$('.scr');if(sc){if(still)sc.classList.add('still');[...sc.children].forEach((el,n)=>el.style.setProperty('--i',Math.min(n,8)))}
 if(S.scr=='photo'&&S.ph.src){wirePhoto();if(img.src&&imgOK&&img.src.endsWith(S.ph.src.replace(/^\.?\//,'')))draw();else loadSrc(S.ph.src)}
 if(S.scr=='lib'&&S.cat==null){offline();fillMine()}
+if(S.scr=='you'){fillMine();persist()}
 if(S.scr=='cmp')wireCmp();
 if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const pre=new Image();pre.src=IMG(F[nx],S.lvSeq?S.lvSeq[(S.pos+1)%S.seq.length]:S.lv)}if(S.full)wireFs();else wireSwipe()}
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
@@ -383,6 +427,10 @@ else if(a=='ph'){pick(t);S.ph[t.dataset.k]=i;savePh();setTimeout(()=>render(true
 else if(a=='rcrop'){Object.assign(S.ph,{z:1,cx:.5,cy:.5});savePh();const zr=$('[data-act=zoom]');zr&&(zr.value=1);draw()}
 else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
 else if(a=='dlall')dlAll();
+else if(a=='bk')backup();
+else if(a=='bkgo'){S.scr='you';render();setTimeout(()=>{const sc=$('.scr');sc&&sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'})},700)}
+else if(a=='hardgo'){const ix=shuffle(catIdx(+i)).slice(0,5);practise(ix,0,{lv:Math.min(3,S.lv+1)})}
+else if(a=='cat2'){S.scr='lib';S.cat=+i;render()}
 else if(a=='fs')fsEnter();
 else if(a=='fsx')fsExit();
 else if(a=='gridt'){S.grid=!S.grid;save('fw.grid',S.grid);render(true)}
@@ -403,7 +451,8 @@ if(a=='mir'){S.ph.mir=t.checked;savePh();draw()}
 if(a=='ck'){const f=F[S.fig],m=MY[f[0]];if(m){m.ck=m.ck||[];m.ck[+t.dataset.i]=t.checked;m.sc=m.ck.filter(Boolean).length;save('fw.my',MY);$('#ckmsg').textContent=ckMsg(m.ck)}}
 if(a=='file'&&t.files[0]){S.ph.src=URL.createObjectURL(t.files[0]);Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
 if(a=='cw'||a=='ch'||a=='blur'||a=='bal'||a=='zoom'){savePh();draw()}
-if(a=='mine'&&t.files[0])addMine(t.files[0]);});
+if(a=='mine'&&t.files[0])addMine(t.files[0]);
+if(a=='rs'&&t.files[0])restore(t.files[0]);});
 let qT=0;
 document.addEventListener('input',e=>{const t=e.target,a=t.dataset.act;
 if(a=='q'){S.q=t.value;clearTimeout(qT);qT=setTimeout(()=>{const r=$('#res');if(r)r.innerHTML=results()},180)}
@@ -413,9 +462,9 @@ if(a=='zoom'){S.ph.z=+t.value;drawSoon(true)}
 if(a=='op'){S.cv.op=+t.value;$('#opv').textContent=Math.round(S.cv.op*100);cmpSoon()}
 if(a=='cw'||a=='ch'){S.ph[a]=+t.value;drawSoon(true)}});
 addEventListener('resize',()=>{blobs();placeGrid()});
-(function(){const h=location.hash.slice(1);if(h=='lib')S.scr='lib';else if(h.startsWith('cat')){S.scr='lib';S.cat=+h.slice(3)}else if(h=='photo')S.scr='photo';else if(h=='learn')S.scr='learn';else if(h.startsWith('lsn')){S.scr='lsn';S.lsn=+h.slice(3)}
+(function(){const h=location.hash.slice(1);if(h=='lib')S.scr='lib';else if(h.startsWith('cat')){S.scr='lib';S.cat=+h.slice(3)}else if(h=='photo')S.scr='photo';else if(h=='learn')S.scr='learn';else if(h=='you')S.scr='you';else if(h.startsWith('lsn')){S.scr='lsn';S.lsn=+h.slice(3)}
 else if(h=='sample'){S.scr='photo';S.ph.src='img/figs/s2r3-1.jpg'}else if(h=='ex'){S.scr='ex';S.seq=catIdx(0);S.pos=3;S.fig=S.seq[3]}else if(h=='sprint'){S.from='today';setTimeout(()=>practise(catsIdx(PEOPLE).slice(0,9),0,{sprint:30,lv:2}),0)}})();
-render(true);
+render(true);persist();
 if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('A new version of Flow & Wash is ready. Tap to update.',()=>location.reload());had=true;offline()});
 addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{}))}

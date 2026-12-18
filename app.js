@@ -194,14 +194,13 @@ const percat=CATS.map((c,i)=>{const ix=catIdx(i);const n=ix.filter(j=>drawn[F[j]
 return `<div class="scr"><h1 class="big">You</h1><p class="lead">Every drawing you make, and what to work on next.</p>
 <div class="stats ystats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${bs}</b><span>best streak</span></div><div class="card stat"><b>${cnt}</b><span>drawings done</span></div><div class="card stat"><b>${ml.length}</b><span>paintings saved</span></div></div>
 <div class="card panel" style="margin-top:14px"><div class="eyebrow">Last 13 weeks</div><div class="heat">${heat()}</div><p class="note" style="margin:8px 0 0">Each square is a day. Filled means you painted. Level now: <b style="color:var(--ink)">${LV[S.lv]}</b>.</p></div>
+<h2 class="sub">Postcard albums</h2><p class="note" style="margin:0 0 14px">Every drawing you mark as drawn becomes a postcard. Fill an album to finish a collection.</p>${shelf()}
 ${first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
 <h2 class="sub">What to work on</h2>
 ${ins?`<div class="card panel">${['Darks in the right places','Whites kept','Big shape right'].map((q,i)=>`<div class="hb"><span>${q}</span><div class="bar"><i style="width:${Math.round(ins.hit[i]*100)}%"></i></div><b>${Math.round(ins.hit[i]*100)}%</b></div>`).join('')}
 <p class="note" style="margin:12px 0 12px">From your last ${ins.n} marked ${ins.n==1?'painting':'paintings'}. Your weak spot is <b style="color:var(--ink)">${FIX[ins.w][1].toLowerCase()}</b>. ${FIX[ins.w][2]}</p><button class="btn sm" data-act="lsn" data-i="${FIX[ins.w][0]}">Practise ${FIX[ins.w][1].toLowerCase()}</button></div>`
 :`<div class="card panel"><p class="note" style="margin:0">Photograph a painting with <b style="color:var(--ink)">Compare</b> and tick the three checks. After one or two, this shows your weak spot and the lesson that fixes it.</p></div>`}
 ${hd?`<div class="card more" style="margin-top:12px"><div><h3>${CATS[hd[0]][1]} feel hard</h3><span class="note">You rated ${Math.round(hd[1]*100)}% of them hard. Try a few one level looser.</span></div><button class="btn ghost sm" data-act="hardgo" data-i="${hd[0]}">Practise 5</button></div>`:''}
-<h2 class="sub">Collections</h2><p class="note" style="margin:0">Fill each one by marking drawings as drawn.</p>
-<div class="colls">${percat.map(([c,n,k,i])=>`<button class="card tap coll" data-act="cat2" data-i="${i}"><div class="ring" style="--p:${k/n*100}"><span>${k}</span></div><div><h3>${c[1]}</h3><span class="note">${k} of ${n}</span></div></button>`).join('')}</div>
 ${ml.length?`<h2 class="sub">All your paintings</h2><div class="lib figs">${ml.map(([id,m],j)=>`<button class="cat" data-act="cmpopen" data-fig="${F.findIndex(f=>f[0]==id)}" style="--j:${Math.min(j,20)}"><img class="sheet" data-my="${id}" alt=""><h3 style="margin-top:2px">${esc((F.find(f=>f[0]==id)||[,''])[1])}</h3><span>${LV[m.lv]} · ${m.d.slice(8)}/${m.d.slice(5,7)}${m.sc!=null?' · '+m.sc+' of 3':''}</span></button>`).join('')}</div>`:''}
 <h2 class="sub">Backup</h2><div class="card panel"><p class="note" style="margin:0 0 12px">Saves your streak, course, ratings, settings and painting photos to one file. Keep it in Files or iCloud Drive. If anything goes wrong, Restore puts it all back.</p>
 <div class="row"><button class="btn sm" data-act="bk">Back up now</button><label class="btn ghost sm" style="cursor:pointer">Restore from file<input type="file" accept=".json,application/json" data-act="rs" style="display:none"></label></div>
@@ -222,6 +221,72 @@ async function restore(file){let d;try{d=JSON.parse(await file.text())}catch(e){
   for(const [id,u] of Object.entries(d.pics||{})){try{const b=await (await fetch(u)).blob();await IDB.set(id,b)}catch(e){}}
   location.reload()})}
 async function persist(){try{if(navigator.storage&&navigator.storage.persist){const p=await navigator.storage.persisted()||await navigator.storage.persist();const el=$('#pst');el&&(el.textContent=p?'Storage is set to keep.':'');return p}}catch(e){}return false}
+
+/* ---------- Postcard folio ---------- */
+let SEEN=load('fw.seen',{}),swipeT=0;
+const ALBC=['#2f3e5c','#7a3b2e','#3f5a3c','#5e4a36','#24485a','#6b2f45','#4a4f6b','#5c5030','#3b3b40','#704a2a','#2e4d4d','#53375a'];
+const PER=6,haptic=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function albStats(i){const ix=catIdx(i),n=ix.filter(j=>drawn[F[j][0]]).length;return{ix,n,N:ix.length}}
+function shelf(){return `<div class="shelf">${CATS.map((c,i)=>{const s=albStats(i);if(!s.N)return'';const full=s.n==s.N;
+ return `<button class="alb" data-act="alb" data-i="${i}" style="--c:${ALBC[i%ALBC.length]};--j:${i}"><div class="cover"><div class="spine"></div><div class="plate"><span>Postcards</span><h3>${c[1]}</h3></div>${full?`<div class="seal">${I.check}</div>`:''}<div class="fill"><i style="width:${s.n/s.N*100}%"></i></div></div><div class="albmeta"><b>${s.n}</b> of ${s.N}</div></button>`}).join('')}</div>`}
+function note(f,m,r){if(m&&m.sc==3)return 'All three checks. Go looser next time.';if(m&&m.ck&&m.ck.length){const k=[0,1,2].find(x=>!m.ck[x]);if(k!=null)return 'Next time, watch the '+['darks','whites','big shape'][k]+'.'}
+ if(r)return ['Felt easy. Try a looser level.','Felt about right.','A hard one. Worth another go.'][r.r];return 'Drawn, and kept.'}
+function card(f){const d=typeof drawn[f[0]]=='string'?drawn[f[0]]:dk(todayD()),m=MY[f[0]],r=RATE[f[0]];
+ return `<div class="pc" data-act="pc" data-id="${f[0]}"><div class="pci"><div class="pf pfr"><img ${m?`data-my="${f[0]}"`:''} src="${TH(f)}" alt="${esc(f[1])}"></div>
+<div class="pf pb"><div class="pbm"><p class="pt">${esc(f[1])}</p><p class="hand">${note(f,m,r)}</p></div><div class="pbr"><div class="pst"><img src="${TH(f)}" alt=""></div><div class="pmeta">${d.slice(8)}/${d.slice(5,7)}/${d.slice(0,4)}${m?'<br>'+LV[m.lv]:''}${m&&m.sc!=null?' · '+m.sc+' of 3':''}</div><div class="addr"><i></i><i></i><i></i></div></div></div></div></div>`}
+function leafHTML(i,pg){const ix=catIdx(i).slice(pg*PER,pg*PER+PER);
+ return `<div class="leaf2">${ix.map(j=>{const f=F[j],got=!!drawn[f[0]];return `<div class="pk ${got?'got':''}" data-id="${f[0]}">${got?card(f):`<div class="ghost"><img src="${TH(f)}" alt=""><span>${esc(f[1])}</span></div>`}<div class="slv"></div></div>`}).join('')}${'<div class="pk blank"><div class="slv"></div></div>'.repeat(PER-ix.length)}</div>`}
+function album(){const i=S.alb,c=CATS[i],s=albStats(i),pages=Math.max(1,Math.ceil(s.N/PER)),pg=Math.min(S.apg||0,pages-1),pc=s.n/s.N*100;
+ return `<div class="scr albs"><div class="exhead"><button class="back" data-act="albx">‹ You</button><button class="chip" data-act="albdemo">Preview the animations</button></div>
+<div class="albhead"><div><div class="eyebrow">Postcard album</div><h1 class="big title" style="font-weight:500">${c[1]}</h1><p class="note" style="margin:0">${s.n} of ${s.N} collected. Mark a drawing as drawn to earn its postcard. Tap a card to lift it out.</p></div><div class="ring ringbig" style="--p:${pc}"><span>${Math.round(pc)}%</span></div></div>
+<div class="folio2" id="folio" style="--c:${ALBC[i%ALBC.length]}"><div class="leafbox" id="leafbox">${leafHTML(i,pg)}</div></div>
+<div class="pgnav"><button class="chip" data-act="apg" data-i="-1" aria-label="Previous page">‹</button><span class="count" id="pgc">Page ${pg+1} of ${pages}</span><button class="chip" data-act="apg" data-i="1" aria-label="Next page">›</button></div></div>`}
+function arrive(){const box=$('#leafbox');if(!box)return;const list=[...box.querySelectorAll('.leaf2:last-child .pk.got')].filter(p=>!SEEN[p.dataset.id]);
+ list.forEach((p,k)=>{p.style.setProperty('--d',(250+k*190)+'ms');p.classList.add('arrive');SEEN[p.dataset.id]=1;setTimeout(()=>haptic(10),1000+k*190)});if(list.length)save('fw.seen',SEEN)}
+function wireAlbum(){const box=$('#leafbox'),fo=$('#folio');if(!box)return;let x0=null,y0=0;
+ box.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+ box.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){swipeT=Date.now();turnPage(dx<0?1:-1)}});
+ fo.addEventListener('pointermove',e=>{const r=fo.getBoundingClientRect();fo.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');fo.style.setProperty('--my',((e.clientY-r.top)/r.height*100-30)+'%')},{passive:true})}
+let turning=false;
+function turnPage(d){if(turning)return;const i=S.alb,pages=Math.ceil(catIdx(i).length/PER),np=(S.apg||0)+d,box=$('#leafbox');if(!box)return;const old=box.querySelector('.leaf2');
+ if(np<0||np>=pages){old.animate([{transform:'none'},{transform:`translateX(${-d*14}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'});return}
+ turning=true;const t=document.createElement('div');t.innerHTML=leafHTML(i,np);const nl=t.firstElementChild;S.apg=np;
+ if(d>0){box.appendChild(nl);box.insertBefore(nl,old);old.classList.add('turnOut');nl.classList.add('under')}else{box.appendChild(nl);nl.classList.add('turnIn')}
+ const fin=()=>{old.remove();nl.classList.remove('turnIn','under');box.appendChild(nl);turning=false;fillMine();arrive()};
+ setTimeout(fin,960);haptic(8);const pc=$('#pgc');pc&&(pc.textContent=`Page ${np+1} of ${pages}`);
+ nl.querySelectorAll('img[data-my]').forEach(el=>IDB.get(el.dataset.my).then(b=>{if(b)el.src=URL.createObjectURL(b)}))}
+function openCard(el){const r=el.getBoundingClientRect(),ov=document.createElement('div');ov.className='pcov';
+ const W=Math.min(innerWidth*.88,760,(innerHeight-160)*1.42),H=W/1.42,x=(innerWidth-W)/2,y=(innerHeight-H)/2-20;
+ ov.innerHTML=`<div class="pcbig" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px">${el.outerHTML}</div><p class="pchint">Tap the card to turn it over. Tap outside to put it back.</p>`;document.body.appendChild(ov);
+ const big=ov.querySelector('.pcbig'),inner=big.querySelector('.pci');el.style.visibility='hidden';haptic(8);
+ big.querySelectorAll('img[data-my]').forEach(im=>IDB.get(im.dataset.my).then(b=>{if(b)im.src=URL.createObjectURL(b)}));
+ ov.animate([{backgroundColor:'rgba(10,10,12,0)',backdropFilter:'blur(0px)'},{backgroundColor:'rgba(10,10,12,.62)',backdropFilter:'blur(14px)'}],{duration:500,fill:'forwards'});
+ big.animate([{transform:`translate(${r.left-x}px,${r.top-y}px) scale(${r.width/W})`},{transform:'translate(0,-10px) scale(1.015) rotate(-.6deg)',offset:.7},{transform:'none'}],{duration:760,easing:'cubic-bezier(.22,1,.36,1)'});
+ let flipped=false,closing=false;
+ big.onclick=e=>{e.stopPropagation();flipped=!flipped;inner.style.transform=flipped?'rotateY(180deg)':'';haptic(6)};
+ ov.onclick=()=>{if(closing)return;closing=true;const close=()=>{const r2=el.getBoundingClientRect();
+  big.animate([{transform:'none'},{transform:`translate(${r2.left-x}px,${r2.top-y}px) scale(${r2.width/W})`}],{duration:560,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'}).onfinish=()=>{el.style.visibility='';ov.remove();haptic(6)};
+  ov.animate([{opacity:1},{opacity:0}],{duration:560,fill:'forwards'})};
+  if(flipped){flipped=false;inner.style.transform='';setTimeout(close,520)}else close()}}
+function earn(f,from){const src=$('#sb img')||$('#fsi');let r=src?src.getBoundingClientRect():null;if(!r||r.bottom<80||r.top>innerHeight-80){const q=from?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0},w=Math.min(240,innerWidth*.6);r={left:q.left+q.width/2-w/2,top:q.top-w/1.42-12,width:w,height:w/1.42}}
+ const c=document.createElement('div');c.className='fly';c.innerHTML=`<img src="${TH(f)}" alt="">`;document.body.appendChild(c);
+ Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ const tw=150,s=tw/r.width,tx=innerWidth-tw-26-r.left,ty=innerHeight-tw/1.42-110-r.top;
+ c.animate([{transform:'none',opacity:1},{transform:`translate(${tx*.25}px,${Math.min(-60,ty*.15-90)}px) scale(${(1+s)/2}) rotate(-7deg)`,offset:.42},{transform:`translate(${tx}px,${ty}px) scale(${s}) rotate(3deg)`,opacity:1,offset:.82},{transform:`translate(${tx}px,${ty+26}px) scale(${s*.92}) rotate(3deg)`,opacity:0}],{duration:1400,easing:'cubic-bezier(.55,0,.2,1)',fill:'forwards'}).onfinish=()=>c.remove();
+ const st=albStats(f[3]);setTimeout(()=>{haptic(12);toast(`+1 postcard · ${CATS[f[3]][1]} ${st.n} of ${st.N}. Tap to open the album.`,()=>{S.alb=f[3];S.apg=Math.floor(st.ix.indexOf(F.indexOf(f))/PER);S.scr='alb';stop();S.full=false;render()})},1150);
+ if(st.n==st.N)setTimeout(()=>celebrate(f[3]),1700)}
+function celebrate(i,demo){const c=CATS[i],ov=document.createElement('div');ov.className='cel';
+ ov.innerHTML=`<div class="celbox"><div class="celalb" style="--c:${ALBC[i%ALBC.length]}"><div class="cover"><div class="spine"></div><div class="plate"><span>Postcards</span><h3>${c[1]}</h3></div><div class="foil"></div><div class="seal s2">${I.check}</div></div></div><h2>${c[1]}, complete</h2><p>${albStats(i).N} postcards collected${demo?'. This was a preview':''}.</p><button class="btn" data-x>Lovely</button></div>`;
+ document.body.appendChild(ov);setTimeout(()=>haptic([20,50,20,50,90]),900);flecks(ov);
+ ov.querySelector('[data-x]').onclick=()=>{ov.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'}).onfinish=()=>ov.remove()}}
+function flecks(ov){const cols=['#2a52be','#f2c94c','#d64535','#3f8f5b','#e07a2e','#c2185b','#45b0e0','#f2f2ef','#c9a96e'];
+ for(let k=0;k<54;k++){const s=document.createElement('i');s.className='fleck';const z=5+Math.random()*13;Object.assign(s.style,{width:z+'px',height:z*(.55+Math.random()*.6)+'px',background:cols[k%cols.length]});ov.appendChild(s);
+  const a=Math.random()*Math.PI*2,d=160+Math.random()*340,x=Math.cos(a)*d,y=Math.sin(a)*d*.7,rot=Math.random()*720-360;
+  s.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:`translate(calc(-50% + ${x*.65}px),calc(-50% + ${y*.65-70}px)) scale(1) rotate(${rot/3}deg)`,opacity:1,offset:.3},{transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y+300}px)) scale(.85) rotate(${rot}deg)`,opacity:0}],{duration:1900+Math.random()*900,delay:1150+Math.random()*200,easing:'cubic-bezier(.15,.75,.35,1)',fill:'forwards'})}}
+function demo(){const box=$('#leafbox');if(!box)return;const ps=[...box.querySelectorAll('.leaf2:last-child .pk:not(.got):not(.blank)')].slice(0,3);
+ ps.forEach((p,k)=>{const f=F.find(x=>x[0]==p.dataset.id);p.querySelector('.ghost').remove();p.insertAdjacentHTML('afterbegin',card(f));p.classList.remove('arrive');void p.offsetWidth;p.style.setProperty('--d',(150+k*190)+'ms');p.classList.add('got','arrive');setTimeout(()=>haptic(10),900+k*190)});
+ setTimeout(()=>celebrate(S.alb,true),ps.length?1900:200)}
+
 
 /* ---------- Full screen drawing ---------- */
 function fs(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;const hid=S.hid&&!S.reveal;
@@ -377,7 +442,7 @@ function toast(msg,fn){let t=$('.toast');if(t)t.remove();t=document.createElemen
 
 /* ---------- Render ---------- */
 const TABS=[['today','Today'],['lib','Library'],['learn','Learn'],['photo','Photo'],['you','You']];
-function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'learn':b=learn();break;case'you':b=you();break;case'lsn':b=lesson();break;case'photo':b=photo();break;case'cmp':b=cmp();break;default:b=S.full?fs():ex()}
+function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':b=lib();break;case'learn':b=learn();break;case'you':b=you();break;case'lsn':b=lesson();break;case'photo':b=photo();break;case'cmp':b=cmp();break;case'alb':b=album();break;default:b=S.full?fs():ex()}
 const tb=['today','lib','learn','photo','you'].includes(S.scr);
 $('#app').innerHTML=b+(tb?`<nav class="tabbar glass">${seg('tab',TABS,S.scr,'scr')}</nav>`:'');
 const sc=$('.scr');if(sc){if(still)sc.classList.add('still');[...sc.children].forEach((el,n)=>el.style.setProperty('--i',Math.min(n,8)))}
@@ -385,6 +450,7 @@ if(S.scr=='photo'&&S.ph.src){wirePhoto();if(img.src&&imgOK&&img.src.endsWith(S.p
 if(S.scr=='lib'&&S.cat==null){offline();fillMine()}
 if(S.scr=='you'){fillMine();persist()}
 if(S.scr=='cmp')wireCmp();
+if(S.scr=='alb'){fillMine();wireAlbum();arrive()}
 if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const pre=new Image();pre.src=IMG(F[nx],S.lvSeq?S.lvSeq[(S.pos+1)%S.seq.length]:S.lv)}if(S.full)wireFs();else wireSwipe()}
 $$('.sqb').forEach(b=>{const on=()=>{const x=$('#sb');x&&x.classList.add('sq')},off=()=>{const x=$('#sb');x&&x.classList.remove('sq')};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,off))});
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
@@ -432,7 +498,7 @@ else if(a=='lv'){if(S.lvSeq)return;S.lv=+i;save('fw.lv',S.lv);S.pendLv=null;rend
 else if(a=='tm'){stop();S.tm=+i;render(true);flashOn()}
 else if(a=='go'){if(S.run){stop();render(true);return}S.run=true;S.left=S.tm*60;render(true);tid=setInterval(()=>{S.left--;const v=$('#tmv');if(S.left<=0){stop();render(true);const v2=$('#tmv');v2&&(v2.textContent='Pens down');if(navigator.vibrate)navigator.vibrate([40,60,40]);return}v&&(v.textContent=fmt(S.left))},1000);flashOn()}
 else if(a=='tip'){S.tip=!S.tip;render(true);flashOn()}
-else if(a=='done'){const f=F[S.fig];done[S.dayKey||dk(todayD())]=true;save('fw.done',done);drawn[f[0]]=dk(todayD());save('fw.drawn',drawn);t.innerHTML=I.check+'Drawn · streak '+streak()}
+else if(a=='done'){const f=F[S.fig],wasNew=!drawn[f[0]];done[S.dayKey||dk(todayD())]=true;save('fw.done',done);drawn[f[0]]=dk(todayD());save('fw.drawn',drawn);t.innerHTML=I.check+'Drawn · streak '+streak();if(wasNew)earn(f,t)}
 else if(a=='ph'){pick(t);S.ph[t.dataset.k]=i;savePh();setTimeout(()=>render(true),t.dataset.k=='paper'||t.dataset.k=='mode'?220:0)}
 else if(a=='rcrop'){Object.assign(S.ph,{z:1,cx:.5,cy:.5});savePh();const zr=$('[data-act=zoom]');zr&&(zr.value=1);draw()}
 else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
@@ -441,6 +507,11 @@ else if(a=='bk')backup();
 else if(a=='bkgo'){S.scr='you';render();setTimeout(()=>{const sc=$('.scr');sc&&sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'})},700)}
 else if(a=='hardgo'){const ix=shuffle(catIdx(+i)).slice(0,5);practise(ix,0,{lv:Math.min(3,S.lv+1)})}
 else if(a=='cat2'){S.scr='lib';S.cat=+i;render()}
+else if(a=='alb'){S.alb=+i;S.apg=0;S.scr='alb';render()}
+else if(a=='albx'){S.scr='you';render()}
+else if(a=='apg')turnPage(+i)
+else if(a=='albdemo')demo()
+else if(a=='pc'){if(Date.now()-swipeT<350)return;openCard(t)}
 else if(a=='fs')fsEnter();
 else if(a=='fsx')fsExit();
 else if(a=='actt'){S.actual=!S.actual;render(true)}

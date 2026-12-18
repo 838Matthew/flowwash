@@ -21,7 +21,7 @@ const SHELL=FW.shell||'fw-shell',IMGC='fw-img';
 let done=load('fw.done',{}),drawn=load('fw.drawn',{}),course=load('fw.course',{});
 const PH0={mode:'3',blur:0,bal:0,mir:false,grid:'2',paper:'A5',ori:'P',cw:15,ch:20,z:1,cx:.5,cy:.5,src:null};
 let S={scr:'today',cat:null,q:'',fig:0,lv:load('fw.lv',0),seq:[0],pos:0,dir:0,tm:0,left:0,run:false,flash:false,reveal:false,hid:false,tip:false,dayKey:null,cmp:false,pendLv:null,
- sprint:0,sleft:0,lvSeq:null,lsn:null,cv:{mode:'side',val:'3',op:.5,z:1,cx:.5,cy:.5},ph:Object.assign({},PH0,load('fw.ph',{}),{src:null})};
+ sprint:0,sleft:0,grid:load('fw.grid',false),lvSeq:null,lsn:null,cv:{mode:'side',val:'3',op:.5,z:1,cx:.5,cy:.5},ph:Object.assign({},PH0,load('fw.ph',{}),{src:null})};
 let tid=null,fid=null,sid=null,img=new Image(),imgOK=false;
 const savePh=()=>save('fw.ph',{...S.ph,src:null});
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -154,7 +154,7 @@ ${a=='sw'?`<div class="swatches">${SWC.map(s=>`<div class="swatch" style="backgr
 function ex(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,nav=n>1,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;
 const tms=[[0,'Off'],[1,'1'],[2,'2'],[5,'5'],[10,'10'],[15,'15']];
 return `<div class="scr exs"><div class="exhead"><button class="back" data-act="close">‹ Close</button>${nav?`<span class="count">${S.lvSeq?LV[lv]+' · ':''}${S.pos+1} of ${n}</span>`:''}</div>
-<div class="ex"><div class="exL"><div class="stagebox ${S.hid&&!S.reveal?'hide':''}" id="sb"><img class="sheet ${sl}" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">
+<div class="ex"><div class="exL"><div class="stagebox ${S.hid&&!S.reveal?'hide':''}" id="sb"><img class="sheet ${sl}" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">${S.grid?'<div class="g3" id="g3"></div>':''}
 <button class="fsbtn" data-act="fs" aria-label="Full screen">${I.expand}</button>
 ${S.sprint?`<div class="sprint"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}</div>
 ${nav?`<div class="nav"><button class="btn ghost" data-act="prev" aria-label="Previous drawing">‹ Previous</button><button class="btn" data-act="next" aria-label="Next drawing">Next ›</button></div>`:''}
@@ -162,11 +162,12 @@ ${nav?`<div class="nav"><button class="btn ghost" data-act="prev" aria-label="Pr
 <div class="exR"><div class="eyebrow">${CATS[f[3]][1]}</div><h1 class="big exT">${esc(f[1])}</h1><p class="note" style="margin:4px 0 16px">${esc(f[2])}</p>
 ${S.lvSeq?'':seg('lv',LV.map((l,i)=>[i,l]),lv,'lv','wide')}
 <p class="note" style="margin:10px 0 16px"><b style="color:var(--ink)">${LV[lv]}.</b> ${LD[lv]}</p>
-${S.sprint?`<div class="card panel"><div class="eyebrow">Sprint</div><p class="note" style="margin:4px 0 10px">A new drawing every ${S.sprint<60?S.sprint+' seconds':S.sprint/60+' min'}. Keep the pen moving.</p><button class="btn full" data-act="spstop">${S.run?'Pause':'Resume'}</button></div>`
+${S.sprint?`<div class="card panel"><div class="eyebrow">Sprint</div><p class="note" style="margin:4px 0 10px">A new drawing every ${S.sprint<60?S.sprint+' seconds':S.sprint/60+' min'}. Keep the pen moving.</p><button class="btn full" data-act="spstop">${S.run?'Pause':'Resume'}</button><div class="sw" style="padding-bottom:0;margin-top:12px"><span>Thirds grid</span><input class="tg" type="checkbox" data-act="grid" ${S.grid?'checked':''} aria-label="Thirds grid"></div></div>`
 :`<div class="card panel"><div class="eyebrow">Timer</div><div class="timer" id="tmv">${S.tm?fmt(S.run?S.left:S.tm*60):'Off'}</div>
 <div style="margin:12px 0">${seg('tm',tms,S.tm,'tm','wide')}</div>
 ${S.tm?`<button class="btn full" data-act="go">${S.run?'Stop':'Start'}</button>`:''}
 <div class="sw"><span>Flash and hide<br><span class="note">Shows 5s, hides 8s. Stops you tracing.</span></span><input class="tg" type="checkbox" data-act="flash" ${S.flash?'checked':''} aria-label="Flash and hide"></div>
+<div class="sw"><span>Thirds grid<br><span class="note">Lines over the drawing to place the big shapes.</span></span><input class="tg" type="checkbox" data-act="grid" ${S.grid?'checked':''} aria-label="Thirds grid"></div>
 <div class="sw" style="padding-bottom:0"><span>Always reveal<br><span class="note">Keep it visible, no hiding.</span></span><input class="tg" type="checkbox" data-act="rev" ${S.reveal?'checked':''} aria-label="Always reveal"></div></div>`}
 <button class="btn full" style="margin-top:14px" data-act="done">${drawn[f[0]]==dk(todayD())?I.check+'Drawn today':'Mark as drawn'}</button>
 <div class="rate"><div class="eyebrow" style="margin-bottom:8px">How did it feel?</div>${seg('rate',[[0,'Easy'],[1,'About right'],[2,'Hard']],rated(f[0]),'rate','wide')}<p class="note" id="rmsg" style="margin:8px 0 0">${S.pendLv!=null?pendMsg():'Easy moves you looser next time. Hard steps you back.'}</p></div>
@@ -177,13 +178,13 @@ ${S.tip?`<div class="card tip" style="margin-top:8px">Tape a 1 cm border on your
 
 /* ---------- Full screen drawing ---------- */
 function fs(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;const hid=S.hid&&!S.reveal;
-return `<div class="fs ${S.bare?'bare':''}"><div class="fsimg ${hid?'hide':''}" id="sb"><img class="${sl}" id="fsi" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false"></div>
-<div class="fstop glass"><button class="back" data-act="fsx">‹ Exit</button><span class="count">${esc(f[1])}${n>1?` · ${S.pos+1} of ${n}`:''}</span>${!S.sprint&&S.tm?`<button class="chip fst" data-act="go"><span id="tmv">${fmt(S.run?S.left:S.tm*60)}</span> ${S.run?'■':'▶'}</button>`:''}</div>
+return `<div class="fs ${S.bare?'bare':''}"><div class="fsimg ${hid?'hide':''}" id="sb"><div class="fsw" id="fsw"><img class="${sl}" id="fsi" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">${S.grid?'<div class="g3" id="g3"></div>':''}</div></div>
+<div class="fstop glass"><button class="back" data-act="fsx">‹ Exit</button><button class="chip fst" data-act="gridt" aria-pressed="${!!S.grid}">Thirds</button><span class="count">${esc(f[1])}${n>1?` · ${S.pos+1} of ${n}`:''}</span>${!S.sprint&&S.tm?`<button class="chip fst" data-act="go"><span id="tmv">${fmt(S.run?S.left:S.tm*60)}</span> ${S.run?'■':'▶'}</button>`:''}</div>
 ${S.sprint?`<div class="sprint fsspr"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}
 ${n>1?`<button class="fsnav l glass" data-act="prev" aria-label="Previous">‹</button><button class="fsnav r glass" data-act="next" aria-label="Next">›</button>`:''}
 <div class="fsbot">${S.lvSeq?`<span class="glass fslab">${LV[lv]}</span>`:`<div class="glass fsseg">${seg('fslv',LV.map((l,i)=>[i,l]),lv,'lv')}</div>`}${hid||S.flash?`<button class="btn ghost sm glass" id="peek" style="${hid?'':'display:none'}">Hold to peek</button>`:''}</div>
 <p class="fshint"><span class="rot">Turn your phone sideways for a bigger view. </span>Tap to hide the controls. Double-tap or pinch to zoom.</p></div>`}
-function wireFs(){const box=$('#sb'),im=$('#fsi');if(!box||!im)return;const v={s:1,x:0,y:0};const pts=new Map();let d0=0,s0=1,m0=null,moved=false,t0=0,lastTap=0,tapT=0,sx=0,sy=0;
+function wireFs(){const box=$('#sb'),im=$('#fsw'),pic=$('#fsi');placeGrid();if(pic&&!pic.complete)pic.onload=placeGrid;if(!box||!im)return;const v={s:1,x:0,y:0};const pts=new Map();let d0=0,s0=1,m0=null,moved=false,t0=0,lastTap=0,tapT=0,sx=0,sy=0;
 const apply=()=>{im.style.transform=v.s==1?'':`translate(${v.x}px,${v.y}px) scale(${v.s})`};
 const clamp=()=>{const r=box.getBoundingClientRect();v.s=Math.max(1,Math.min(5,v.s));const W=r.width,H=r.height;v.x=Math.min(0,Math.max(W-W*v.s,v.x));v.y=Math.min(0,Math.max(H-H*v.s,v.y));if(v.s==1){v.x=0;v.y=0}};
 const zoomAt=(cx,cy,ns)=>{const r=box.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,k=ns/v.s;v.x=px-(px-v.x)*k;v.y=py-(py-v.y)*k;v.s=ns;clamp();apply()};
@@ -199,6 +200,7 @@ const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size)return;d0=0;im.style
  else if(v.s==1&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3&&S.seq.length>1)step(dx<0?1:-1,!!S.sprint)};
 ['pointerup','pointercancel'].forEach(t=>box.addEventListener(t,up));
 box.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,v.s*Math.exp(-e.deltaY/300))},{passive:false})}
+function placeGrid(){const g=$('.fs #g3'),box=$('#sb'),pic=$('#fsi');if(!g||!box)return;const W=box.clientWidth,H=box.clientHeight,r=pic&&pic.naturalWidth?pic.naturalWidth/pic.naturalHeight:4/3;let w,h;if(W/H>r){h=H;w=H*r}else{w=W;h=W/r}Object.assign(g.style,{left:(W-w)/2+'px',top:(H-h)/2+'px',width:w+'px',height:h+'px'})}
 function fsEnter(){S.full=true;S.bare=false;const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)}catch(e){}render()}
 function fsExit(){S.full=false;try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}render()}
 
@@ -334,7 +336,7 @@ if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const 
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function render(still){const old=blobState();const go=()=>{paint(still);blobs(old)};
-if(!still&&document.startViewTransition&&!RM.matches){try{document.startViewTransition(go);return}catch(e){}}go()}
+if(!still&&document.startViewTransition&&!RM.matches){try{const vt=document.startViewTransition(go);[vt.ready,vt.finished,vt.updateCallbackDone].forEach(x=>x&&x.catch(()=>{}));return}catch(e){}}go()}
 function wireSwipe(){const sb=$('#sb');if(!sb||S.seq.length<2)return;let x0=null,y0=0;
 sb.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
 sb.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)});
@@ -383,6 +385,7 @@ else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';Object.assign(S.ph,{z:1,cx:.
 else if(a=='dlall')dlAll();
 else if(a=='fs')fsEnter();
 else if(a=='fsx')fsExit();
+else if(a=='gridt'){S.grid=!S.grid;save('fw.grid',S.grid);render(true)}
 else if(a=='phfs'){S.phfs=!S.phfs;render(true)}
 else if(a=='theme'){pick(t);save('fw.theme',i);setTimeout(applyTheme,120)}
 else if(a=='lsn'){S.lsn=+i;S.scr='lsn';render();$('.scr')&&($('.scr').scrollTop=0)}
@@ -395,6 +398,7 @@ else if(a=='drill'){const d=DR[+i];if(d[3]=='sprint'){S.sprSel=null;S.lsn=7;S.sc
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;
 if(a=='flash'){S.flash=t.checked;flashOn()}
 if(a=='rev'){S.reveal=t.checked;flashOn()}
+if(a=='grid'){S.grid=t.checked;save('fw.grid',S.grid);render(true);flashOn()}
 if(a=='mir'){S.ph.mir=t.checked;savePh();draw()}
 if(a=='ck'){const f=F[S.fig],m=MY[f[0]];if(m){m.ck=m.ck||[];m.ck[+t.dataset.i]=t.checked;m.sc=m.ck.filter(Boolean).length;save('fw.my',MY);$('#ckmsg').textContent=ckMsg(m.ck)}}
 if(a=='file'&&t.files[0]){S.ph.src=URL.createObjectURL(t.files[0]);Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
@@ -408,7 +412,7 @@ if(a=='bal'){S.ph.bal=+t.value;$('#bv').textContent=(S.ph.bal>0?'+':'')+S.ph.bal
 if(a=='zoom'){S.ph.z=+t.value;drawSoon(true)}
 if(a=='op'){S.cv.op=+t.value;$('#opv').textContent=Math.round(S.cv.op*100);cmpSoon()}
 if(a=='cw'||a=='ch'){S.ph[a]=+t.value;drawSoon(true)}});
-addEventListener('resize',()=>blobs());
+addEventListener('resize',()=>{blobs();placeGrid()});
 (function(){const h=location.hash.slice(1);if(h=='lib')S.scr='lib';else if(h.startsWith('cat')){S.scr='lib';S.cat=+h.slice(3)}else if(h=='photo')S.scr='photo';else if(h=='learn')S.scr='learn';else if(h.startsWith('lsn')){S.scr='lsn';S.lsn=+h.slice(3)}
 else if(h=='sample'){S.scr='photo';S.ph.src='img/figs/s2r3-1.jpg'}else if(h=='ex'){S.scr='ex';S.seq=catIdx(0);S.pos=3;S.fig=S.seq[3]}else if(h=='sprint'){S.from='today';setTimeout(()=>practise(catsIdx(PEOPLE).slice(0,9),0,{sprint:30,lv:2}),0)}})();
 render(true);

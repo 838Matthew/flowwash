@@ -56,8 +56,8 @@ const L=[
 ['Squint and see three values','Shari Blaukopf','Before any line, decide where the lights, middles and darks are.',['Open the photo tool and tap Try a sample, or load your own photo.','Set it to 3 values. Half close your eyes and compare.','Draw three small boxes, 6 by 4 cm. Copy just the three shapes of value, no detail.','Ask: is white the biggest shape, or dark? One must win.'],'ph:3'],
 ['Shapes, not things','Alvaro Castagnet','Paint the big shape a whole street makes, not each window.',['Photo tool, Big shapes mode. Everything turns into two values.','Find the one big dark shape that links several things together.','Paint that shape in one go with your biggest brush.','Stop. Add nothing else for this one.'],'ph:2'],
 ['The 5-minute thumbnail','Shari Blaukopf','A tiny plan saves a big painting.',['Pick a drawing at Study level.','In 5 minutes, draw it 8 by 6 cm with pencil only.','Shade only two tones: mid and dark. Leave the paper as your light.','Do three. Choose the best layout before you paint anything.'],'p:mm,ms:0:5:3'],
-['The water ladder','Joseph Zbukvic','How much water is on your brush decides everything.',['Mix the same colour five ways: tea, coffee, milk, cream, butter.','Tea is mostly water. Butter is almost straight from the pan.','Paint a strip of each, left to right, on scrap paper.','Label them. Keep this strip beside you for the next week.'],'sw'],
-['One wash sky','Joseph Zbukvic','A whole sky in one pass. Never go back in.',['Tilt your board slightly.','Wet the sky area with tea-strength paint, not plain water.','Drop in a milk-strength colour near the top. Let it run.','Walk away. Touch it while damp and you get blooms.'],'p:mm:3:5:4'],
+['The water ladder','Joseph Zbukvic','How much water is on your brush decides everything.',['Mix one colour at five strengths, 1 to 5.','1 is mostly water, a whisper of colour. 5 is almost straight from the pan.','Paint a strip of each, left to right, on scrap paper.','Label them. Keep this strip beside you for the next week.'],'sw'],
+['One wash sky','Joseph Zbukvic','A whole sky in one pass. Never go back in.',['Tilt your board slightly.','Wet the sky area with strength 1 paint, not plain water.','Drop in strength 3 colour near the top. Let it run.','Walk away. Touch it while damp and you get blooms.'],'p:mm:3:5:4'],
 ['Save your whites','Charles Reid','White paper is the brightest thing you own. Plan where it stays.',['Before painting, circle the whitest bits with a light pencil.','Paint around them. Never fill them in.','Boats and sails are perfect for this.','Count the whites you saved at the end.'],'p:bt:1:10:3'],
 ['Review the week','Self-marking','Look back, not to judge, but to pick one thing.',['Photograph two of this week\'s paintings.','Use Compare against the reference, in 3 values.','Mark yourself on the three checks.','Write one thing to change next week.'],'p:mp:1:10:2'],
 ['30-second gestures','Kimon Nicolaides','Draw what the figure is doing, not what it looks like.',['Sprint mode: a new person every 30 seconds.','Pen only. One long line for the spine first.','Never lift to check. Keep moving.','Fill a whole page. Bad ones are the point.'],'sp:30:'+PEOPLE],
@@ -67,16 +67,16 @@ const L=[
 ['Ink first, no pencil','Marc Taro Holmes','Commit. No rubbing out. It makes you look harder.',['Put the pencil away.','Start with the biggest, simplest shape.','A wrong line stays. Draw the right one next to it.','Ten minutes, then one wash.'],'p:ms:1:10:3'],
 ['Lost and found edges','Charles Reid','Not every edge needs a line. Let some melt away.',['Find the edges that touch something the same value.','Leave those open. The eye fills them in.','Keep the hardest edge where you want people to look.','Gesture level drawings show this well.'],'p:mp:2:5:4'],
 ['The level ladder','Flow & Wash','Same subject, four levels, faster each time.',['Study for 10 minutes.','Sketch for 5 minutes.','Gesture for 2 minutes.','Spark for 1 minute. Compare all four. Which feels most alive?'],'lad'],
-['Tea, milk and honey','Marc Taro Holmes','Three passes: thin and light, then medium, then thick darks.',['Tea: one pale wash over almost everything, wet into wet.','Let it dry. Milk: the middle shapes, a little thicker.','Honey: small, thick, dark accents. Few of them.','Stop at three passes. Really.'],'p:ms:1:15:2'],
-['Wet into wet','Joseph Zbukvic','Timing is the skill: paint into paint at the right moment.',['Wet a sky with tea-strength colour.','Wait until the shine just starts to go.','Drop in cream-strength colour for distant hills.','Soft edges mean it worked.'],'p:mm:2:5:4'],
+['Light, middle, dark','Marc Taro Holmes','Three passes: thin and light, then medium, then thick darks.',['Pass one: a pale wash over almost everything, wet into wet.','Let it dry. Pass two: the middle shapes, a little thicker.','Pass three: small, thick, dark accents. Few of them.','Stop at three passes. Really.'],'p:ms:1:15:2'],
+['Wet into wet','Joseph Zbukvic','Timing is the skill: paint into paint at the right moment.',['Wet a sky with strength 1 colour.','Wait until the shine just starts to go.','Drop in strength 4 colour for distant hills.','Soft edges mean it worked.'],'p:mm:2:5:4'],
 ['Charge the colour','Alvaro Castagnet','Drop a second colour into a wet wash and let them mix on the paper.',['Paint a boat hull in one colour.','While wet, touch a second colour into one end.','Do not stir. Let the water do it.','Leave a white gap at the waterline.'],'p:bt:2:10:3'],
 ['Connect the shadows','Alvaro Castagnet','Link the shadows into one shape that runs through the picture.',['Find every shadow in a street scene.','Paint them as one joined shape, top to bottom.','Leave the sunlit side white.','It should read as a single dark path.'],'p:ms:2:10:3'],
-['The figure in one wash','Joseph Zbukvic','A person as one wet shape with a dark head.',['A new person every 2 minutes.','Mix cream-strength colour. Paint the figure in one stroke, head to toe.','Touch a darker drop into the head while wet.','Legs taper to nothing. No feet needed.'],'sp:120:'+PEOPLE],
-['Darks last, darks few','Joseph Zbukvic','The final small darks bring a painting to life.',['Do a full painting at Gesture level.','Let it dry completely.','Add only five butter-strength dark touches.','Doorways, heads, under boats, window gaps.'],'p:mp:2:10:2'],
+['The figure in one wash','Joseph Zbukvic','A person as one wet shape with a dark head.',['A new person every 2 minutes.','Mix strength 4 colour. Paint the figure in one stroke, head to toe.','Touch a darker drop into the head while wet.','Legs taper to nothing. No feet needed.'],'sp:120:'+PEOPLE],
+['Darks last, darks few','Joseph Zbukvic','The final small darks bring a painting to life.',['Do a full painting at Gesture level.','Let it dry completely.','Add only five strength 5 dark touches.','Doorways, heads, under boats, window gaps.'],'p:mp:2:10:2'],
 ['Review the week','Self-marking','Compare, mark, choose one thing.',['Photograph your best painting from this week.','Compare it in Big shapes mode.','Mark yourself on the three checks.','Pick one thing for next week.'],'p:ms:2:10:1'],
-['Street with people','Marc Taro Holmes','Buildings first, people dropped in last.',['Sketch level, 15 minutes.','Draw the street lightly, then two or three figures.','Figures\' heads sit on the same eye line.','Tea, milk, honey for the washes.'],'p:ms:1:15:2'],
+['Street with people','Marc Taro Holmes','Buildings first, people dropped in last.',['Sketch level, 15 minutes.','Draw the street lightly, then two or three figures.','Figures\' heads sit on the same eye line.','Three passes for the washes: light, middle, dark.'],'p:ms:1:15:2'],
 ['Boats and reflections','Alvaro Castagnet','The reflection is a looser, darker copy.',['Paint the boat.','While wet, pull the colour straight down into the water.','Add a few horizontal breaks.','Keep the brightest white on the boat, not the water.'],'p:bt:2:10:3'],
-['Mountains in three planes','Joseph Zbukvic','Far is pale and cool. Near is dark and warm.',['Three layers: far, middle, near.','Far ridge in tea. Let it dry.','Middle in milk. Near in cream, with a dark accent.','Mist between them is just white paper.'],'p:mm:1:10:3'],
+['Mountains in three planes','Joseph Zbukvic','Far is pale and cool. Near is dark and warm.',['Three layers: far, middle, near.','Far ridge at strength 1. Let it dry.','Middle at strength 3. Near at strength 4, with a dark accent.','Mist between them is just white paper.'],'p:mm:1:10:3'],
 ['Café table','Charles Reid','Cups, glasses and bread. Shapes and shadows.',['Sketch level, ten minutes.','Draw the ellipses lightly and loosely.','One wash for the shadows, connect them.','Leave the highlight on the glass white.'],'p:mo:1:10:3'],
 ['Lisbon in ten minutes','Marc Taro Holmes','Trams, the bridge and Cristo Rei, fast and loose.',['Gesture level.','Ten minutes for each drawing.','Lines first, then one wash.','No fixing.'],'p:lx:2:10:3'],
 ['From your own photo','Shari Blaukopf','Turn your own photo into a plan.',['Take a photo from today.','Photo tool: crop for your paper, 3 values, grid on.','Draw the big shapes using the grid.','Paint it in three passes.'],'ph:3'],
@@ -86,15 +86,15 @@ const L=[
 const WK=i=>Math.min(3,Math.floor(i/7));
 const DR=[
 ['Gesture sprint','Nicolaides','A new person every 30 seconds, 1 minute or 2 minutes. Auto-advances.','sprint'],
-['The water ladder','Zbukvic','Tea, coffee, milk, cream, butter. Learn your water.',3],
-['Tea, milk and honey','Holmes','Three passes, light to dark, thin to thick.',14],
+['The water ladder','Zbukvic','Five strengths, 1 to 5. Learn your water.',3],
+['Light, middle, dark','Holmes','Three passes, light to dark, thin to thick.',14],
 ['Shapes, not things','Castagnet','Two values only. Find the one big shape.',1],
 ['Value thumbnail','Blaukopf','A 5-minute plan before you paint.',2],
 ['The level ladder','Flow & Wash','One subject at all four levels, faster each time.',13]];
 const TEACH=[
-['Joseph Zbukvic','Mood, light and water control. His ladder: tea, coffee, milk, cream, butter. Big shapes, few darks.','https://principlegallery.com/gallery/joseph-zbukvic/'],
+['Joseph Zbukvic','Mood, light and water control. His water ladder: five strengths from whisper-pale to rich. Big shapes, few darks.','https://principlegallery.com/gallery/joseph-zbukvic/'],
 ['Alvaro Castagnet','Shapes, not things. Bold darks, charged colour, fearless big brushes.','https://mymodernmet.com/alvaro-castagnet-paintings/'],
-['Marc Taro Holmes','Tea, milk and honey: three passes from thin to thick. Ink first, no fixing.','https://artistsnetwork.com/art-mediums/watercolor/holmes-demo'],
+['Marc Taro Holmes','Three passes from thin to thick. Ink first, no fixing.','https://artistsnetwork.com/art-mediums/watercolor/holmes-demo'],
 ['Charles Reid','A wandering contour line, lost and found edges, colours mixing on the paper.',''],
 ['Kimon Nicolaides','The Natural Way to Draw: fast gesture for action, slow contour for looking.',''],
 ['Shari Blaukopf','Value sketches first, simple plans, loose urban sketching in pen and wash.','https://shariblaukopf.com/']];
@@ -140,7 +140,7 @@ return `<div class="scr"><h1 class="big">Learn</h1><p class="lead">A 30-day cour
 <h2 class="sub">The teachers</h2><p class="note" style="margin:0">Where these ideas come from.</p>
 <div class="teachers">${TEACH.map(t=>`<div class="card teacher"><h3>${t[0]}</h3><p>${t[1]}</p>${t[2]?`<a class="btn ghost sm" style="margin-top:12px" href="${t[2]}" target="_blank" rel="noopener">${I.link}Read more</a>`:''}</div>`).join('')}</div></div>`}
 
-const SWC=[['Tea',.12],['Coffee',.3],['Milk',.5],['Cream',.72],['Butter',.95]];
+const SWC=[['1 Whisper',.12],['2 Pale',.3],['3 Middle',.5],['4 Strong',.72],['5 Rich',.95]];
 function lesson(){const i=S.lsn,l=L[i],a=l[4]||'',isSp=a.startsWith('sp');
 const act=a.startsWith('p')?(()=>{const [,c,lv,tm,n]=a.split(':');return `<button class="btn full" data-act="lgo" data-i="${i}">Start: ${n} ${n==1?'drawing':'drawings'} at ${LV[+lv]}, ${tm} min each</button>`})()
 :a.startsWith('ph')?`<button class="btn full" data-act="lgo" data-i="${i}">Open the photo tool</button>`
@@ -182,7 +182,7 @@ ${S.tip?`<div class="card tip" style="margin-top:8px">Tape a 1 cm border on your
 
 /* ---------- You: progress wall, insights, backup ---------- */
 function bestStreak(){const ks=Object.keys(done).filter(k=>done[k]).sort();let best=0,run=0,prev=null;for(const k of ks){const d=new Date(k+'T12:00:00');run=prev&&Math.round((d-prev)/864e5)==1?run+1:1;best=Math.max(best,run);prev=d}return best}
-const FIX=[[19,'Darks','Save a few butter-strength darks for the very end.'],[5,'Whites','Circle your whites in pencil first and paint around them.'],[1,'Big shapes','Squint, then paint the one big shape before any detail.']];
+const FIX=[[19,'Darks','Save a few strength 5 darks for the very end.'],[5,'Whites','Circle your whites in pencil first and paint around them.'],[1,'Big shapes','Squint, then paint the one big shape before any detail.']];
 function insight(){const ms=Object.values(MY).filter(m=>m.ck&&m.ck.length).sort((a,b)=>b.t-a.t).slice(0,12);if(ms.length<1)return null;
  const hit=[0,1,2].map(i=>ms.filter(m=>m.ck[i]).length/ms.length);const w=hit.indexOf(Math.min(...hit));return{n:ms.length,hit,w}}
 function hardest(){const c={};Object.entries(RATE).forEach(([id,r])=>{const f=F.find(x=>x[0]==id);if(!f)return;const k=f[3];c[k]=c[k]||[0,0];c[k][0]++;if(r.r==2)c[k][1]++});

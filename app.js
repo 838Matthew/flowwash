@@ -434,22 +434,6 @@ function fsExit(){S.full=false;try{if(document.fullscreenElement||document.webki
 /* ---------- Photo tool ---------- */
 const PS={A6:[10.5,14.8],A5:[14.8,21],A4:[21,29.7],S:[20,20]};
 function paperDims(){const p=S.ph;let w,h;if(p.paper=='C'){w=+p.cw||10;h=+p.ch||10}else{[w,h]=PS[p.paper];if(p.paper!='S'&&p.ori=='L')[w,h]=[h,w]}return[Math.max(1,w),Math.max(1,h)]}
-function photo(){const p=S.ph;const g=(k,l)=>seg('ph'+k,l,p[k],'ph',k=='mode'?'wide':'').replace(/data-act="ph"/g,`data-act="ph" data-k="${k}"`);const vm='235'.includes(p.mode);
-return `<div class="scr phs"><h1 class="big">Photo</h1><p class="lead">Load a reference, see it simply, crop it and grid it for your paper.</p>
-<div class="ex"><div class="exL">${p.src?`<div class="${S.phfs?'phfs':''}"><div class="canvwrap"><canvas id="cv"></canvas><div class="gridov" id="gov"></div></div>
-<div class="row phrow" style="justify-content:center;margin-top:4px"><button class="btn ghost sm" id="cmp">Hold to see original</button><button class="chip" data-act="phfs">${S.phfs?'Exit full screen':I.expand+' Full screen'}</button>${S.phfs?'':'<button class="chip" data-act="rcrop">Reset crop</button>'}</div></div>
-<div class="eyebrow" style="margin-top:14px">Zoom <span id="zv">${p.z.toFixed(1)}</span>×. Drag to move, pinch to zoom.</div><input type="range" min="1" max="5" step="0.05" value="${p.z}" data-act="zoom" class="rng">
-<p class="note" id="cap"></p>`:`<div class="empty">No photo yet<label class="btn" style="cursor:pointer">Choose a photo<input type="file" accept="image/*" data-act="file" style="display:none"></label><button class="btn ghost" data-act="sample">Try a sample</button></div>`}</div>
-<div class="exR">${p.src?`<label class="btn ghost sm" style="margin-bottom:14px;cursor:pointer">Change photo<input type="file" accept="image/*" data-act="file" style="display:none"></label>`:''}
-<div class="ctl"><div class="eyebrow">Values</div>${g('mode',[['0','Colour'],['g','Grey'],['2','Shapes'],['3','3'],['5','5']])}</div>
-${vm?`<div class="ctl"><div class="eyebrow">Balance <span id="bv">${p.bal>0?'+':''}${p.bal}</span> <span class="note" style="text-transform:none;letter-spacing:0">(left = more light, right = more dark)</span></div><input type="range" min="-20" max="20" step="1" value="${p.bal}" data-act="bal" class="rng"></div>`:''}
-<p class="note" style="margin:0 0 14px">Values use true lightness (L*), the way your eye sees it.</p>
-<div class="ctl"><div class="eyebrow">Paper</div>${g('paper',[['A6','A6'],['A5','A5'],['A4','A4'],['S','Square'],['C','Custom']])}</div>
-${p.paper=='C'?`<div class="row" style="margin-bottom:14px"><input class="num" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="${p.cw}" data-act="cw" aria-label="Width in cm"> × <input class="num" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="${p.ch}" data-act="ch" aria-label="Height in cm"> cm</div>`:p.paper!='S'?`<div class="ctl">${g('ori',[['P','Portrait'],['L','Landscape']])}</div>`:''}
-<div class="ctl"><div class="eyebrow">Grid</div>${g('grid',[['0','Off'],['3','Thirds'],['2','2 cm'],['1','1 cm']])}</div>
-<div class="ctl"><div class="eyebrow">Soften, to lose detail: <span id="bl">${p.blur}</span></div><input type="range" min="0" max="10" step="0.5" value="${p.blur}" data-act="blur" class="rng"></div>
-<div class="sw"><span>Mirror</span><input class="tg" type="checkbox" data-act="mir" ${p.mir?'checked':''} aria-label="Mirror"></div></div></div></div>`}
-function loadSrc(s){imgOK=false;img.onload=()=>{imgOK=true;draw()};img.src=s}
 /* sRGB -> L* lookup, and L* -> sRGB grey */
 const LIN=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;LIN[i]=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}
 const Lstar=Y=>Y>.008856?116*Math.cbrt(Y)-16:903.3*Y;
@@ -467,30 +451,168 @@ else{const L=new Float32Array(N);for(let i=0;i<N;i++){const j=i*4;L[i]=Lstar(.21
 let th=[],cols=null;if(vm){const n=+mode,b=+bal||0;th=(n==2?[50]:n==3?[33.3,66.7]:[20,40,60,80]).map(t=>t+b);cols=(n==2?[20,96]:n==3?[20,58,96]:[15,35,55,75,96]).map(l=>GREY[Math.round(l*10)])}
 for(let i=0;i<N;i++){let g;if(!vm)g=GREY[Math.max(0,Math.min(1000,Math.round(L[i]*10)))];else{let q=0;while(q<th.length&&L[i]>th[q])q++;g=cols[q]}const j=i*4;a[j]=a[j+1]=a[j+2]=g}}
 x.putImageData(d,0,0)}
-let drawQ=0;const drawSoon=fast=>{cancelAnimationFrame(drawQ);drawQ=requestAnimationFrame(()=>draw(fast))};
 function srcRect(){const p=S.ph,[w,h]=paperDims(),ar=w/h,iw=img.naturalWidth,ih=img.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}sw/=p.z;sh/=p.z;
 let sx=p.cx*iw-sw/2,sy=p.cy*ih-sh/2;sx=Math.max(0,Math.min(iw-sw,sx));sy=Math.max(0,Math.min(ih-sh,sy));p.cx=(sx+sw/2)/iw;p.cy=(sy+sh/2)/ih;return[sx,sy,sw,sh]}
-function draw(fast){const cv=$('#cv');if(!cv||!imgOK)return;const p=S.ph;const [w,h]=paperDims(),ar=w/h,LONG=fast?560:1100;
-const W=ar>=1?LONG:Math.round(LONG*ar),H=ar>=1?Math.round(LONG/ar):LONG;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
-const x=cv.getContext('2d',{willReadFrequently:true});const [sx,sy,sw,sh]=srcRect();
-x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.save();if(p.mir){x.translate(W,0);x.scale(-1,1)}x.drawImage(img,sx,sy,sw,sh,0,0,W,H);x.restore();
-const sc=Math.max(W,H)/1000,vm='235'.includes(p.mode);let sig=p.blur*3*sc;if(vm)sig=Math.max(sig,1.6*sc);
-if(!S.cmp)procCtx(x,W,H,p.mode,sig,p.bal);
-const gv=$('#gov'),gr=p.grid;gv.style.backgroundImage='none';gv.style.boxShadow='none';
-if(gr!='0'){const cm=gr=='3'?null:+gr;const bw=cm?cm/w*100:33.333,bh=cm?cm/h*100:33.333;gv.style.backgroundImage='linear-gradient(to right,rgba(255,255,255,.85) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.85) 1px,transparent 1px)';gv.style.backgroundSize=`${bw}% ${bh}%`;gv.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,.85)'}
-const nm=p.paper=='C'?'Custom':{A6:'A6',A5:'A5',A4:'A4',S:'Square'}[p.paper];const zv=$('#zv');zv&&(zv.textContent=p.z.toFixed(1));
-$('#cap').textContent=`${nm} · ${+w.toFixed(1)} × ${+h.toFixed(1)} cm`+(gr=='0'?'':gr=='3'?' · thirds':` · each square is ${gr} cm on your paper`)}
-function wirePhoto(){const cv=$('#cv');if(!cv)return;const pts=new Map();let d0=0,z0=1;
-const dist=()=>{const v=[...pts.values()];return Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size==2){d0=dist();z0=S.ph.z}});
-cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o||!imgOK)return;const p=S.ph,r=cv.getBoundingClientRect();
-if(pts.size==1){const [,,sw,sh]=srcRect();let dx=(e.clientX-o.x)/r.width*sw,dy=(e.clientY-o.y)/r.height*sh;if(p.mir)dx=-dx;p.cx-=dx/img.naturalWidth;p.cy-=dy/img.naturalHeight}
-o.x=e.clientX;o.y=e.clientY;if(pts.size==2){const dd=dist();if(d0>0)p.z=Math.max(1,Math.min(5,z0*dd/d0))}const zr=$('[data-act=zoom]');zr&&(zr.value=p.z);drawSoon(true)});
-const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size==1){d0=0}if(!pts.size){savePh();drawSoon(false)}};
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,up));
-cv.addEventListener('wheel',e=>{e.preventDefault();S.ph.z=Math.max(1,Math.min(5,S.ph.z*Math.exp(-e.deltaY/400)));const zr=$('[data-act=zoom]');zr&&(zr.value=S.ph.z);drawSoon(false);savePh()},{passive:false});
-const cb=$('#cmp');if(cb){const on=()=>{S.cmp=true;draw()},off=()=>{if(S.cmp){S.cmp=false;draw()}};cb.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(t=>cb.addEventListener(t,off))}}
-
+/* ---------- Value study: photo -> clear value plan for line and wash ---------- */
+const VNAMES={2:['Paper','Dark'],3:['Paper','Middle','Dark'],4:['Paper','Pale','Strong','Rich'],5:['Paper','Pale','Middle','Strong','Rich']};
+const VTIP={Paper:'leave the paper white',Pale:'a pale first wash',Middle:'a middle-strength wash',Strong:'strong colour, less water',Rich:'rich, nearly neat paint',Dark:'your darks, one confident pass'};
+const VDISP={2:[95,32],3:[95,60,24],4:[95,72,46,20],5:[95,78,58,38,16]};
+const PAPER=[247,243,234],SEPIA=[74,53,36];
+let VS={key:'',lkey:'',W:0,H:0,rgb:null,L:null,lab:null,cnt:null,hist:null,iso:-1,vz:1,vx:0,vy:0,crop:false,loupe:false};
+function phInit(){const p=S.ph;if(!p.view){p.view=p.mode=='0'?'c':p.mode=='g'?'g':'v';p.n=['2','3','4','5'].includes(String(p.mode))?String(p.mode):'3'}if(p.simp==null||p.simpV!=2){p.simp=4;p.simpV=2}if(!p.th)p.th={};if(p.lw==null)p.lw=true;if(!p.ws)p.ws='1'}
+const vN=()=>Math.max(2,Math.min(5,+S.ph.n||3));
+function photo(){phInit();const p=S.ph,n=vN();const g=(k,l)=>seg('ph'+k,l,p[k],'ph','').replace(/data-act="ph"/g,`data-act="ph" data-k="${k}"`);const vv='vlw'.includes(p.view);
+const views=[['c','Colour'],['g','Grey'],['v','Values'],['l','Lines'],['w','Washes']];
+const fsbar=S.phfs?`<div class="vsfs">${g('view',views)}${vv?g('n',[['2','2'],['3','3'],['4','4'],['5','5']]):''}<button class="chip" data-act="phfs">Done</button></div>`:'';
+return `<div class="scr phs"><h1 class="big">Photo</h1><p class="lead">Turn any photo into a clear value plan for line and wash.</p>
+<div class="ex"><div class="exL">${p.src?`<div class="${S.phfs?'phfs':''}" id="phwrap">${fsbar}
+<div class="vsview" id="vsv"><div class="vsstage" id="vss"><canvas id="cv"></canvas><div class="gridov" id="gov"></div></div>
+<div class="loupe" id="loupe"><canvas id="lc" width="300" height="300"></canvas><div class="lt" id="lt"></div></div>
+<div class="vsz" id="vsz"></div>${VS.crop?'<div class="vscrop">Crop for paper: drag and pinch the photo</div>':''}</div>
+<div class="vleg" id="vleg"></div>
+<div class="row phrow" style="justify-content:center;margin-top:6px"><button class="btn ghost sm" id="cmp">Hold for original</button><button class="chip ${VS.crop?'on':''}" data-vs="crop">${VS.crop?'Done cropping':'Crop for paper'}</button>${S.phfs?'':`<button class="chip" data-act="phfs">${I.expand} Full screen</button>`}</div></div>
+<p class="note" id="cap"></p><p class="note vshelp">Pinch or double-tap to zoom in. Press and hold anywhere to read its value. Tap a shape, or a value below, to see every part with that value.</p>`
+:`<div class="empty">No photo yet<label class="btn" style="cursor:pointer">Choose a photo<input type="file" accept="image/*" data-act="file" style="display:none"></label><button class="btn ghost" data-act="sample">Try a sample</button></div>`}</div>
+<div class="exR">${p.src?`<label class="btn ghost sm" style="margin-bottom:14px;cursor:pointer">Change photo<input type="file" accept="image/*" data-act="file" style="display:none"></label>`:''}
+<div class="ctl"><div class="eyebrow">View</div>${g('view',views)}</div>
+${vv?`<div class="ctl"><div class="eyebrow">How many values</div>${g('n',[['2','2'],['3','3'],['4','4'],['5','5']])}</div>
+<div class="ctl"><div class="eyebrow" style="display:flex;justify-content:space-between;align-items:center">Where the values split<button class="chip sm" data-vs="auto">Auto</button></div>
+<div class="vbar" id="vbar"><canvas id="vhist"></canvas><div class="vgrad"></div><div class="vsegs" id="vsegs"></div>${Array.from({length:n-1},(_,k)=>`<div class="vh" data-h="${k}"><span></span></div>`).join('')}</div>
+<p class="note" style="margin:6px 0 0">Light on the left, dark on the right. Drag a handle to move a split. Auto finds the natural breaks in this photo.</p></div>`:''}
+${p.view=='w'?`<div class="ctl"><div class="eyebrow">Wash</div>${g('ws',Array.from({length:n-1},(_,k)=>[String(k+1),String(k+1)]).concat([['all','All']]))}<p class="note" id="wtip" style="margin:8px 0 0"></p></div>`:''}
+${p.view=='l'?`<div class="sw"><span>Light washes under the lines</span><input class="tg" type="checkbox" data-vs="lw" ${p.lw?'checked':''} aria-label="Washes under lines"></div>`:''}
+${p.view!='c'?`<div class="ctl"><div class="eyebrow">Simplify <span id="smv">${p.simp}</span> <span class="note" style="text-transform:none;letter-spacing:0">(right = bigger, simpler shapes)</span></div><input type="range" min="0" max="10" step="1" value="${p.simp}" data-vs="simp" class="rng"></div>`:''}
+<div class="ctl"><div class="eyebrow">Paper</div>${g('paper',[['A6','A6'],['A5','A5'],['A4','A4'],['S','Square'],['C','Custom']])}</div>
+${p.paper=='C'?`<div class="row" style="margin-bottom:14px"><input class="num" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="${p.cw}" data-act="cw" aria-label="Width in cm"> × <input class="num" type="number" inputmode="decimal" min="1" max="200" step="0.1" value="${p.ch}" data-act="ch" aria-label="Height in cm"> cm</div>`:p.paper!='S'?`<div class="ctl">${g('ori',[['P','Portrait'],['L','Landscape']])}</div>`:''}
+<div class="ctl"><div class="eyebrow">Grid</div>${g('grid',[['0','Off'],['3','Thirds'],['2','2 cm'],['1','1 cm']])}</div>
+<div class="sw"><span>Mirror</span><input class="tg" type="checkbox" data-act="mir" ${p.mir?'checked':''} aria-label="Mirror"></div></div></div></div>`}
+function loadSrc(s){imgOK=false;img.onload=()=>{imgOK=true;VS.key='';draw()};img.src=s}
+/* multi-level Otsu on a 101-bin L* histogram: the natural breaks of this photo */
+function otsu(h,k){const B=h.length,P=new Float64Array(B+1),Q=new Float64Array(B+1);for(let i=0;i<B;i++){P[i+1]=P[i]+h[i];Q[i+1]=Q[i]+h[i]*i}
+ const cost=(a,b)=>{const w=P[b]-P[a];if(w<=0)return 0;const m=Q[b]-Q[a];return m*m/w};
+ const dp=Array.from({length:k+1},()=>new Float64Array(B+1).fill(-1)),bk=Array.from({length:k+1},()=>new Int32Array(B+1));
+ for(let b=1;b<=B;b++)dp[1][b]=cost(0,b);
+ for(let c=2;c<=k;c++)for(let b=c;b<=B;b++){let best=-1,bi=c-1;for(let a=c-1;a<b;a++){const v=dp[c-1][a]+cost(a,b);if(v>best){best=v;bi=a}}dp[c][b]=best;bk[c][b]=bi}
+ const cuts=[];let b=B;for(let c=k;c>1;c--){b=bk[c][b];cuts.unshift(b)}return cuts}
+function vThresh(){const p=S.ph,n=vN();let t=p.th[n];if(!t||t.length!=n-1){t=VS.hist?otsu(VS.hist,n).map(c=>c-.5):Array.from({length:n-1},(_,k)=>100-(k+1)*100/n)}
+ // thresholds are stored in L* (0 dark .. 100 light); values count from light (1) to dark (n)
+ return t.slice().sort((a,b)=>a-b)}
+/* majority filter for small label counts, using an integral image per label */
+function modeFilter(lab,W,H,n,r){if(r<1)return lab;const I=new Int32Array((W+1)*(H+1)),best=new Int32Array(W*H),bl=new Uint8Array(W*H),W1=W+1;
+ for(let v=0;v<n;v++){I.fill(0);for(let y=0;y<H;y++){let row=0;const o=y*W;for(let x=0;x<W;x++){row+=lab[o+x]==v?1:0;I[(y+1)*W1+x+1]=I[y*W1+x+1]+row}}
+  for(let y=0;y<H;y++){const y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-r),x1=Math.min(W,x+r+1),c=I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0],i=y*W+x;if(c>best[i]){best[i]=c;bl[i]=v}}}}
+ return bl}
+/* merge specks smaller than minA into their most common neighbour */
+function despeckle(lab,W,H,n,minA){if(minA<2)return lab;const N=W*H,comp=new Int32Array(N).fill(-1),order=new Int32Array(N),st=[],start=[],len=[],val=[];let o=0,c=0;
+ for(let i=0;i<N;i++){if(comp[i]>=0)continue;const v=lab[i];start.push(o);val.push(v);comp[i]=c;st.push(i);let l=0;
+  while(st.length){const j=st.pop();order[o++]=j;l++;const x=j%W;if(x>0&&comp[j-1]<0&&lab[j-1]==v){comp[j-1]=c;st.push(j-1)}if(x<W-1&&comp[j+1]<0&&lab[j+1]==v){comp[j+1]=c;st.push(j+1)}if(j>=W&&comp[j-W]<0&&lab[j-W]==v){comp[j-W]=c;st.push(j-W)}if(j<N-W&&comp[j+W]<0&&lab[j+W]==v){comp[j+W]=c;st.push(j+W)}}
+  len.push(l);c++}
+ const idx=[...Array(c).keys()].filter(k=>len[k]<minA).sort((a,b)=>len[a]-len[b]),cnt=new Int32Array(n);
+ for(const k of idx){cnt.fill(0);for(let q=start[k];q<start[k]+len[k];q++){const j=order[q],x=j%W,nb=[x>0?j-1:-1,x<W-1?j+1:-1,j>=W?j-W:-1,j<N-W?j+W:-1];for(const m of nb)if(m>=0&&comp[m]!=k)cnt[lab[m]]++}
+  let bv=-1,bc=0;for(let v=0;v<n;v++)if(cnt[v]>bc){bc=cnt[v];bv=v}if(bv<0)continue;for(let q=start[k];q<start[k]+len[k];q++){const j=order[q];lab[j]=bv;comp[j]=-2}}
+ return lab}
+/* stage 1: crop + lightness + smoothing (cached); stage 2: values (fast, re-run when splits move) */
+function vsPrep(fast){const p=S.ph,[w,h]=paperDims(),ar=w/h,LONG=fast?520:1000,W=ar>=1?LONG:Math.round(LONG*ar),H=ar>=1?Math.round(LONG/ar):LONG;
+ const [sx,sy,sw,sh]=srcRect(),key=[W,H,sx|0,sy|0,sw|0,sh|0,p.mir,p.simp,img.src.slice(-40)].join();
+ if(VS.key==key)return false;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
+ x.save();if(p.mir){x.translate(W,0);x.scale(-1,1)}x.drawImage(img,sx,sy,sw,sh,0,0,W,H);x.restore();const d=x.getImageData(0,0,W,H).data,N=W*H,L=new Float32Array(N);
+ for(let i=0;i<N;i++){const j=i*4;L[i]=Lstar(.2126*LIN[d[j]]+.7152*LIN[d[j+1]]+.0722*LIN[d[j+2]])}
+ const sc=Math.max(W,H)/1000,L0=L.slice();gauss(L0,W,H,.7*sc);gauss(L,W,H,.9*sc);const s=+p.simp,gr=Math.max(1,Math.round((2+s*2)*sc)),ge=(4+s*2.5)**2;let G=guided(L,W,H,gr,ge);if(s>0)G=guided(G,W,H,gr,ge);L.set(G);const hist=new Float64Array(101);for(let i=0;i<N;i++)hist[Math.max(0,Math.min(100,Math.round(L[i])))]++;
+ Object.assign(VS,{key,lkey:'',W,H,rgb:d,L,L0,hist,sc});return true}
+/* edge-preserving smoothing (guided filter): flattens texture, keeps real edges such as roofs, walls, skylines */
+function bmean(a,W,H,r){const t=new Float32Array(a.length),o=new Float32Array(a.length);boxH(a,t,W,H,r);boxV(t,o,W,H,r);return o}
+function guided(I,W,H,r,eps){const N=I.length,II=new Float32Array(N);for(let i=0;i<N;i++)II[i]=I[i]*I[i];const m=bmean(I,W,H,r),m2=bmean(II,W,H,r),A=new Float32Array(N),B=new Float32Array(N);
+ for(let i=0;i<N;i++){const v=m2[i]-m[i]*m[i],a=v/(v+eps);A[i]=a;B[i]=m[i]-a*m[i]}const mA=bmean(A,W,H,r),mB=bmean(B,W,H,r),q=new Float32Array(N);for(let i=0;i<N;i++)q[i]=mA[i]*I[i]+mB[i];return q}
+function vsValues(){const p=S.ph,n=vN(),th=vThresh(),key=VS.key+'|'+n+'|'+th.map(t=>t.toFixed(1)).join(',');if(VS.lkey==key)return;
+ const {W,H,L,sc}=VS,N=W*H;let lab=new Uint8Array(N);for(let i=0;i<N;i++){let q=0;while(q<th.length&&L[i]>th[q])q++;lab[i]=n-1-q}  // 0 = lightest
+ const s=+p.simp;lab=modeFilter(lab,W,H,n,Math.round((1+s*.3)*sc));lab=despeckle(lab,W,H,n,Math.round((8+s*s*9)*sc*sc));lab=modeFilter(lab,W,H,n,Math.max(1,Math.round(1.5*sc)));
+ const cnt=new Int32Array(n);for(let i=0;i<N;i++)cnt[lab[i]]++;Object.assign(VS,{lab,cnt,lkey:key,th})}
+function grey(Lv){const g=GREY[Math.max(0,Math.min(1000,Math.round(Lv*10)))];return[g,g,g]}
+function vsRender(){const cv=$('#cv');if(!cv)return;const p=S.ph,{W,H,rgb,L0,lab}=VS,n=vN();if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+ const x=cv.getContext('2d'),out=x.createImageData(W,H),o=out.data,N=W*H,view=S.cmp?'c':p.view,iso=VS.iso;
+ const pal=VDISP[n].map(grey),wsN=p.ws=='all'?n-1:+p.ws;
+ for(let i=0;i<N;i++){const j=i*4;let r,g,b;
+  if(view=='c'){r=rgb[j];g=rgb[j+1];b=rgb[j+2]}
+  else if(view=='g'){[r,g,b]=grey(L0[i])}
+  else{const v=lab[i];
+   if(view=='v'){[r,g,b]=pal[v]}
+   else if(view=='w'){// washes build up from light to dark: wash k covers every value >= k
+    const k=Math.min(v,wsN),c=k==0?PAPER:grey(VDISP[n][k]);const t=v>wsN&&k==wsN?1:1;[r,g,b]=[c[0]*t,c[1]*t,c[2]*t];if(k==wsN&&k>0){r=r*.92+SEPIA[0]*.08;g=g*.92+SEPIA[1]*.08;b=b*.92+SEPIA[2]*.08}}
+   else{const c=p.lw?pal[v].map((q,m)=>PAPER[m]+(q-PAPER[m])*.35):PAPER;[r,g,b]=c}
+   if(iso>=0&&v!=iso){r=r*.25+PAPER[0]*.75;g=g*.25+PAPER[1]*.75;b=b*.25+PAPER[2]*.75}}
+  o[j]=r;o[j+1]=g;o[j+2]=b;o[j+3]=255}
+ if(view=='l'||(view!='c'&&view!='g'&&iso>=0)){// outlines between value shapes: the drawing for line and wash
+  const lw=Math.max(1,Math.round(1.2*VS.sc));for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx,v=lab[i];const e=(xx<W-1&&lab[i+1]!=v)||(y<H-1&&lab[i+W]!=v);if(!e)continue;
+   if(view!='l'&&!(v==iso||(xx<W-1&&lab[i+1]==iso)||(y<H-1&&lab[i+W]==iso)))continue;
+   for(let dy=0;dy<lw;dy++)for(let dx=0;dx<lw;dx++){const q=((Math.min(H-1,y+dy))*W+Math.min(W-1,xx+dx))*4;if(view=='l'){o[q]=SEPIA[0];o[q+1]=SEPIA[1];o[q+2]=SEPIA[2]}else{o[q]=176;o[q+1]=74;o[q+2]=48}}}}
+ x.putImageData(out,0,0)}
+function vsLegend(){const el=$('#vleg');if(!el)return;const p=S.ph;if('vlw'.indexOf(p.view)<0||!VS.cnt){el.innerHTML='';return}const n=vN(),N=VS.W*VS.H,nm=VNAMES[n];
+ el.innerHTML=nm.map((m,v)=>{const g=grey(VDISP[n][v]);return `<button class="vchip ${VS.iso==v?'on':''}" data-vs="iso" data-v="${v}"><i style="background:rgb(${g})"></i><b>${v+1}</b><span>${m}</span><small>${Math.round(VS.cnt[v]/N*100)}%</small></button>`}).join('');
+ const wt=$('#wtip');if(wt){const k=p.ws=='all'?n-1:+p.ws;wt.textContent=p.ws=='all'?'All washes together: this is your finished value plan.':`Wash ${k}: paint everything shown at value ${k+1} and darker with ${VTIP[nm[k]]}. ${k==1?'Keep the paper white where it shows.':'Let the wash before it dry first.'}`}}
+function vsBar(){const bar=$('#vbar');if(!bar||!VS.hist)return;const n=vN(),th=vThresh(),hc=$('#vhist'),wd=bar.clientWidth,ht=46,d=Math.min(2,devicePixelRatio||1);
+ hc.width=wd*d;hc.height=ht*d;hc.style.width=wd+'px';hc.style.height=ht+'px';const x=hc.getContext('2d');x.scale(d,d);const h=VS.hist;let mx=0;for(let i=0;i<101;i++)mx=Math.max(mx,h[i]);
+ x.fillStyle='rgba(242,242,239,.55)';x.beginPath();x.moveTo(0,ht);for(let i=0;i<=100;i++){const L=100-i,y=ht-Math.sqrt(h[L]/mx)*ht*.95;x.lineTo(i/100*wd,y)}x.lineTo(wd,ht);x.fill();
+ const segs=$('#vsegs'),N=VS.W*VS.H,edges=[100].concat(th.slice().reverse()).concat([0]);segs.innerHTML=VNAMES[n].map((m,v)=>{const a=(100-edges[v])/100*100,b=(100-edges[v+1])/100*100;return `<span style="left:${a}%;width:${b-a}%">${v+1}</span>`}).join('');
+ $$('#vbar .vh').forEach(hd=>{const k=+hd.dataset.h,t=th.slice().reverse()[k];hd.style.left=(100-t)+'%'})}
+let vsQ=0;
+function draw(fast){const cv=$('#cv');if(!cv||!imgOK)return;phInit();vsPrep(fast);if('vlw'.includes(S.ph.view))vsValues();vsRender();vsLegend();vsBar();vsGrid();vsFit();vsApplyView()}
+const drawSoon=fast=>{cancelAnimationFrame(vsQ);vsQ=requestAnimationFrame(()=>draw(fast))};
+function vsGrid(){const p=S.ph,[w,h]=paperDims(),gv=$('#gov'),gr=p.grid;if(!gv)return;gv.style.backgroundImage='none';gv.style.boxShadow='none';
+ if(gr!='0'){const cm=gr=='3'?null:+gr;const bw=cm?cm/w*100:33.333,bh=cm?cm/h*100:33.333;gv.style.backgroundImage='linear-gradient(to right,rgba(176,74,48,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(176,74,48,.55) 1px,transparent 1px)';gv.style.backgroundSize=`${bw}% ${bh}%`;gv.style.boxShadow='inset 0 0 0 1px rgba(176,74,48,.55)'}
+ const nm=p.paper=='C'?'Custom':{A6:'A6',A5:'A5',A4:'A4',S:'Square'}[p.paper];$('#cap').textContent=`${nm} · ${+w.toFixed(1)} × ${+h.toFixed(1)} cm`+(gr=='0'?'':gr=='3'?' · thirds':` · each square is ${gr} cm on your paper`)}
+function vsFit(){const v=$('#vsv'),cv=$('#cv');if(!v||!cv||!VS.W)return;if(!v.closest('.phfs')){const mh=Math.max(320,innerHeight-330),want=Math.max(240,Math.min(mh,v.clientWidth*VS.H/VS.W+16));if(Math.abs(v.clientHeight-want)>2)v.style.height=want+'px'}else v.style.height='';const sc=Math.min(v.clientWidth/VS.W,v.clientHeight/VS.H);cv.style.width=Math.floor(VS.W*sc)+'px';cv.style.height=Math.floor(VS.H*sc)+'px'}
+addEventListener('resize',()=>{if(S.scr=='photo'){vsFit();vsApplyView();vsBar()}});
+/* view zoom and pan, independent of the paper crop */
+function vsClamp(){const v=$('#vsv'),s=$('#vss');if(!v||!s)return;const vw=v.clientWidth,vh=v.clientHeight,sw=s.offsetWidth*VS.vz,sh=s.offsetHeight*VS.vz;
+ const mx=Math.max(0,(sw-vw)/2),my=Math.max(0,(sh-vh)/2);VS.vx=Math.max(-mx,Math.min(mx,VS.vx));VS.vy=Math.max(-my,Math.min(my,VS.vy))}
+function vsApplyView(anim){const s=$('#vss');if(!s)return;vsClamp();s.style.transition=anim?'transform .45s cubic-bezier(.22,1,.36,1)':'none';s.style.transform=`translate(${VS.vx}px,${VS.vy}px) scale(${VS.vz})`;const z=$('#vsz');if(z){z.textContent=VS.vz>1.05?VS.vz.toFixed(1)+'×':'';z.classList.toggle('on',VS.vz>1.05)}}
+function vsPoint(e){const cv=$('#cv'),r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*VS.W,y:(e.clientY-r.top)/r.height*VS.H,in:e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}}
+function vsLoupe(e){const lp=$('#loupe'),cv=$('#cv');if(!lp||!VS.L)return;const v=$('#vsv').getBoundingClientRect(),pt=vsPoint(e);if(!pt.in){lp.classList.remove('on');return}
+ const lc=$('#lc'),x=lc.getContext('2d'),R=150,span=150/3*VS.W/cv.getBoundingClientRect().width;
+ x.imageSmoothingEnabled=false;x.clearRect(0,0,300,300);x.save();x.beginPath();x.arc(R,R,R,0,7);x.clip();x.fillStyle='#fff';x.fillRect(0,0,300,300);x.drawImage(cv,pt.x-span/2,pt.y-span/2,span,span,0,0,300,300);x.restore();
+ x.strokeStyle='rgba(176,74,48,.9)';x.lineWidth=2;x.beginPath();x.moveTo(R-14,R);x.lineTo(R+14,R);x.moveTo(R,R-14);x.lineTo(R,R+14);x.stroke();
+ const i=Math.max(0,Math.min(VS.W*VS.H-1,(Math.floor(pt.y)*VS.W+Math.floor(pt.x)))),Lv=VS.L0[i],j=i*4,n=vN();let rr=0,gg=0,bb=0,c=0;
+ for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const xx=Math.floor(pt.x)+dx,yy=Math.floor(pt.y)+dy;if(xx<0||yy<0||xx>=VS.W||yy>=VS.H)continue;const q=(yy*VS.W+xx)*4;rr+=VS.rgb[q];gg+=VS.rgb[q+1];bb+=VS.rgb[q+2];c++}
+ const col=`rgb(${rr/c|0},${gg/c|0},${bb/c|0})`;let txt;
+ if(VS.lab&&'vlw'.includes(S.ph.view)){const vv=VS.lab[i],nm=VNAMES[n][vv];txt=`<i style="background:${col}"></i><i style="background:rgb(${grey(VDISP[n][vv])})"></i><div><b>Value ${vv+1} of ${n} · ${nm}</b><span>${VTIP[nm][0].toUpperCase()+VTIP[nm].slice(1)} · lightness ${Math.round(Lv)}</span></div>`}
+ else{const q=Math.round((100-Lv)/10);txt=`<i style="background:${col}"></i><i style="background:rgb(${grey(Lv)})"></i><div><b>Lightness ${Math.round(Lv)} of 100</b><span>${Lv>85?'Near paper white':Lv>62?'Light':Lv>40?'Middle':Lv>22?'Dark':'Darkest'} · step ${Math.min(10,Math.max(1,q))} on a 10-step scale</span></div>`}
+ $('#lt').innerHTML=txt;const lx=e.clientX-v.left,ly=e.clientY-v.top;lp.style.left=Math.max(80,Math.min(v.width-80,lx))+'px';lp.style.top=(ly-170<0?ly+40:ly-170)+'px';lp.classList.add('on')}
+function wirePhoto(){const vv=$('#vsv'),cv=$('#cv');if(!vv||!cv)return;phInit();const pts=new Map();let d0=0,z0=1,c0=null,hold=0,moved=false,lastTap=0,downAt=null,mid0=null,v0=null;
+ const dist=()=>{const v=[...pts.values()];return Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)},mid=()=>{const v=[...pts.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2}};
+ vv.addEventListener('pointerdown',e=>{vv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;downAt={x:e.clientX,y:e.clientY,t:performance.now()};
+  if(pts.size==2){clearTimeout(hold);VS.loupe=false;$('#loupe').classList.remove('on');d0=dist();z0=VS.crop?S.ph.z:VS.vz;mid0=mid();v0={x:VS.vx,y:VS.vy}}
+  else if(!VS.crop){hold=setTimeout(()=>{VS.loupe=true;vsLoupe(e)},320)}});
+ vv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o||!imgOK)return;if(Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>8){moved=true;if(!VS.loupe)clearTimeout(hold)}
+  if(VS.loupe&&pts.size==1){vsLoupe(e);o.x=e.clientX;o.y=e.clientY;return}
+  const p=S.ph,r=cv.getBoundingClientRect();
+  if(VS.crop){if(pts.size==1){const [,,sw,sh]=srcRect();let dx=(e.clientX-o.x)/r.width*sw,dy=(e.clientY-o.y)/r.height*sh;if(p.mir)dx=-dx;p.cx-=dx/img.naturalWidth;p.cy-=dy/img.naturalHeight}
+   o.x=e.clientX;o.y=e.clientY;if(pts.size==2){const dd=dist();if(d0>0)p.z=Math.max(1,Math.min(5,z0*dd/d0))}drawSoon(true);return}
+  if(pts.size==1&&VS.vz>1){VS.vx+=e.clientX-o.x;VS.vy+=e.clientY-o.y;vsApplyView()}
+  o.x=e.clientX;o.y=e.clientY;
+  if(pts.size==2){const dd=dist(),m=mid(),nz=Math.max(1,Math.min(10,z0*dd/d0)),vr=vv.getBoundingClientRect(),cx=mid0.x-vr.left-vr.width/2,cy=mid0.y-vr.top-vr.height/2;
+   VS.vx=(v0.x-cx)*nz/z0+cx+(m.x-mid0.x);VS.vy=(v0.y-cy)*nz/z0+cy+(m.y-mid0.y);VS.vz=nz;vsApplyView()}});
+ const up=e=>{if(!pts.delete(e.pointerId))return;clearTimeout(hold);if(VS.loupe&&!pts.size){VS.loupe=false;$('#loupe').classList.remove('on');return}
+  if(pts.size==1){d0=0;const v=[...pts.values()][0];downAt={x:v.x,y:v.y,t:0};moved=true}
+  if(!pts.size){if(VS.crop){savePh();drawSoon(false);return}
+   if(!moved&&performance.now()-downAt.t<300){const now=performance.now();
+    if(now-lastTap<300){clearTimeout(VS.tapT);const vr=vv.getBoundingClientRect(),cx=e.clientX-vr.left-vr.width/2,cy=e.clientY-vr.top-vr.height/2;if(VS.vz>1.2){VS.vz=1;VS.vx=VS.vy=0}else{const nz=3;VS.vx=(VS.vx-cx)*nz/VS.vz;VS.vy=(VS.vy-cy)*nz/VS.vz;VS.vz=nz}vsApplyView(true);lastTap=0}
+    else{lastTap=now;const ev={clientX:e.clientX,clientY:e.clientY};VS.tapT=setTimeout(()=>{if(!VS.lab||!'vlw'.includes(S.ph.view))return;const pt=vsPoint(ev);if(!pt.in)return;const v=VS.lab[Math.floor(pt.y)*VS.W+Math.floor(pt.x)];VS.iso=VS.iso==v?-1:v;vsRender();vsLegend()},300)}}}};
+ ['pointerup','pointercancel'].forEach(t=>vv.addEventListener(t,up));
+ vv.addEventListener('wheel',e=>{e.preventDefault();if(VS.crop){S.ph.z=Math.max(1,Math.min(5,S.ph.z*Math.exp(-e.deltaY/400)));drawSoon(false);savePh();return}const vr=vv.getBoundingClientRect(),cx=e.clientX-vr.left-vr.width/2,cy=e.clientY-vr.top-vr.height/2,nz=Math.max(1,Math.min(10,VS.vz*Math.exp(-e.deltaY/300)));VS.vx=(VS.vx-cx)*nz/VS.vz+cx;VS.vy=(VS.vy-cy)*nz/VS.vz+cy;VS.vz=nz;vsApplyView()},{passive:false});
+ vv.addEventListener('mousemove',e=>{if(e.altKey)vsLoupe(e)});
+ const cb=$('#cmp');if(cb){const on=()=>{S.cmp=true;vsRender()},off=()=>{if(S.cmp){S.cmp=false;vsRender()}};cb.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(t=>cb.addEventListener(t,off))}
+ // split handles
+ $$('#vbar .vh').forEach(hd=>{hd.addEventListener('pointerdown',e=>{e.preventDefault();hd.setPointerCapture(e.pointerId);hd.classList.add('drag');const bar=$('#vbar').getBoundingClientRect(),n=vN(),k=+hd.dataset.h;
+  const mv=ev=>{let t=vThresh().slice().reverse();const L=100-Math.max(0,Math.min(100,(ev.clientX-bar.left)/bar.width*100));const hi=k>0?t[k-1]-2:99,lo=k<t.length-1?t[k+1]+2:1;t[k]=Math.max(lo,Math.min(hi,L));S.ph.th[n]=t.slice().reverse();drawSoon(false)};
+  const end=()=>{hd.classList.remove('drag');hd.removeEventListener('pointermove',mv);savePh()};hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',end,{once:true});hd.addEventListener('pointercancel',end,{once:true})})});
+ // value-study controls
+ $('.phs').addEventListener('click',e=>{const t=e.target.closest('[data-vs]');if(!t)return;const a=t.dataset.vs;
+  if(a=='auto'){delete S.ph.th[vN()];savePh();VS.lkey='';draw()}
+  if(a=='iso'){const v=+t.dataset.v;VS.iso=VS.iso==v?-1:v;vsRender();vsLegend()}
+  if(a=='crop'){VS.crop=!VS.crop;if(VS.crop){VS.vz=1;VS.vx=VS.vy=0}render(true)}});
+ $('.phs').addEventListener('input',e=>{const t=e.target;if(t.dataset.vs=='simp'){S.ph.simp=+t.value;$('#smv').textContent=t.value;drawSoon(true)}});
+ $('.phs').addEventListener('change',e=>{const t=e.target;if(t.dataset.vs=='simp'){savePh();drawSoon(false)}if(t.dataset.vs=='lw'){S.ph.lw=t.checked;savePh();vsRender()}});
+ VS.iso=-1;if(VS.crop){VS.vz=1;VS.vx=VS.vy=0}}
 
 
 /* ---------- Your paintings, rating, self-marking and Compare ---------- */
@@ -556,6 +678,7 @@ function paint(still){let b;switch(S.scr){case'today':b=today();break;case'lib':
 const tb=['today','lib','learn','photo','you'].includes(S.scr);
 $('#app').innerHTML=b+(tb?`<nav class="tabbar glass">${seg('tab',TABS,S.scr,'scr')}</nav>`:'');
 const sc=$('.scr');if(sc){if(still)sc.classList.add('still');[...sc.children].forEach((el,n)=>el.style.setProperty('--i',Math.min(n,8)))}
+if(S.scr=='photo'&&!S.ph.src&&!S.phTried){S.phTried=1;IDB.get('PH:last').then(b=>{if(b&&!S.ph.src){S.ph.src=URL.createObjectURL(b);render(true)}})}
 if(S.scr=='photo'&&S.ph.src){wirePhoto();if(img.src&&imgOK&&img.src.endsWith(S.ph.src.replace(/^\.?\//,'')))draw();else loadSrc(S.ph.src)}
 if(S.scr=='lib'&&S.cat==null){offline();fillMine()}
 if(S.scr=='you'){fillMine();persist()}
@@ -613,7 +736,7 @@ else if(a=='tip'){S.tip=!S.tip;render(true);flashOn()}
 else if(a=='done'){const f=F[S.fig],wasNew=!drawn[f[0]];done[S.dayKey||dk(todayD())]=true;save('fw.done',done);drawn[f[0]]=dk(todayD());save('fw.drawn',drawn);t.innerHTML=I.check+'Drawn · streak '+streak();if(wasNew)earn(f,t)}
 else if(a=='ph'){pick(t);S.ph[t.dataset.k]=i;savePh();setTimeout(()=>render(true),t.dataset.k=='paper'||t.dataset.k=='mode'?220:0)}
 else if(a=='rcrop'){Object.assign(S.ph,{z:1,cx:.5,cy:.5});savePh();const zr=$('[data-act=zoom]');zr&&(zr.value=1);draw()}
-else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
+else if(a=='sample'){S.ph.src='img/figs/s2r3-1.jpg';VS.key='';S.ph.th={};Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
 else if(a=='dlall')dlAll();
 else if(a=='bk')backup();
 else if(a=='bkgo'){S.scr='you';render();setTimeout(()=>{const sc=$('.scr');sc&&sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'})},700)}
@@ -655,7 +778,7 @@ if(a=='rev'){S.reveal=t.checked;flashOn()}
 if(a=='grid'){S.grid=t.checked;save('fw.grid',S.grid);render(true);flashOn()}
 if(a=='mir'){S.ph.mir=t.checked;savePh();draw()}
 if(a=='ck'){const f=F[S.fig],m=MY[f[0]];if(m){m.ck=m.ck||[];m.ck[+t.dataset.i]=t.checked;m.sc=m.ck.filter(Boolean).length;save('fw.my',MY);$('#ckmsg').textContent=ckMsg(m.ck)}}
-if(a=='file'&&t.files[0]){S.ph.src=URL.createObjectURL(t.files[0]);Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
+if(a=='file'&&t.files[0]){IDB.set('PH:last',t.files[0]);VS.key='';S.ph.th={};S.ph.src=URL.createObjectURL(t.files[0]);Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
 if(a=='cw'||a=='ch'||a=='blur'||a=='bal'||a=='zoom'){savePh();draw()}
 if(a=='mine'&&t.files[0])addMine(t.files[0]);
 if(a=='rs'&&t.files[0])restore(t.files[0]);});

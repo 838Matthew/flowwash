@@ -177,7 +177,7 @@ ${S.tm?`<button class="btn full" data-act="go">${S.run?'Stop':'Start'}</button>`
 <button class="btn full" style="margin-top:14px" data-act="done">${drawn[f[0]]==dk(todayD())?I.check+'Drawn today':'Mark as drawn'}</button>
 <div class="rate"><div class="eyebrow" style="margin-bottom:8px">How did it feel?</div>${seg('rate',[[0,'Easy'],[1,'About right'],[2,'Hard']],rated(f[0]),'rate','wide')}<p class="note" id="rmsg" style="margin:8px 0 0">${S.pendLv!=null?pendMsg():'Easy moves you looser next time. Hard steps you back.'}</p></div>
 <label class="btn ghost full" style="margin-top:14px;cursor:pointer">Compare with my painting<input type="file" accept="image/*" data-act="mine" style="display:none"></label>
-${MY[f[0]]?`<button class="chip" style="width:100%;margin-top:8px" data-act="cmpopen" data-fig="${S.fig}">See my last one, ${MY[f[0]].d.slice(8)}/${MY[f[0]].d.slice(5,7)}</button>`:''}
+${attOf(f[0]).length?attStrip(f[0],null,'Your attempts at this one'):MY[f[0]]?`<button class="chip" style="width:100%;margin-top:8px" data-act="cmpopen" data-fig="${S.fig}">See my last one, ${ddmm(MY[f[0]].d)}</button>`:''}
 <button class="chip" style="width:100%;margin:12px 0 0;text-align:left" data-act="tip">Tape and hatching tips ${S.tip?'−':'+'}</button>
 ${S.tip?`<div class="card tip" style="margin-top:8px">Tape a 1 cm border on your sheet for a clean white edge.<br>Hatch the shadow side at about 45 degrees, lines 2 mm apart. Light comes from the upper left.<br>Wash the pale colour first, the darker shadow second.</div>`:''}</div></div></div>`}
 
@@ -189,27 +189,31 @@ function insight(){const ms=Object.values(MY).filter(m=>m.ck&&m.ck.length).sort(
 function hardest(){const c={};Object.entries(RATE).forEach(([id,r])=>{const f=F.find(x=>x[0]==id);if(!f)return;const k=f[3];c[k]=c[k]||[0,0];c[k][0]++;if(r.r==2)c[k][1]++});
  let best=null;Object.entries(c).forEach(([k,v])=>{if(v[0]>=2&&v[1]/v[0]>=.4&&(!best||v[1]/v[0]>best[1]))best=[+k,v[1]/v[0]]});return best}
 function heat(){const t=todayD(),start=addD(t,-7*12-((t.getDay()+6)%7));let h='';for(let i=0;i<7*13;i++){const d=addD(start,i);if(d>t)break;const k=dk(d);h+=`<i class="${done[k]?'on':''} ${k==dk(t)?'now':''}" title="${k}"></i>`}return h}
-function you(){const st=streak(),bs=bestStreak(),cnt=Object.keys(drawn).length,ml=myList(),ins=insight(),hd=hardest(),lb=load('fw.backup',null);
+function you(){const st=streak(),bs=bestStreak(),cnt=Object.keys(drawn).length,ml=myList(),aa=attAll(),ins=insight(),hd=hardest(),lb=load('fw.backup',null);
 const first=ml[ml.length-1],last=ml[0];
 const percat=CATS.map((c,i)=>{const ix=catIdx(i);const n=ix.filter(j=>drawn[F[j][0]]).length;return [c,ix.length,n,i]}).filter(x=>x[1]);
 return `<div class="scr"><h1 class="big">You</h1><p class="lead">Every drawing you make, and what to work on next.</p>
-<div class="stats ystats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${bs}</b><span>best streak</span></div><div class="card stat"><b>${cnt}</b><span>drawings done</span></div><div class="card stat"><b>${ml.length}</b><span>paintings saved</span></div></div>
+<div class="stats ystats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${bs}</b><span>best streak</span></div><div class="card stat"><b>${cnt}</b><span>drawings done</span></div><div class="card stat"><b>${aa.length||ml.length}</b><span>paintings saved</span></div></div>
 <div class="card panel" style="margin-top:14px"><div class="eyebrow">Last 13 weeks</div><div class="heat">${heat()}</div><p class="note" style="margin:8px 0 0">Each square is a day. Filled means you painted. Level now: <b style="color:var(--ink)">${LV[S.lv]}</b>.</p></div>
 <h2 class="sub">Postcard albums</h2><p class="note" style="margin:0 0 14px">Every drawing you mark as drawn becomes a postcard. Fill an album to finish a collection.</p>${shelf()}
-${first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
+${aa.length>1?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-att="${esc(aa[aa.length-1].k)}" alt=""><figcaption>First · ${ddmm(aa[aa.length-1].d)}</figcaption></figure><figure><img class="sheet" data-att="${esc(aa[0].k)}" alt=""><figcaption>Latest · ${ddmm(aa[0].d)}</figcaption></figure></div>`:''}
+${!aa.length&&first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
 <h2 class="sub">What to work on</h2>
 ${ins?`<div class="card panel">${['Darks in the right places','Whites kept','Big shape right'].map((q,i)=>`<div class="hb"><span>${q}</span><div class="bar"><i style="width:${Math.round(ins.hit[i]*100)}%"></i></div><b>${Math.round(ins.hit[i]*100)}%</b></div>`).join('')}
 <p class="note" style="margin:12px 0 12px">From your last ${ins.n} marked ${ins.n==1?'painting':'paintings'}. Your weak spot is <b style="color:var(--ink)">${FIX[ins.w][1].toLowerCase()}</b>. ${FIX[ins.w][2]}</p><button class="btn sm" data-act="lsn" data-i="${FIX[ins.w][0]}">Practise ${FIX[ins.w][1].toLowerCase()}</button></div>`
 :`<div class="card panel"><p class="note" style="margin:0">Photograph a painting with <b style="color:var(--ink)">Compare</b> and tick the three checks. After one or two, this shows your weak spot and the lesson that fixes it.</p></div>`}
 ${hd?`<div class="card more" style="margin-top:12px"><div><h3>${CATS[hd[0]][1]} feel hard</h3><span class="note">You rated ${Math.round(hd[1]*100)}% of them hard. Try a few one level looser.</span></div><button class="btn ghost sm" data-act="hardgo" data-i="${hd[0]}">Practise 5</button></div>`:''}
-${ml.length?`<h2 class="sub">All your paintings</h2><div class="lib figs">${ml.map(([id,m],j)=>`<button class="cat" data-act="cmpopen" data-fig="${F.findIndex(f=>f[0]==id)}" style="--j:${Math.min(j,20)}"><img class="sheet" data-my="${id}" alt=""><h3 style="margin-top:2px">${esc((F.find(f=>f[0]==id)||[,''])[1])}</h3><span>${LV[m.lv]} · ${m.d.slice(8)}/${m.d.slice(5,7)}${m.sc!=null?' · '+m.sc+' of 3':''}</span></button>`).join('')}</div>`:''}
+${aa.length?attWall(aa):ml.length?`<h2 class="sub">All your paintings</h2><div class="lib figs">${ml.map(([id,m],j)=>`<button class="cat" data-act="cmpopen" data-fig="${F.findIndex(f=>f[0]==id)}" style="--j:${Math.min(j,20)}"><img class="sheet" data-my="${id}" alt=""><h3 style="margin-top:2px">${esc((F.find(f=>f[0]==id)||[,''])[1])}</h3><span>${LV[m.lv]} · ${ddmm(m.d)}</span></button>`).join('')}</div>`:''}
 <h2 class="sub">Backup</h2><div class="card panel"><p class="note" style="margin:0 0 12px">Saves your streak, course, ratings, settings and painting photos to one file. Keep it in Files or iCloud Drive. If anything goes wrong, Restore puts it all back.</p>
 <div class="row"><button class="btn sm" data-act="bk">Back up now</button><label class="btn ghost sm" style="cursor:pointer">Restore from file<input type="file" accept=".json,application/json" data-act="rs" style="display:none"></label></div>
 <p class="note" id="bkmsg" style="margin:12px 0 0">${lb?'Last backup: '+lb.slice(8)+'/'+lb.slice(5,7)+'/'+lb.slice(0,4)+'.':'No backup yet.'} <span id="pst"></span></p></div></div>`}
-function needBackup(){const lb=load('fw.backup',null),has=Object.keys(drawn).length||Object.keys(MY).length||nDone();if(!has)return false;if(!lb)return true;return (todayD()-new Date(lb+'T00:00:00'))/864e5>=7}
+function attWall(aa){const by={};aa.forEach(x=>{const m=x.d.slice(0,7);(by[m]=by[m]||[]).push(x)});let j=0;
+ return `<h2 class="sub">Your paintings over time</h2><p class="note" style="margin:0 0 6px">Every photo you take, next to what you painted from. Tap one to compare it again.</p>`+Object.entries(by).map(([m,xs])=>`<div class="eyebrow attmon">${new Date(m+'-01T12:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'})} · ${xs.length}</div><div class="attwall">${xs.map(x=>{const r=refInfo(x.ref),src=r.kind=='d'?IMG(F[r.fi],x.lv!=null?x.lv:S.lv):r.img,n=attOf(x.ref).length;
+  return `<button class="card tap attc" data-act="attopen" data-ref="${esc(x.ref)}" data-k="${esc(x.k)}" style="--j:${Math.min(j++,20)}"><div class="attpair"><img src="${src}" alt="" loading="lazy"><img data-att="${esc(x.k)}" alt=""></div><h3>${esc(r.title)}</h3><span>${ddmm(x.d)} · ${r.kind=='d'&&x.lv!=null?LV[x.lv]:esc(r.sub)}${x.sc!=null?' · '+x.sc+' of 3':''}${n>1?' · '+n+' attempts':''}</span></button>`}).join('')}</div>`).join('')}
+function needBackup(){const lb=load('fw.backup',null),has=Object.keys(drawn).length||Object.keys(MY).length||Object.keys(ATT).length||nDone();if(!has)return false;if(!lb)return true;return (todayD()-new Date(lb+'T00:00:00'))/864e5>=7}
 const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
 async function backup(){const m=$('#bkmsg');m&&(m.textContent='Preparing…');const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('fw.'))ls[k]=localStorage.getItem(k)}
- const pics={};for(const id of Object.keys(MY)){const b=await IDB.get(id);if(b)pics[id]=await b64(b)}
+ const pics={},keys=new Set(Object.keys(MY));Object.entries(ATT).forEach(([ref,a])=>{if(ref.startsWith('L:'))keys.add(ref);a.forEach(x=>keys.add(x.k))});for(const id of keys){const b=await IDB.get(id);if(b)pics[id]=await b64(b)}
  const data={app:'Flow & Wash',v:1,date:new Date().toISOString(),ls,pics};const name=`flow-and-wash-backup-${dk(todayD())}.json`;
  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),file=new File([blob],name,{type:'application/json'});
  let ok=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});ok=true}}catch(e){if(e&&e.name=='AbortError'){m&&(m.textContent='Backup cancelled.');return}}
@@ -360,8 +364,8 @@ function lstep(){const k=S.lk,i=S.li,o=LK(),st=stepsOf(k,i),n=S.ls,last=n>=st.le
  const bar=`<div class="lbar">${st.map((_,j)=>`<i class="${j<n?'on':j==n?'cur':''}"></i>`).join('')}<i class="${last?'cur':''}"></i></div>`;
  const head=`<div class="exhead"><button class="back" data-act="lintro">‹ ${esc(k=='m'?o.n:L[i][0])}</button><span class="count">${last?'Your turn':'Step '+(n+1)+' of '+st.length}</span></div>${bar}`;
  if(last){const hero=k=='m'?`img/lsn/${o.k}-4.webp`:limg(o.hero),go=k=='m'?o.go:L[i][4]||'',key='L:'+k+':'+(k=='m'?o.k:i);
-  return `<div class="scr lsn lstepS">${head}<div class="lgrid ${sl}"><div class="lpair"><figure><img class="sheet" src="${hero||limg(st[st.length-1][0])}" alt=""><figcaption>The example</figcaption></figure><figure><label class="lmine" id="lmine">${`<img class="sheet" data-lk="${key}" alt="" hidden>`}<span><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo of yours</span><input type="file" accept="image/*" capture="environment" data-lk="${key}" hidden></label><figcaption>Yours</figcaption></figure></div>
-<div class="ltext"><div class="eyebrow">Your turn</div><h1 class="big title" style="font-weight:500;margin-top:6px">${k=='m'?'Now paint your own':'Now practise'}</h1><p class="lead">${esc(k=='m'?o.your:'Put it into practice with fresh subjects, at the right level and time.')}</p>
+  return `<div class="scr lsn lstepS">${head}<div class="lgrid ${sl}"><div class="lpair"><figure><img class="sheet" src="${hero||limg(st[st.length-1][0])}" alt=""><figcaption>The example</figcaption></figure><figure><label class="lmine" id="lmine">${`<img class="sheet" data-lk="${key}" alt="" hidden>`}<span><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${attOf(key).length?'Add another photo':'Add a photo of yours'}</span><input type="file" accept="image/*" capture="environment" data-lk="${key}" hidden></label><figcaption>Yours</figcaption></figure></div>
+<div class="ltext">${attStrip(key,S.lattK||(attOf(key)[0]||{}).k,'Your attempts')}<div class="eyebrow">Your turn</div><h1 class="big title" style="font-weight:500;margin-top:6px">${k=='m'?'Now paint your own':'Now practise'}</h1><p class="lead">${esc(k=='m'?o.your:'Put it into practice with fresh subjects, at the right level and time.')}</p>
 ${go?`<button class="btn ghost full" data-act="lgo2">${go.startsWith('p:')?(()=>{const [,c,lv,tm,nn]=go.split(':');return `Practise: ${nn} ${nn==1?'drawing':'drawings'} at ${LV[+lv]}, ${tm} min`})():go.startsWith('ph')?'Open the photo tool':go.startsWith('sp')?'Start the sprint':go=='lad'?'Start the ladder':go=='sw'?'Back to the strips':'Practise'}</button>`:''}
 <button class="btn full" style="margin-top:10px" data-act="lfin" id="lfin">${isDone(k,i)?I.check+'Finished. Finish again':'Finish lesson'}${k=='m'&&!isDone(k,i)?' · earn the postcard':''}</button></div></div></div>`}
  const s=st[n],tm=+s[3]||0;
@@ -378,7 +382,7 @@ function lTimer(sec){const b=$('#ltimer'),t=$('#ltl');if(LT.run){clearInterval(L
 function lStop(){clearInterval(LT.id);LT={id:null,left:0,run:false,tot:0}}
 function lGo(d){const st=stepsOf(S.lk,S.li);const n=S.ls+d;if(n<0){S.scr='lintro';lStop();render();return}if(n>st.length)return;lStop();S.ls=n;S.ldir=d;render(true);const sc=$('.scr');sc&&(sc.scrollTop=0)}
 function wireStep(){const w=$('#lsw');if(w){let x0=null,y0=0;w.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});w.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)lGo(dx<0?1:-1)})}
- $$('img[data-lk]').forEach(im=>IDB.get(im.dataset.lk).then(b=>{if(b){im.src=URL.createObjectURL(b);im.hidden=false;im.parentElement.classList.add('has')}}))}
+ $$('img[data-lk]').forEach(im=>{const lk=im.dataset.lk,ak=S.lattK&&attGet(lk,S.lattK)?S.lattK:null;IDB.get(ak||lk).then(b=>{if(b){im.src=URL.createObjectURL(b);im.hidden=false;im.parentElement.classList.add('has')}})});fillAtt()}
 function lFinish(btn){const k=S.lk,i=S.li;if(k=='m'){const o=MS[i],was=!!MAST[o.k];MAST[o.k]=dk(todayD());save('fw.masters',MAST);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('M','M:'+o.k,`img/lsn/${o.k}-4.webp`,$('.lpair img'),o.n)}
  else{const was=!!course[i];course[i]=dk(todayD());save('fw.course',course);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('C','C:'+i,courseThumb(i),$('.lpair img'),'Day '+(i+1))}}
 function zoomImg(im){const r=im.getBoundingClientRect(),ov=document.createElement('div');ov.className='pcov zoomov';const W=Math.min(innerWidth*.96,(innerHeight-40)*im.naturalWidth/im.naturalHeight),H=W*im.naturalHeight/im.naturalWidth,x=(innerWidth-W)/2,y=(innerHeight-H)/2;
@@ -622,21 +626,40 @@ const rated=id=>RATE[id]&&RATE[id].d==dk(todayD())?RATE[id].r:-1;
 const pendMsg=()=>S.pendLv>S.lv?`Nice. The next drawing moves looser, to ${LV[S.pendLv]}.`:S.pendLv<S.lv?`The next drawing steps back to ${LV[S.pendLv]}. That's how it sticks.`:`Staying at ${LV[S.lv]}. Keep going.`;
 const IDB=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('fw',1);r.onupgradeneeded=()=>r.result.createObjectStore('my');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
 const run=(m,f)=>db().then(d=>new Promise(res=>{const t=d.transaction('my',m),q=f(t.objectStore('my'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)})).catch(()=>null);
-return{get:k=>run('readonly',s=>s.get(k)),set:(k,v)=>run('readwrite',s=>s.put(v,k))}})();
+return{get:k=>run('readonly',s=>s.get(k)),set:(k,v)=>run('readwrite',s=>s.put(v,k)),del:k=>run('readwrite',s=>s.delete(k)),keys:()=>run('readonly',s=>s.getAllKeys())}})();
+/* ---------- Attempts: every photo of your painting, kept beside its reference ---------- */
+let ATT=load('fw.att',{});const attSave=()=>save('fw.att',ATT);
+async function attAdd(ref,blob,meta){const t=Date.now(),k='A:'+ref+':'+t;await IDB.set(k,blob);(ATT[ref]=ATT[ref]||[]).push(Object.assign({k,t,d:dk(todayD())},meta||{}));attSave();return k}
+const attOf=ref=>(ATT[ref]||[]).slice().sort((a,b)=>b.t-a.t);
+const attGet=(ref,k)=>(ATT[ref]||[]).find(x=>x.k==k);
+function refInfo(ref){if(ref.startsWith('L:')){const [,k,x]=ref.split(':');if(k=='m'){const i=MS.findIndex(m=>m.k==x);if(i<0)return null;return{kind:'l',k,i,title:MS[i].n,sub:'Masters lesson',img:`img/lsn/${x}-4.webp`}}
+  const i=+x;if(!LS[i]||!L[i])return null;const st=LS[i].steps;return{kind:'l',k,i,title:L[i][0],sub:'Course day '+(i+1),img:limg(LS[i].hero)||limg(st[st.length-1][0])}}
+ const fi=F.findIndex(f=>f[0]==ref);if(fi<0)return null;return{kind:'d',fi,title:F[fi][1],sub:CATS[F[fi][3]][1],img:null}}
+const attAll=()=>Object.entries(ATT).flatMap(([ref,a])=>a.map(x=>Object.assign({ref},x))).filter(x=>refInfo(x.ref)).sort((a,b)=>b.t-a.t);
+const ddmm=d=>d.slice(8)+'/'+d.slice(5,7);
+const attLbl=x=>x.d==dk(todayD())?new Date(x.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):ddmm(x.d);
+const toastT=m=>{toast(m);setTimeout(()=>{const t=$('.toast');t&&t.textContent==m&&t.remove()},2600)};
+function attStrip(ref,cur,title){const a=attOf(ref);if(!a.length)return '';return `<div class="atts"><div class="eyebrow">${title||'Your attempts'} · ${a.length}</div><div class="attrow">${a.map((x,j)=>`<button class="att ${x.k==cur?'on':''}" data-act="attopen" data-ref="${esc(ref)}" data-k="${esc(x.k)}"><img data-att="${esc(x.k)}" alt=""><span>${j==0?'Latest':attLbl(x)}</span></button>`).join('')}</div></div>`}
+function fillAtt(){$$('img[data-att]').forEach(el=>IDB.get(el.dataset.att).then(b=>{if(b)el.src=URL.createObjectURL(b)}))}
+function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',.82)};im.onerror=()=>res(file);im.src=u})}
+(async()=>{if(load('fw.attmig',0))return;try{for(const [id,m] of Object.entries(MY)){if(ATT[id]&&ATT[id].length)continue;const b=await IDB.get(id);if(b){const t=m.t||Date.now(),k='A:'+id+':'+t;await IDB.set(k,b);ATT[id]=[{k,t,d:m.d||dk(todayD()),lv:m.lv,sc:m.sc,ck:m.ck}]}}
+ for(const k of (await IDB.keys())||[]){if(typeof k=='string'&&k.startsWith('L:')&&!(ATT[k]&&ATT[k].length)){const b=await IDB.get(k);if(b){const t=Date.now(),ak='A:'+k+':'+t;await IDB.set(ak,b);ATT[k]=[{k:ak,t,d:dk(todayD())}]}}}
+ attSave();save('fw.attmig',1);if(S.scr=='you'||S.scr=='ex'||S.scr=='lstep')render(true)}catch(e){}})();
 function applyPend(){if(S.pendLv!=null){S.lv=S.pendLv;save('fw.lv',S.lv);S.pendLv=null}}
 let myImg=new Image(),myOK=false,refImg=new Image();
 function rectFor(im,ar,v){const iw=im.naturalWidth,ih=im.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}sw/=v.z;sh/=v.z;let sx=v.cx*iw-sw/2,sy=v.cy*ih-sh/2;sx=Math.max(0,Math.min(iw-sw,sx));sy=Math.max(0,Math.min(ih-sh,sy));v.cx=(sx+sw/2)/iw;v.cy=(sy+sh/2)/ih;return[sx,sy,sw,sh]}
 const CHECKS=['Darkest darks in the same places','Whites of the paper kept','Biggest shape the right size and angle'];
-function cmp(){const f=F[S.fig],c=S.cv,m=MY[f[0]]||{},ck=m.ck||[];
+function cmp(){const f=F[S.fig],c=S.cv,m=MY[f[0]]||{},at=attGet(f[0],S.attK),ck=(at&&at.ck)||m.ck||[],na=attOf(f[0]).length;
 return `<div class="scr cmps"><div class="exhead"><button class="back" data-act="cmpclose">‹ Back to the drawing</button><span class="count">${esc(f[1])} · ${LV[S.lv]}</span></div>
 <h1 class="big">Compare</h1><p class="lead" style="margin-bottom:14px">Drag and pinch your photo to line it up with the reference.</p>
 <div class="row" style="margin-bottom:14px">${seg('cvm',[['side','Side by side'],['over','Overlay']],c.mode,'cv').replace(/data-act="cv"/g,'data-act="cv" data-k="mode"')}${seg('cvv',[['0','Colour'],['3','3 values'],['2','Shapes']],c.val,'cv').replace(/data-act="cv"/g,'data-act="cv" data-k="val"')}</div>
 ${c.mode=='side'?`<div class="pair"><figure><canvas id="cr" width="800" height="600"></canvas><figcaption>Reference</figcaption></figure><figure><canvas id="cm" width="800" height="600" class="pan"></canvas><figcaption>Yours</figcaption></figure></div>`
 :`<div class="pair one"><figure><canvas id="co" width="1000" height="750" class="pan"></canvas><figcaption>Reference with yours on top</figcaption></figure></div><div class="eyebrow" style="margin-top:8px">Yours: <span id="opv">${Math.round(c.op*100)}</span>%</div><input type="range" class="rng" min="0" max="1" step="0.01" value="${c.op}" data-act="op">`}
+${na?`<div class="cmpatt">${attStrip(f[0],S.attK,at?`Showing ${at.k==attOf(f[0])[0].k?'your latest':'the one from '+attLbl(at)}. Your attempts`:'Your attempts')}</div>`:''}
 <div class="card panel" style="margin-top:16px"><div class="eyebrow">Mark yourself. Squint first.</div>
 ${CHECKS.map((q,i)=>`<div class="sw"><span>${i+1}. ${q}</span><input class="tg" type="checkbox" data-act="ck" data-i="${i}" ${ck[i]?'checked':''} aria-label="${q}"></div>`).join('')}
 <p class="note" id="ckmsg" style="margin:10px 0 0">${ckMsg(ck)}</p></div>
-<div class="row" style="margin-top:14px"><label class="btn ghost" style="cursor:pointer">Retake photo<input type="file" accept="image/*" data-act="mine" style="display:none"></label><button class="chip" data-act="cvreset">Reset position</button></div></div>`}
+<div class="row" style="margin-top:14px"><label class="btn ghost" style="cursor:pointer">Add another photo<input type="file" accept="image/*" data-act="mine" style="display:none"></label><button class="chip" data-act="cvreset">Reset position</button>${at?'<button class="chip" data-act="attdel">Remove this photo</button>':''}</div></div>`}
 function ckMsg(ck){const n=ck.filter(Boolean).length,miss=CHECKS.findIndex((q,i)=>!ck[i]);return n==3?'3 of 3. Try the next level looser.':`${n} of 3. Next time, just work on: ${CHECKS[miss].toLowerCase()}.`}
 function drawCmp(fast){if(!myOK)return;const c=S.cv,sig=c.val=='0'?0:1.4;
 const paint=(cv,im,v,alpha)=>{const x=cv.getContext('2d',{willReadFrequently:true});const r=v?rectFor(im,cv.width/cv.height,v):[0,0,im.naturalWidth,im.naturalHeight];x.globalAlpha=alpha==null?1:alpha;x.imageSmoothingQuality='high';x.drawImage(im,...r,0,0,cv.width,cv.height);x.globalAlpha=1;return x};
@@ -651,11 +674,11 @@ o.x=e.clientX;o.y=e.clientY;if(pts.size==2&&d0>0)v.z=Math.max(1,Math.min(5,z0*di
 const up=e=>{if(!pts.delete(e.pointerId))return;d0=0;if(pts.size==2){d0=dist();z0=v.z}if(!pts.size)onEnd&&onEnd()};['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,up));
 cv.addEventListener('wheel',e=>{e.preventDefault();v.z=Math.max(1,Math.min(5,v.z*Math.exp(-e.deltaY/400)));onMove();onEnd&&onEnd()},{passive:false})}
 function wireCmp(){const f=F[S.fig];refImg.onload=()=>drawCmp();refImg.src=IMG(f,S.lv);const cv=$('#cm')||$('#co');if(cv)panZoom(cv,S.cv,myImg,cmpSoon,()=>{MY[f[0]]&&(MY[f[0]].v={z:S.cv.z,cx:S.cv.cx,cy:S.cv.cy},save('fw.my',MY))});drawCmp()}
-function openMine(fi,blob,fresh){const f=F[fi];S.fig=fi;if(!S.seq.includes(fi)){S.seq=[fi];S.pos=0}const url=URL.createObjectURL(blob);myOK=false;
+function openMine(fi,blob,fresh){const f=F[fi];S.fig=fi;if(!S.attK||!attGet(f[0],S.attK)){const a=attOf(f[0]);S.attK=a.length?a[0].k:null}const at=attGet(f[0],S.attK);if(at&&at.lv!=null&&!fresh)S.lv=at.lv;if(!S.seq.includes(fi)){S.seq=[fi];S.pos=0}const url=URL.createObjectURL(blob);myOK=false;
 const m=MY[f[0]];Object.assign(S.cv,{z:1,cx:.5,cy:.5},!fresh&&m&&m.v?m.v:{});if(!fresh&&m)S.lv=m.lv;
 myImg.onload=()=>{myOK=true;drawCmp()};myImg.src=url;stop();S.scr='cmp';render()}
 function addMine(file){const f=F[S.fig],u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-c.toBlob(b=>{if(!b)return;IDB.set(f[0],b);MY[f[0]]={d:dk(todayD()),t:Date.now(),lv:S.lv,r:RATE[f[0]]?RATE[f[0]].r:null,ck:[]};save('fw.my',MY);openMine(S.fig,b,true)},'image/jpeg',.82)};im.src=u}
+c.toBlob(async b=>{if(!b)return;IDB.set(f[0],b);MY[f[0]]={d:dk(todayD()),t:Date.now(),lv:S.lv,r:RATE[f[0]]?RATE[f[0]].r:null,ck:[]};save('fw.my',MY);S.attK=await attAdd(f[0],b,{lv:S.lv,ck:[]});openMine(S.fig,b,true);toastT('Saved beside the reference. Find it later under You.')},'image/jpeg',.82)};im.src=u}
 function fillMine(){$$('img[data-my]').forEach(el=>IDB.get(el.dataset.my).then(b=>{if(b)el.src=URL.createObjectURL(b)}))}
 
 /* ---------- Offline: app + previews precached, full drawings saved as you go or all at once ---------- */
@@ -681,7 +704,8 @@ const sc=$('.scr');if(sc){if(still)sc.classList.add('still');[...sc.children].fo
 if(S.scr=='photo'&&!S.ph.src&&!S.phTried){S.phTried=1;IDB.get('PH:last').then(b=>{if(b&&!S.ph.src){S.ph.src=URL.createObjectURL(b);render(true)}})}
 if(S.scr=='photo'&&S.ph.src){wirePhoto();if(img.src&&imgOK&&img.src.endsWith(S.ph.src.replace(/^\.?\//,'')))draw();else loadSrc(S.ph.src)}
 if(S.scr=='lib'&&S.cat==null){offline();fillMine()}
-if(S.scr=='you'){fillMine();persist()}
+if(S.scr=='you'){fillMine();fillAtt();persist()}
+if(S.scr=='ex'||S.scr=='cmp')fillAtt();
 if(S.scr=='cmp')wireCmp();
 if(S.scr=='alb'){fillMine();wireAlbum();S.albOpen?setTimeout(openCover,380):arrive()}
 if(S.scr=='lstep'||S.scr=='lintro')wireStep();
@@ -712,7 +736,7 @@ else if(a=='lad'){const pool=catsIdx('mp,fr,bt,ms'),fi=pool[Math.random()*pool.l
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px');b.classList.remove('drop');void b.offsetWidth;b.classList.add('drop')},{passive:true});
 const leave=()=>{stop();S.full=false;S.sprint=0;S.lvSeq=null;S.lv=load("fw.lv",S.lv);S.scr=S.from||'today';if(S.scr=='ex')S.scr='today';render()};
 document.addEventListener('keydown',e=>{if(S.scr=='cmp'&&e.key=='Escape'){S.scr='ex';render();return}if(S.scr=='photo'&&S.phfs&&e.key=='Escape'){S.phfs=false;render(true);return}if(S.scr!='ex'||e.target.tagName=='INPUT')return;if(S.full&&e.key=='Escape'){fsExit();return}if(e.key=='ArrowRight')step(1,!!S.sprint);else if(e.key=='ArrowLeft')step(-1,!!S.sprint);else if(e.key=='Escape')leave()});
-document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('input[data-lk]')||!t.files||!t.files[0])return;const f=t.files[0];IDB.set(t.dataset.lk,f).then(()=>{const im=t.parentElement.querySelector('img');im.src=URL.createObjectURL(f);im.hidden=false;t.parentElement.classList.add('has');haptic(8)})});
+document.addEventListener('change',async e=>{const t=e.target;if(!t.matches||!t.matches('input[data-lk]')||!t.files||!t.files[0])return;const lk=t.dataset.lk,b=await shrink(t.files[0]);await IDB.set(lk,b);S.lattK=await attAdd(lk,b);haptic(8);render(true);toastT('Saved beside the example. Find it later under You.')});
 document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.cat,.day,.sg,.lesson,.drill,.mcard,.lstp')&&navigator.vibrate)navigator.vibrate(8);const t=e.target.closest('[data-act]');if(!t||t.tagName=='INPUT')return;const a=t.dataset.act,i=t.dataset.i;
 if(a=='scr'){if(i==S.scr&&S.cat==null)return;stop();S.scr=i;S.cat=null;render()}
 else if(a=='cat'){S.cat=+i<0?null:+i;render()}
@@ -727,6 +751,11 @@ else if(a=='spstop'){if(S.run){clearInterval(sid);S.run=false}else sprintGo();t.
 else if(a=='rate'){pick(t);const f=F[S.fig],r=+i;RATE[f[0]]={r,lv:S.lv,d:dk(todayD())};save('fw.rate',RATE);if(MY[f[0]]&&MY[f[0]].d==dk(todayD())){MY[f[0]].r=r;save('fw.my',MY)}S.pendLv=r==0?Math.min(3,S.lv+1):r==2?Math.max(0,S.lv-1):S.lv;$('#rmsg').textContent=pendMsg()}
 else if(a=='cmpopen'){const fi=+t.dataset.fig;IDB.get(F[fi][0]).then(b=>{if(b){if(S.scr!='ex')S.from=S.scr;openMine(fi,b,false)}else toast('That photo is no longer saved on this device.')})}
 else if(a=='cmpclose'){S.scr='ex';render();flashOn()}
+else if(a=='attopen'){const ref=t.dataset.ref,k=t.dataset.k,r=refInfo(ref);if(!r)return;
+ if(r.kind=='l'){if(S.scr=='lstep'&&S.lk==r.k&&S.li==r.i){S.lattK=k;const im=$('img[data-lk]');IDB.get(k).then(b=>{if(b&&im){im.src=URL.createObjectURL(b);im.hidden=false;im.parentElement.classList.add('has')}});$$('.att').forEach(el=>el.classList.toggle('on',el.dataset.k==k));haptic(6)}
+  else{lStop();S.lk=r.k;S.li=r.i;if(r.k!='m')S.lsn=r.i;S.ls=stepsOf(r.k,r.i).length;S.lattK=k;S.ldir=0;S.scr='lstep';render();$('.scr')&&($('.scr').scrollTop=0)}}
+ else IDB.get(k).then(b=>{if(!b){toast('That photo is no longer saved on this device.');return}if(S.scr!='ex'&&S.scr!='cmp')S.from=S.scr;S.attK=k;openMine(r.fi,b,false)})}
+else if(a=='attdel'){const f=F[S.fig],k=S.attK;toast('Remove this photo of your painting? Tap to confirm.',async()=>{ATT[f[0]]=(ATT[f[0]]||[]).filter(x=>x.k!=k);if(!ATT[f[0]].length)delete ATT[f[0]];attSave();await IDB.del(k);const a=attOf(f[0]);if(a.length){S.attK=a[0].k;const b=await IDB.get(a[0].k);if(b){openMine(S.fig,b,false);return}}S.attK=null;S.scr='ex';render()})}
 else if(a=='cv'){pick(t);S.cv[t.dataset.k]=i;if(t.dataset.k=='mode')setTimeout(()=>render(true),260);else drawCmp()}
 else if(a=='cvreset'){Object.assign(S.cv,{z:1,cx:.5,cy:.5});drawCmp()}
 else if(a=='lv'){if(S.lvSeq)return;S.lv=+i;save('fw.lv',S.lv);S.pendLv=null;render(true);const im=$('#sb img');im&&im.classList.add('fade');flashOn()}
@@ -777,7 +806,7 @@ if(a=='flash'){S.flash=t.checked;flashOn()}
 if(a=='rev'){S.reveal=t.checked;flashOn()}
 if(a=='grid'){S.grid=t.checked;save('fw.grid',S.grid);render(true);flashOn()}
 if(a=='mir'){S.ph.mir=t.checked;savePh();draw()}
-if(a=='ck'){const f=F[S.fig],m=MY[f[0]];if(m){m.ck=m.ck||[];m.ck[+t.dataset.i]=t.checked;m.sc=m.ck.filter(Boolean).length;save('fw.my',MY);$('#ckmsg').textContent=ckMsg(m.ck)}}
+if(a=='ck'){const f=F[S.fig],m=MY[f[0]],at=attGet(f[0],S.attK),lat=attOf(f[0])[0];if(at){at.ck=at.ck||[];at.ck[+t.dataset.i]=t.checked;at.sc=at.ck.filter(Boolean).length;attSave()}if(m&&(!at||!lat||lat.k==at.k)){m.ck=m.ck||[];m.ck[+t.dataset.i]=t.checked;m.sc=m.ck.filter(Boolean).length;save('fw.my',MY)}const ck=(at||m||{}).ck||[];$('#ckmsg').textContent=ckMsg(ck)}
 if(a=='file'&&t.files[0]){IDB.set('PH:last',t.files[0]);VS.key='';S.ph.th={};S.ph.src=URL.createObjectURL(t.files[0]);Object.assign(S.ph,{z:1,cx:.5,cy:.5});render(true)}
 if(a=='cw'||a=='ch'||a=='blur'||a=='bal'||a=='zoom'){savePh();draw()}
 if(a=='mine'&&t.files[0])addMine(t.files[0]);

@@ -37,5 +37,46 @@ Write both lessons with exact actions in every step (load, strength, paper state
 - Test with Playwright on phone and iPad: no console errors; Basics day 1 to 3 flow; tags open cards; "?" sheet; snap saves; Today card advances; old features still open.
 - Merge to main, push, check the Pages run, mirror to /mnt/project-files/flowwash/app/, update memory, reply briefly with what to tap first.
 
+## Part E: elite-level design pass (added 21 Dec 13:55, he asked for "more professional, elite-level")
+Order tonight: A audit, then E1 to E4 together with B, then C, then D. E5 to E7 if time allows; otherwise list them for the next session.
+
+**E1. Design system first (one file, tokens only)**
+- Put all colours, type sizes, spacing, radii, shadows and motion in CSS custom properties at the top of style.css; replace hard-coded values across the app.
+- Type scale: 34 / 28 / 22 / 17 / 15 / 13, New York serif for titles, SF for UI, tabular numbers for timers and counts, tighter tracking on big titles, max 62ch text width on iPad.
+- 8-point spacing grid, 3 radii (10 / 16 / 24), 2 elevations, 44pt minimum touch targets.
+- Colour: space grey default and Chalk; check AA contrast for all text in both; one accent only (paint-blue), used sparingly.
+- Icons: one thin-stroke SVG set (SF Symbols feel), no emoji, same weight everywhere.
+
+**E2. Motion system**
+- One spring curve family (gentle, snappy, bouncy) as tokens; animate only transform and opacity.
+- Shared-element transitions: a card grows into its lesson hero; Back shrinks it home.
+- Press states on every tappable thing (scale 0.97 + light), satisfying completion moments (ink bloom, check draws itself).
+- Respect prefers-reduced-motion. Hold 60 fps on iPhone (test with the CPU throttled 4x).
+
+**E3. Painting mode (the lesson player, rebuilt)**
+- Full-screen, large type readable from arm's length, big Next/Back zones reachable with a wet hand, swipe between steps, progress dots, a ring timer that auto-advances when it ends.
+- Screen stays awake while painting (Wake Lock API, iOS 16.4+), with fallback.
+- Optional "Read aloud" (speechSynthesis) so he can paint without looking.
+- iPad landscape: reference picture left, steps right. Portrait: picture top, step bottom.
+- The tag line (Paper / Brush / Strength) as three small chips with icons; the "?" sheet slides up.
+
+**E4. Today and Learn as a premium home**
+- Today: greeting, one hero card (the next thing, with its picture and one Start button), then today's drawing, then streak and keepers. Nothing else above the fold.
+- Learn: the path as a horizontal strip of 4 phases with progress; sections as large image cards, not lists.
+- Image treatment everywhere: paper-texture frame, soft shadow, fixed aspect, blur-up placeholder so nothing jumps while loading.
+
+**E5. Reward and progress**
+- Stage completion: a postcard for the album and a short celebration.
+- "Keepers": a Sunday 30-minute painting gets framed on the You wall; before-and-after reveal (Day 1 vs now) with a wipe slider.
+- Gentle streak (no guilt): a streak freeze already exists; show weeks, not days.
+
+**E6. Details that read as professional**
+- Empty states with a picture and one action; skeleton loading; an offline badge; iOS splash screens (apple-touch-startup-image) for iPhone and iPad sizes; correct status bar colour in both themes; no layout shift; tidy safe areas.
+- Consistent copy voice: short, warm, plain English, no jargon.
+
+**E7. Quality bar before shipping**
+- Lighthouse 95+ for performance, accessibility and best practice on mobile.
+- Screenshot matrix (phone, iPad portrait, iPad landscape, both themes) of every main screen, before and after, put on one page (an artifact) for him to approve. Ship only if the "after" column is clearly better everywhere.
+
 ## Acceptance
 On opening the app he sees one obvious "Start Basics · Day 1" and can paint within 2 taps; every paint step tells him exactly what to do with water, brush and paint; nothing old has gone; it looks and moves better than this morning.

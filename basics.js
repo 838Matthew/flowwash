@@ -1,0 +1,82 @@
+/* Flow & Wash Basics path (scaffold, 21 Dec 2026).
+ Content only: the UI that shows it is built in the 7 PM session (see docs/BUILD-BRIEF.md).
+ Step format matches lessons.js plus a tag object:
+   [image, heading, exact actions, timer seconds (0 = none), what to look for, tag]
+ tag: {p:'dry'|'wet'|'sheen'|'damp', b:'juicy'|'creamy'|'damp', s:1-5}  (any key may be missing)
+ image: 'b:NN' = img/bas/NN.webp (one swatch sheet, to be generated), '' = none */
+window.BASICS={
+/* tap-to-open reference cards; every tag and the "?" button open one of these */
+cards:{
+ setup:{t:'Set up',lines:['Two jars of water: one dirty for rinsing, one clean for taking water.','A folded sheet of kitchen roll by your painting hand.','Tape the paper down on all four edges.','Open the tin. The white lid is your palette.','Put one drop of clean water on each pan you will use. Leave it a minute to soften.']},
+ puddle:{t:'Make a puddle',lines:['Carry brushfuls of clean water to the lid (count them, see Strength).','Swirl the wet brush on the softened pan for about 5 seconds.','Stir it into the puddle. Repeat for more colour.','Test on scrap paper. Too pale: more paint. Too strong: one more brushful of water.','Mix before you paint, and make more than you think.']},
+ strength:{t:'Strength 1 to 5',rows:[[1,'Whisper','6 water : 1 paint','barely there; first sky, far hills'],[2,'Pale','4 : 1','soft and see-through; most first washes'],[3,'Middle','3 : 2','clear colour; second layers'],[4,'Strong','2 : 3','deep but still see-through; shadows, near shapes'],[5,'Rich','almost no water','thick and creamy; the darkest darks, last']],note:'Paint dries about a third lighter. Go one step stronger than looks right.'},
+ loads:{t:'Brush loads',rows:[['juicy','Dip in the puddle, lift straight out. A drop hangs at the tip.','Big skies and wet-into-wet.'],['creamy','Dip, then touch the kitchen roll for 1 second.','Most shapes.'],['damp','Dip, then press on the kitchen roll for 3 seconds.','Grass, sparkle, dry-brush texture, lifting out.']]},
+ paper:{t:'How wet is the paper?',note:'Look along the paper towards the light.',rows:[['wet','Glossy','A shiny film. Paint spreads wildly. Wait.'],['sheen','Sheen','A soft shine. Best moment to drop in colour; edges stay soft.'],['damp','Damp','No shine but cool to touch. Only add paint thicker than what is there, or you get blooms.'],['dry','Dry','Room temperature. Safe for a new layer with crisp edges.']]},
+ dry:{t:'When to dry the brush',lines:['After every rinse: dab on the kitchen roll so you do not water down your puddles.','Before touching paint that is already on the paper: your brush must be drier than the paper.','To lift out a cloud: rinse, squeeze in kitchen roll, touch the wet paint.']},
+ rules:{t:'House rules',lines:['Two jars, one kitchen roll. Dab after every rinse.','Mix before you paint. More than you think.','Brush drier than the paper.','Paint dries a third lighter.','Light first, dark last. The paper is your white.','Only paint over a layer when it is bone dry (back of fingers: cool means damp). Hairdryer on low, 30 cm, about a minute.','Stop sooner. The first strokes are usually the best.']},
+ fix:{t:'Fix it',rows:[['Cauliflowers / blooms','A wetter brush went into drying paint. Use a drier brush, or wait until it is fully dry.'],['Muddy colour','Too many paints, dirty water, or working over damp layers. Two or three paints per mix; change the water.'],['Streaky wash','Not enough paint mixed, or the brush ran dry. Mix double.'],['Too pale when dry','Go one strength higher next time.'],['Paper buckles','Tape all four edges; use 300 gsm paper.'],['Hard edge you wanted soft','Straight away run a clean damp brush along it. If dry, scrub gently and blot.']]}
+},
+stages:[
+{t:'Water and brush',days:[
+ {k:'b1',t:'Your first puddle',min:5,why:'Every painting starts with a puddle in the lid. Get the routine into your hands.',need:'French Ultramarine, scrap paper.',see:'b:01',steps:[
+  ['','Set up','Two jars, kitchen roll, paper taped down, one drop of water on French Ultramarine. Wait a minute.',60,'',{}],
+  ['','Make the puddle','Carry 4 brushfuls of clean water to the lid. Swirl the wet brush on the blue for 5 seconds and stir it in.',0,'A puddle you can see through, like stained glass.',{s:2}],
+  ['b:01','One stripe','Juicy load. Paint one stripe across scrap paper, left to right, in one pass.',0,'An even, see-through blue. If it is patchy, the brush was too dry.',{p:'dry',b:'juicy',s:2}]]},
+ {k:'b2',t:'The strength ladder',min:5,why:'Learn how much water makes how much colour. This is the most useful 5 minutes in watercolour.',need:'French Ultramarine.',see:'b:02',steps:[
+  ['','Five puddles','Make five puddles in the lid: 6:1, 4:1, 3:2, 2:3 and almost no water (see Strength).',0,'',{}],
+  ['b:02','Five squares','Paint a 3 cm square from each puddle in a row, palest first. Creamy load.',0,'A clear step between each square.',{p:'dry',b:'creamy'}],
+  ['','Wait and compare','Let them dry. Notice how much lighter they get.',120,'If 4 and 5 look the same, use less water for 5.',{}]]},
+ {k:'b3',t:'Three loads, one stroke',min:5,why:'The same paint looks smooth, even or sparkly depending on how wet the brush is.',need:'Any blue.',see:'b:03',steps:[
+  ['b:03','Juicy, creamy, damp','Paint the same sideways stroke three times: juicy, then creamy, then damp.',0,'Juicy leaves a wet bead, creamy is even, damp breaks up and sparkles.',{p:'dry',s:3}]]},
+ {k:'b4',t:'Brush marks',min:10,why:'Grass, birds, trees and people are all made of a few marks.',need:'Payne\'s Gray or Sap Green.',see:'b:04',steps:[
+  ['','Press and lift','Touch with the tip, press down, lift off: thin, thick, thin. Ten times.',0,'',{b:'creamy',s:4}],
+  ['','Dots and flicks','Dots with the tip. Flick upward from the base for grass.',0,'',{b:'damp',s:4}],
+  ['b:04','Birds and side strokes','Small V birds with just the tip. Then lay the brush on its side and drag.',0,'Hold the brush further back for looser marks.',{b:'creamy',s:4}]]}]},
+{t:'Washes',days:[
+ {k:'b5',t:'The flat wash',min:10,why:'One even colour with no stripes: the base of every sky and sea.',need:'Cerulean Blue, a book to tilt the board.',see:'b:05',steps:[
+  ['','Tilt and mix','Put a book under the top edge of the board. Mix a big Strength 2 puddle.',0,'',{s:2}],
+  ['b:05','Stripe by stripe','Juicy load. Stripe across the top. Next stripe just touches the wet bead at the bottom of the last. Keep going down. Never go back.',0,'Even colour. Stripes mean the brush ran dry or you went back.',{p:'dry',b:'juicy',s:2}]]},
+ {k:'b6',t:'The fading wash',min:10,why:'Dark at the top fading to white: every clear sky.',need:'French Ultramarine.',see:'b:06',steps:[
+  ['b:06','Fade it','Start Strength 4. Before each new stripe add one brushful of clean water to the puddle. Finish with clean water only.',0,'A smooth fade to white paper.',{p:'dry',b:'juicy',s:4}]]},
+ {k:'b7',t:'Two colours meeting',min:10,why:'Two colours melting into each other: the start of every sunset.',need:'Winsor Yellow, French Ultramarine.',see:'b:07',steps:[
+  ['','Wet the paper','Juicy brush of clean water over the whole area. Wait for the shine to soften.',45,'',{p:'wet',b:'juicy'}],
+  ['b:07','Yellow low, blue high','Yellow along the bottom third, blue across the top. Let them meet. Tilt gently, then leave it.',0,'A soft change; a little green where they meet is fine.',{p:'sheen',b:'juicy',s:3}]]}]},
+{t:'Wet, damp, dry',days:[
+ {k:'b8',t:'The timing test',min:10,why:'The same drop of paint behaves completely differently as the paper dries.',need:'French Ultramarine.',see:'b:08',steps:[
+  ['','Six wet squares','Wet six squares with clean water.',0,'',{p:'wet',b:'juicy'}],
+  ['b:08','Drop on the clock','Drop Strength 3 blue in square 1 now, 2 at 30 s, then 1, 2, 3 minutes, and the last when dry.',240,'Very soft, soft, blooms, then hard edges. Snap this: it is your timing chart.',{b:'creamy',s:3}]]},
+ {k:'b9',t:'Soft and hard edges',min:5,why:'Hard edges say look here; soft edges say far away or moving.',need:'Any blue.',see:'b:09',steps:[
+  ['b:09','Paint, then soften','Paint a cloud shape on dry paper. Straight away run a clean damp brush along one side.',0,'One crisp edge, one fading edge.',{p:'dry',b:'creamy',s:3}]]},
+ {k:'b10',t:'Lifting out',min:5,why:'Clouds, mist and light on water come from taking paint away.',need:'French Ultramarine, kitchen roll.',see:'b:10',steps:[
+  ['','Paint a sky','Strength 3 wash.',0,'',{p:'dry',b:'juicy',s:3}],
+  ['b:10','Lift','While wet, press a squeezed brush or a twist of kitchen roll into it. When dry, scrub one spot with a damp brush and blot.',0,'Soft white clouds.',{b:'damp'}]]}]},
+{t:'Layers and colour',days:[
+ {k:'b11',t:'Glazing',min:10,why:'Layering clean colour over dry colour without mud.',need:'Winsor Yellow, Permanent Rose, French Ultramarine.',see:'b:11',steps:[
+  ['','Yellow stripes','Three Strength 2 stripes of yellow. Let them dry completely.',180,'',{p:'dry',b:'creamy',s:2}],
+  ['b:11','Cross them','One quick pass of rose across them; dry; then blue.',0,'Clean oranges, greens, violets. Blurry means it was not dry.',{p:'dry',b:'creamy',s:2}]]},
+ {k:'b12',t:'Your colour chart',min:10,why:'Three paints make almost everything you need.',need:'Winsor Yellow, Permanent Rose, French Ultramarine.',see:'b:12',steps:[
+  ['b:12','3 by 3 grid','Mix the three two at a time in the lid; paint each mix. Then let two meet on the paper instead.',0,'Never more than 2 or 3 paints in one mix.',{p:'dry',b:'creamy',s:3}]]},
+ {k:'b13',t:'Bright and quiet colour',min:10,why:'Bright colour near and in the light, quieter colour far away and in shadow.',need:'Winsor Orange, Burnt Sienna, French Ultramarine.',see:'b:13',steps:[
+  ['b:13','Quieten it','Orange square, then make it quieter step by step with touches of blue. Repeat with Burnt Sienna and blue: soft greys to a lively near-black.',0,'',{p:'dry',b:'creamy',s:3}]]}]},
+{t:'Light, shadow and distance',days:[
+ {k:'b14',t:'Saving the whites',min:10,why:'There is no white paint. The paper is your brightest light.',need:'Pencil, Cerulean, French Ultramarine.',see:'b:14',steps:[
+  ['','Draw a boat','Lightly draw a small boat or house.',0,'',{}],
+  ['b:14','Paint around it','Paint sky and sea around the shape. Skip a damp brush across the sea for sparkles.',0,'The white shape glows.',{p:'dry',b:'juicy',s:2}]]},
+ {k:'b15',t:'Three values',min:10,why:'If the lights and darks are right, the colour hardly matters.',need:'One colour, the Photo tool.',see:'b:15',steps:[
+  ['','Find the shapes','Take a photo. In Photo, set Values to 3.',0,'',{}],
+  ['b:15','Paint three','Paint it with only paper, Strength 2 and Strength 4.',0,'It reads clearly with no colour.',{p:'dry',b:'creamy'}]]},
+ {k:'b16',t:'Sunlight and shadow',min:15,why:'You make sunshine by painting the shadow.',need:'Yellow Ochre, French Ultramarine, Permanent Rose.',see:'b:16',steps:[
+  ['','Warm light','Whole house in a Whisper of Yellow Ochre. Let it dry.',120,'',{p:'dry',b:'juicy',s:1}],
+  ['','Mix the shadow','Ultramarine with a touch of rose, Strength 3.',0,'',{s:3}],
+  ['b:16','Shadow side and cast shadow','Shadow side in one go. Then the cast shadow on the ground: crisp by the house, softer further away.',0,'Warm light, cool shadow. Strong sun means a big difference.',{p:'dry',b:'creamy',s:3}]]}]}
+],
+/* the path: phases shown on Today and Learn; lessons unlock as their basics are done */
+path:[
+ {k:'found',t:'Foundations',sub:'Days 1 to 16',daily:'2-minute line warm-up from a Spark drawing, then one Basics exercise. Snap it.'},
+ {k:'three',t:'Three ways',sub:'Days 17 to 23',daily:'Paint one simple scene three ways: watercolour only, pen and wash, sketch only. Rate which you enjoyed.'},
+ {k:'quick',t:'Quick wins',sub:'Unlock along the way',daily:'5, 10, 30 and 60-minute loose landscapes.'},
+ {k:'yours',t:'Your way',sub:'From day 24',daily:'Your favourite style comes first.'}
+],
+/* which quick-win lessons need which basics */
+unlock:{q_sea5:['b3','b5'],q_sunset15:['b7','b8']}
+};

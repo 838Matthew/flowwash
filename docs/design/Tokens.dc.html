@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111113}
+</style>
+</helmet>
+<div style="width: 1010px; height: 680px; box-sizing: border-box; padding: 40px 44px; background: #111113; color: #F4F1EA; font-family: -apple-system, 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; gap: 28px">
+  <header style="display: flex; justify-content: space-between; align-items: baseline">
+    <h1 style="margin: 0; font-family: 'New York', 'Newsreader', ui-serif, Georgia, serif; font-weight: 500; font-size: 34px">Gallery-dark studio</h1>
+    <span style="font-size: 14px; color: #A9A59C">Paintings lit like a gallery. Everything else steps back.</span>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; flex-grow: 1">
+    <div style="display: flex; flex-direction: column; gap: 26px">
+      <section style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A867E">Colour</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; font-size: 12px; line-height: 16px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #111113; box-shadow: inset 0 0 0 1px #34343A"></span><span>Ground</span><span style="color: #A9A59C">#111113</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #1B1B1E; box-shadow: inset 0 0 0 1px #34343A"></span><span>Surface</span><span style="color: #A9A59C">#1B1B1E</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #242428"></span><span>Raised</span><span style="color: #A9A59C">#242428</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #F2EEE6"></span><span>Paper</span><span style="color: #A9A59C">#F2EEE6</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #8EA4FF"></span><span>Ultramarine</span><span style="color: #A9A59C">#8EA4FF</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #F4F1EA"></span><span>Text</span><span style="color: #A9A59C">#F4F1EA</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #A9A59C"></span><span>Secondary</span><span style="color: #A9A59C">#A9A59C</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #8A867E"></span><span>Quiet</span><span style="color: #A9A59C">#8A867E</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: #2E4ABA"></span><span>Paint blue</span><span style="color: #A9A59C">diagrams only</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="height: 48px; border-radius: 10px; background: rgba(255,255,255,0.08)"></span><span>Hairline</span><span style="color: #A9A59C">white 8%</span></div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A867E">Type · serif names things, sans does things</h2>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 92px; font-size: 12px; color: #A9A59C">Display 34</span><span style="font-family: 'New York', 'Newsreader', ui-serif, Georgia, serif; font-size: 34px; line-height: 40px">Good afternoon</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 92px; font-size: 12px; color: #A9A59C">Title 28</span><span style="font-family: 'New York', 'Newsreader', ui-serif, Georgia, serif; font-size: 28px; line-height: 34px">Your first puddle</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 92px; font-size: 12px; color: #A9A59C">Heading 22</span><span style="font-family: 'New York', 'Newsreader', ui-serif, Georgia, serif; font-size: 22px; line-height: 28px">Quick loose landscapes</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 92px; font-size: 12px; color: #A9A59C">Step 20</span><span style="font-size: 20px; line-height: 28px">Carry 4 brushfuls of water</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 92px; font-size: 12px; color: #A9A59C">Body 17 · 15</span><span style="font-size: 17px; line-height: 24px">Next step <span style="font-size: 15px; color: #A9A59C">· 5 min, one brush</span></span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 92px; font-size: 12px; color: #A9A59C">Eyebrow 12</span><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8EA4FF">Basics · Day 1 of 16</span></div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 26px">
+      <section style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A867E">Space, corners, touch</h2>
+        <div style="display: flex; align-items: flex-end; gap: 12px; font-size: 12px; color: #A9A59C">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 4px; height: 4px; background: #8EA4FF"></span>4</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #8EA4FF"></span>8</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #8EA4FF"></span>12</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; background: #8EA4FF"></span>16</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; background: #8EA4FF"></span>20</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 24px; height: 24px; background: #8EA4FF"></span>24</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 32px; height: 32px; background: #8EA4FF"></span>32</div>
+          <div style="flex-grow: 1"></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid #5A5850; box-sizing: border-box"></span>10</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 14px; border: 1.5px solid #5A5850; box-sizing: border-box"></span>14</div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 20px 20px 20px 20px; border: 1.5px solid #5A5850; box-sizing: border-box"></span>20</div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #CFCAC0">Every target at least 44 pt. In painting mode, 64 pt and the whole lower third is the Next button, for wet hands.</p>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A867E">Motion</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <div style="padding: 12px; border-radius: 14px; background: #1B1B1E; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Press</span><span style="font-size: 13px; line-height: 18px; color: #A9A59C">Scale 0.97, 90 ms in, spring back</span></div>
+          <div style="padding: 12px; border-radius: 14px; background: #1B1B1E; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Open</span><span style="font-size: 13px; line-height: 18px; color: #A9A59C">Card grows into the page, 420 ms spring, small bounce</span></div>
+          <div style="padding: 12px; border-radius: 14px; background: #1B1B1E; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Sheet</span><span style="font-size: 13px; line-height: 18px; color: #A9A59C">Rises from the chip you tapped, drag to close</span></div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: #CFCAC0">Reduce Motion swaps every move for a quick fade.</p>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A867E">House rules</h2>
+        <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 21px; color: #CFCAC0; display: flex; flex-direction: column; gap: 3px">
+          <li>Paintings always sit on paper colour, never on grey.</li>
+          <li>One accent, only for "where you are" and "do this next".</li>
+          <li>One main button per screen, in paper white.</li>
+          <li>No empty boxes: a step without a picture gets a recipe diagram.</li>
+          <li>Thin line icons, no emoji, no zero counters.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1010,"height":680}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

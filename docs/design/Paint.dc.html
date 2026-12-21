@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Painting mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111113}
+a{color:#F4F1EA;text-decoration:none}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #111113; color: #F4F1EA; font-family: -apple-system, 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+
+  <div style="padding: 54px 12px 0 12px; display: flex; align-items: center; gap: 8px">
+    <a href="Main.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #A9A59C">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px" aria-label="Step {{num}} of 3">
+      <sc-for list="{{segs}}" as="s" hint-placeholder-count="3"><span style="height: 3px; border-radius: 2px; background: {{s.bg}}"></span></sc-for>
+    </div>
+    <button aria-label="Read this step aloud" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; color: #A9A59C; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+    </button>
+    <a href="Help.dc.html" aria-label="Help with this step" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #A9A59C">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"></path><path d="M12 17h.01"></path></svg>
+    </a>
+  </div>
+
+  <div style="margin: 14px 16px 0 16px; height: 262px; border-radius: 20px; background: #F2EEE6; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; color: #3A3630">
+        <svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Timer: 40 seconds left">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#DDD6C9" stroke-width="6"></circle>
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#2E4ABA" stroke-width="6" stroke-linecap="round" stroke-dasharray="364" stroke-dashoffset="121" transform="rotate(-90 66 66)"></circle>
+          <text x="66" y="76" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="30" font-weight="600" fill="#1B1B1E">0:40</text>
+        </svg>
+        <span style="font-size: 14px; color: #5A554C">Water softening the paint</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 14px" role="img" aria-label="Four brushfuls of water plus a swirl of blue makes a pale puddle">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+          <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2C8 11 4 16 4 21a9 9 0 0 0 18 0c0-5-4-10-9-19z" fill="#BFD3E6"></path></svg>
+          <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2C8 11 4 16 4 21a9 9 0 0 0 18 0c0-5-4-10-9-19z" fill="#BFD3E6"></path></svg>
+          <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2C8 11 4 16 4 21a9 9 0 0 0 18 0c0-5-4-10-9-19z" fill="#BFD3E6"></path></svg>
+          <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2C8 11 4 16 4 21a9 9 0 0 0 18 0c0-5-4-10-9-19z" fill="#BFD3E6"></path></svg>
+        </div>
+        <span style="font-size: 26px; color: #8A8478">+</span>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: #2E4ABA"></span>
+        <span style="font-size: 26px; color: #8A8478">=</span>
+        <span style="width: 96px; height: 70px; border-radius: 48% 52% 46% 54%; background: rgba(46,74,186,0.42)"></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <div style="width: 300px; height: 62px; border-radius: 8px 22px 14px 6px; background: rgba(46,74,186,0.45); transform: rotate(-2deg)" role="img" aria-label="One even pale blue stripe"></div>
+    </sc-if>
+    <span style="position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: #6B655A">{{caption}}</span>
+  </div>
+
+  <div style="padding: 22px 24px 0 24px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1">
+    <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8EA4FF">Step {{num}} of 3 · Your first puddle</p>
+    <h1 style="margin: 0; font-family: 'New York', 'Newsreader', ui-serif, Georgia, serif; font-weight: 500; font-size: 30px; line-height: 36px">{{head}}</h1>
+    <p style="margin: 0; font-size: 20px; line-height: 28px; color: #E6E2D9">{{body}}</p>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <sc-for list="{{tags}}" as="t" hint-placeholder-count="1">
+        <a href="Help.dc.html" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 18px; background: #242428; font-size: 14px; font-weight: 500">
+          <span style="color: #A9A59C">{{t.k}}</span>{{t.v}}
+        </a>
+      </sc-for>
+    </div>
+    <sc-if value="{{hasLook}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.09)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8EA4FF" stroke-width="1.7" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span style="font-size: 15px; line-height: 21px; color: #CFCAC0">{{look}}</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 0 16px 34px 16px; display: flex; gap: 10px">
+    <button onClick="{{back}}" aria-label="Previous step" style="width: 64px; height: 64px; border-radius: 20px; border: 0; background: #1B1B1E; color: #F4F1EA; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </button>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{next}}" style="flex-grow: 1; height: 64px; border-radius: 20px; border: 0; background: #F4F1EA; color: #111113; font-size: 18px; font-weight: 600">Next step</button>
+    </sc-if>
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <a href="Done.dc.html" style="flex-grow: 1; height: 64px; border-radius: 20px; background: #F4F1EA; color: #111113; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center">I've painted it</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 1 }; }
+  renderVals() {
+    const S = [
+      { head: 'Set up', body: 'Two jars, kitchen roll, paper taped down. Put one drop of water on French Ultramarine and wait a minute.', tags: [{ k: 'Wait', v: '1 min, counts itself' }], look: '', caption: 'The screen stays awake while you paint' },
+      { head: 'Make the puddle', body: 'Carry 4 brushfuls of clean water to the lid. Swirl the wet brush on the blue for 5 seconds and stir it in.', tags: [{ k: 'Strength', v: '2 · Pale' }], look: 'A puddle you can see through, like stained glass.', caption: '4 brushfuls of water + 5-second swirl' },
+      { head: 'One stripe', body: 'Juicy load. Paint one stripe across scrap paper, left to right, in one pass.', tags: [{ k: 'Paper', v: 'Dry' }, { k: 'Brush', v: 'Juicy' }, { k: 'Strength', v: '2' }], look: 'An even, see-through blue. Patchy means the brush was too dry.', caption: 'Example' }
+    ];
+    const i = this.state.i, s = S[i];
+    return {
+      ...s, num: i + 1, s1: i === 0, s2: i === 1, s3: i === 2, notLast: i < 2, hasLook: !!s.look,
+      segs: S.map((_, j) => ({ bg: j <= i ? '#F4F1EA' : '#34343A' })),
+      next: () => this.setState({ i: Math.min(2, i + 1) }),
+      back: () => this.setState({ i: Math.max(0, i - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

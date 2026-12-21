@@ -80,3 +80,18 @@ Order tonight: A audit, then E1 to E4 together with B, then C, then D. E5 to E7 
 
 ## Acceptance
 On opening the app he sees one obvious "Start Basics · Day 1" and can paint within 2 taps; every paint step tells him exactly what to do with water, brush and paint; nothing old has gone; it looks and moves better than this morning.
+
+
+## Part F: the APPROVED DESIGN (made 21 Dec, follow it exactly)
+Canvas: https://claude.ai/artifact/WWtSZ8PYt3KiJdmdKeLJRP (7 boards). Source copies: docs/design/*.dc.html, tokens in docs/design/tokens.css (import into styles.css and replace old values).
+- Look: "gallery-dark studio". Ground #111113, surfaces #1B1B1E/#242428, warm white text #F4F1EA, ONE accent ultramarine #8EA4FF only for "where you are / do this next". Paintings always sit on paper #F2EEE6, never on grey.
+- Type: New York serif (ui-serif) for names of things (titles 34/28/22), SF for doing (step text 20/28, body 17, callout 15, caption 13, eyebrow 12 caps .08em).
+- One main button per screen, paper-white fill, dark text, 52-64 px tall. Painting mode buttons 64 px; iPad 72 px.
+- Tab bar: thin line icons (sun, grid, book, camera, person) + 10.5 px labels, translucent with blur, hairline top. No text-only pills.
+- Today (Main.dc.html): date + serif greeting + 5-dot week (no zero tiles); hero card (paper-framed picture, eyebrow "Basics · Day N of 16", serif title, one line, Start painting); 4-part path bar (Basics, 3 ways, Quick wins, Your way); Today's drawing row.
+- Learn (Learn.dc.html): path card; Basics carousel with big paper cards; Quick loose landscapes carousel with time badges and "Opens after Basics N"; list rows for 30-day course, Masters, Drills, Teachers.
+- Painting mode (Paint.dc.html): close, story-style progress bars, read aloud, "?"; paper picture panel; a step with no picture shows a recipe diagram (drops + paint = puddle) or ring timer, NEVER an empty box; eyebrow, serif heading, 20 px text, tag chips (Paper/Brush/Strength) that open the help sheet; "Look for" box; Back square + big Next; last step "I've painted it".
+- Help sheet (Help.dc.html): bottom sheet, segmented Strength/Brush/Paper, ladder rows with paper swatch, current strength highlighted "THIS STEP", tip box.
+- Finished (Done.dc.html): example beside your photo (saved to attempts), 3 tap-to-tick checks, Easy/Just right/Hard, next unlock card with lock, Done for today + Keep going.
+- iPad (Ipad.dc.html): landscape split, paper picture panel left with "Colours in this painting" chips, all steps listed right with ticks, step text 21 px, ring timer + Back + Next at the bottom.
+- Motion: press scale .97; cards grow into pages (shared element, 420 ms spring with small bounce); sheets rise from the tapped chip; reduce-motion = fades.

@@ -1,0 +1,20 @@
+/* Flow & Wash "gallery-dark studio" tokens. Approved mockups: docs/design/*.dc.html
+   and the canvas https://claude.ai/artifact/WWtSZ8PYt3KiJdmdKeLJRP */
+:root{
+  --ground:#111113; --surface:#1B1B1E; --raised:#242428; --sheet:#1E1E22;
+  --paper:#F2EEE6; --ink:#F4F1EA; --ink-2:#A9A59C; --ink-3:#8A867E; --ink-body:#E6E2D9; --ink-soft:#CFCAC0;
+  --accent:#8EA4FF; --paint-blue:#2E4ABA; --hair:rgba(255,255,255,.08); --track:#2E2E33;
+  --serif:"New York",ui-serif,"Newsreader",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  /* type: size/line */
+  --t-display:500 34px/40px var(--serif); --t-title:500 28px/34px var(--serif); --t-head:500 22px/28px var(--serif);
+  --t-step:400 20px/28px var(--sans); --t-body:400 17px/24px var(--sans); --t-callout:400 15px/21px var(--sans);
+  --t-caption:400 13px/18px var(--sans); --t-eyebrow:600 12px/16px var(--sans); /* eyebrow: uppercase, .08em */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+  --r-s:10px; --r-m:14px; --r-l:20px; --r-xl:24px; --r-sheet:28px;
+  --hit:44px; --hit-paint:64px;
+  --ease-out:cubic-bezier(.22,1,.36,1); /* entrances 420ms */
+  --spring:cubic-bezier(.34,1.36,.64,1); /* open/settle, small bounce */
+  --press-scale:.97;
+}
+@media (prefers-reduced-motion:reduce){:root{--spring:linear;--ease-out:linear}}

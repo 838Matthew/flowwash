@@ -77,6 +77,27 @@ path:[
  {k:'quick',t:'Quick wins',sub:'Unlock along the way',daily:'5, 10, 30 and 60-minute loose landscapes.'},
  {k:'yours',t:'Your way',sub:'From day 24',daily:'Your favourite style comes first.'}
 ],
+/* Quick loose landscapes (approved samples, 21 Dec). Same step format. Pictures: img/lsn/qsea-N, qsun-N; use: finished variations */
+quick:[
+ {k:'q_sea5',t:'Sea, sand and grass',min:5,why:'A whole beach in five minutes: sky, sea, sand and grass, each in one go. Fresh beats finished.',need:'Cerulean Blue, French Ultramarine, Yellow Ochre, Permanent Sap Green, Payne\'s Gray. Small paper, taped.',hero:'qsea-4',
+  use:[['qsea-v1','Dawn','Pale pink sky (Permanent Rose, strength 1), lilac sea.'],['qsea-v2','Grey day','Payne\'s Gray in the sky and sea, strength 2.'],['qsea-v3','Evening','Yellow Ochre sky, deep Ultramarine sea.']],
+  steps:[
+  ['','Mix first','Make three puddles in the lid: Cerulean at strength 2 (4 brushfuls of water, 5-second swirl), French Ultramarine at strength 4, Yellow Ochre at strength 2.',0,'Three puddles ready before you touch the paper.',{s:2}],
+  ['qsea-1','Sky','Paper dry. Juicy load of Cerulean. Paint the top half in loose sideways strokes, leaving ragged edges and a few white gaps. Rinse, squeeze the brush in kitchen roll and press it once into the wet sky to lift a cloud.',0,'Soft broken edges and one pale cloud.',{p:'dry',b:'juicy',s:2}],
+  ['qsea-2','Sea','Creamy load of Ultramarine. Drag sideways strokes across the middle band, pressing lightly so the brush skips and leaves white sparkles.',0,'Little white gaps on the water: that is the sparkle.',{p:'dry',b:'creamy',s:4}],
+  ['qsea-3','Sand','Juicy Yellow Ochre across the strip under the sea. While it is still shiny, touch a little Sap Green into one end and let it spread.',0,'Green melting softly into the sand.',{p:'dry',b:'juicy',s:2}],
+  ['qsea-4','Grass and birds','Wait a minute, or hairdryer on low. Damp load of Sap Green with a touch of Payne\'s Gray, strength 4: flick upwards from the bottom corner. Then, with just the tip, three small V birds.',60,'Sharp flicks and tiny birds. Then stop.',{p:'dry',b:'damp',s:4}]]},
+ {k:'q_sunset15',t:'Easy sunset',min:15,why:'Wet paper, three colours, one dark strip. The glow does itself if you leave it alone.',need:'Winsor Yellow, French Ultramarine, Winsor Orange, Permanent Rose, Burnt Sienna, Payne\'s Gray. Masking tape.',hero:'qsun-4',
+  use:[['qsun-v1','Over the sea','Make the land a low headland; leave a yellow glint on the water.'],['qsun-v2','Funchal hills','Steep hills; dot tiny town lights with the tip.'],['qsun-v3','Pink dawn','Permanent Rose instead of orange, all strength 2.']],
+  steps:[
+  ['','Tape and mix','Tape all four edges. Make five puddles: Winsor Yellow, French Ultramarine, Winsor Orange and violet (Ultramarine + Permanent Rose), all strength 3, plus a dark of Burnt Sienna + Payne\'s Gray at strength 5.',0,'Five puddles, mixed before you start.',{s:3}],
+  ['','Wet the paper','Juicy load of clean water. Brush it over the whole sky until it is glossy, then wait for the shine to soften to a sheen.',45,'A soft sheen, no puddles standing.',{p:'wet',b:'juicy'}],
+  ['qsun-1','Yellow and blue','Juicy Winsor Yellow: one band across the lower third, side to side. Then Ultramarine from the top edge down to just above the yellow, letting them touch.',0,'They melt together. Leave a sliver of paper between them if they turn green.',{p:'sheen',b:'juicy',s:3}],
+  ['qsun-2','Orange and clouds','Creamy Winsor Orange: one thin streak just above the horizon. Then creamy violet: dab three or four cloud shapes while the paper is still damp.',0,'Soft fuzzy clouds, not hard ones.',{p:'damp',b:'creamy',s:3}],
+  ['','Let it dry','Hands off. Dry it fully: hairdryer on low, 30 cm away, about a minute, or five minutes in the air.',120,'Back of your fingers: cool means still damp.',{p:'dry'}],
+  ['qsun-3','Dark land','Creamy load of the dark mix. Paint a low strip of land along the bottom with a bumpy top edge, in one go.',0,'A crisp dark edge against the glowing sky.',{p:'dry',b:'creamy',s:5}],
+  ['qsun-4','Peel the tape','When it is bone dry, peel the tape slowly, pulling away from the painting.',0,'Clean white borders. Done.',{}]]}
+],
 /* which quick-win lessons need which basics */
 unlock:{q_sea5:['b3','b5'],q_sunset15:['b7','b8']}
 };

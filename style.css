@@ -660,3 +660,22 @@ canvas.pan{touch-action:none;cursor:grab}
 .wayc b{font:600 14px/18px var(--sans)}.wayc small{font-size:12px;line-height:16px;color:var(--mute)}
 .wayc.on{box-shadow:inset 0 0 0 2px var(--accent)}.wayc:active{transform:scale(.96)}
 @media(max-width:699px){.pm:not(.pmdone) .pmnav{background:linear-gradient(to bottom,transparent,var(--bg) 22px);padding-top:22px;margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}}
+/* paper wetness swatches: glossy film, soft sheen, damp tint, dry grain */
+.hpp{position:relative;overflow:hidden;padding:0}
+.hpp i{position:absolute;inset:0;border-radius:6px;background:none}
+.hpp.w0{background:linear-gradient(180deg,#dfe6ef,#cdd8e6)}.hpp.w0 i{background:linear-gradient(120deg,transparent 18%,rgba(255,255,255,.95) 30%,rgba(255,255,255,.2) 44%,transparent 56%,rgba(255,255,255,.7) 70%,transparent 80%)}
+.hpp.w1{background:linear-gradient(180deg,#e7ebef,#dde3ea)}.hpp.w1 i{background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.55) 42%,transparent 62%)}
+.hpp.w2{background:#e9e8e3}.hpp.w2 i{background:radial-gradient(circle at 30% 40%,rgba(160,170,185,.25),transparent 60%),radial-gradient(circle at 75% 70%,rgba(160,170,185,.2),transparent 55%)}
+.hpp.w3{background:var(--paper)}.hpp.w3 i{background-image:radial-gradient(rgba(120,100,70,.18) .6px,transparent .7px);background-size:4px 4px}
+.hld{padding:2px}.hld svg{width:100%;height:100%;display:block}
+.celeb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,10,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:cin .35s var(--ease) both;cursor:pointer}
+.celeb.out{animation:cout .45s var(--ease) both}
+.cwash{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(142,164,255,.55),rgba(46,74,186,.28) 45%,transparent 70%);filter:blur(8px);animation:bloom 1.6s cubic-bezier(.2,.9,.25,1) both}
+.cbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#F4F1EA}
+.cstamp{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#F2EEE6;color:#2E4ABA;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:stamp .7s var(--spring) .15s both}
+.cstamp svg.i{width:38px;height:38px;stroke-width:2.4}
+.cbox b{font:500 34px/40px var(--serif);margin-top:12px;animation:rise .6s var(--ease) .35s both}.cbox span{font-size:16px;color:#CFCAC0;animation:rise .6s var(--ease) .5s both}
+@keyframes bloom{from{transform:scale(.1);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cin{from{opacity:0}}@keyframes cout{to{opacity:0}}

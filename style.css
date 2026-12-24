@@ -710,3 +710,30 @@ canvas.pan{touch-action:none;cursor:grab}
 [data-theme=chalk] .mxt>span,[data-theme=chalk] .mxsw small{color:rgba(28,28,30,.66)}
 [data-theme=chalk] .mxc .mxp{background:rgba(0,0,0,.05)}[data-theme=chalk] .mxt .eyebrow{color:#3a4fc4}
 @media(min-width:700px){.mixc{bottom:calc(env(safe-area-inset-bottom) + 28px);left:50%;right:auto;width:min(540px,calc(100vw - 48px));margin:0;transform:translate(-50%,16px) scale(.98)}.mixc.on{transform:translate(-50%,0)}}
+/* Strength ladder checker */
+.ladc{display:flex;align-items:center;gap:14px;width:100%;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--card,#1b1b1e);border:0;color:inherit;text-align:left;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.ladc>span:nth-child(2){flex:1;font-size:13px;line-height:1.4;color:var(--ink2,rgba(244,241,234,.7))}.ladc b{display:block;color:var(--ink,#F4F1EA);font-size:15px;margin-bottom:2px}
+.ladc>.i{flex:none;opacity:.6}
+.ladm{display:flex;gap:3px;flex:none;padding:6px;background:#F2EEE6;border-radius:6px}.ladm i{width:10px;height:22px;background:#2f3f9e;border-radius:1px}
+.ladm.big{padding:10px;gap:6px;margin:0 auto 18px;width:max-content;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.ladm.big i{width:30px;height:42px;border-radius:2px}
+.ladov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.ladov.on{opacity:1}
+.ladsheet{width:min(640px,100%);max-height:94dvh;overflow:auto;background:var(--bg,#111113);color:var(--ink,#F4F1EA);border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .45s cubic-bezier(.22,1.2,.36,1);box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+.ladov.on .ladsheet{transform:none}
+@media(min-width:700px){.ladov{align-items:center}.ladsheet{border-radius:22px;padding-bottom:24px}}
+.ladh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}.ladh h2{font-family:'New York','Iowan Old Style',Georgia,serif;font-weight:500;font-size:26px;margin:4px 0 0}
+.ladintro{text-align:center;padding:18px 6px 6px}.ladintro p{color:var(--ink2,rgba(244,241,234,.7));font-size:14px;line-height:1.5;margin:0 auto 18px;max-width:380px}
+.ladimg{border-radius:14px;overflow:hidden;background:#000}.ladimg canvas{display:block;width:100%;height:auto;max-height:52dvh;object-fit:contain;cursor:crosshair;touch-action:manipulation}
+.ladtap{font-size:14px;margin:12px 0 10px;color:var(--ink2,rgba(244,241,234,.7))}.ladtap b{color:var(--ink,#F4F1EA)}
+.ladsheet .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ladres{margin-top:16px}.ladres h3{font-family:'New York','Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;margin:14px 0 6px}
+.ladres p,.ladres li{font-size:14px;line-height:1.5;color:var(--ink2,rgba(244,241,234,.75))}.ladres ul{margin:0 0 8px;padding-left:18px}.ladres li{margin-bottom:4px}
+.ladbars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lb{text-align:center;font-size:12px}.lbt{position:relative;height:120px;border-radius:10px;background:rgba(255,255,255,.05);overflow:hidden}
+.lbt .g{position:absolute;left:0;right:0;bottom:0;border-radius:8px 8px 0 0;transition:height .6s cubic-bezier(.22,1.2,.36,1)}
+.lbt .w{position:absolute;left:-2px;right:-2px;height:0;border-top:2px dashed #8EA4FF;z-index:2}
+.lb b{display:block;margin-top:6px;font-size:14px}.lb small{display:block;color:var(--ink2,rgba(244,241,234,.6));font-size:10.5px}
+.lb span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-top:5px;font-size:12px;font-weight:700}
+.lb.ok span{background:rgba(142,164,255,.18);color:#8EA4FF}.lb.ok span .i{width:13px;height:13px}.lb.off span{background:rgba(255,140,90,.18);color:#ff9a6a}
+.ladkey{font-size:11.5px!important;margin:8px 0 0}.ladkey i{display:inline-block;width:16px;border-top:2px dashed #8EA4FF;vertical-align:middle;margin-right:4px}
+[data-theme=chalk] .ladc{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}[data-theme=chalk] .lbt{background:rgba(0,0,0,.04)}[data-theme=chalk] .ladov{background:rgba(0,0,0,.3)}

@@ -168,6 +168,7 @@ return `<div class="scr"><h1 class="big">You</h1><p class="lead">Every drawing y
 ${fresh?`<div class="hero2 yhero"><div class="hpic"><img src="img/lsn/qsea-4.webp" alt=""></div><div class="hbody2"><div class="eyebrow acc">Your wall</div><h2>Your first painting goes here</h2><p>Every drawing and painting you finish lands on this page, beside the picture you painted from.</p><button class="btn full big2" data-act="bgo">${IC.play}Start painting</button></div></div>`
 :`<div class="ysum">${[[st,st==1?'day streak':'day streak'],[bs,'best streak'],[cnt,cnt==1?'drawing':'drawings'],[aa.length||ml.length,(aa.length||ml.length)==1?'painting':'paintings']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
 <div class="card panel yheat"><div class="shead"><div class="eyebrow">Last 13 weeks</div><span class="note">Level: <b style="color:var(--ink)">${LV[S.lv]}</b></span></div><div class="heat">${heat()}</div></div>`}
+${keepCard()}
 <div class="shead ysh"><h2 class="sub">Postcard albums</h2><span class="note">${albums().reduce((t,a)=>t+aStats(a).n,0)} collected</span></div><p class="note" style="margin:0 0 4px">Every drawing you mark as drawn becomes a postcard.</p>${shelf()}
 ${aa.length>1?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-att="${esc(aa[aa.length-1].k)}" alt=""><figcaption>First · ${ddmm(aa[aa.length-1].d)}</figcaption></figure><figure><img class="sheet" data-att="${esc(aa[0].k)}" alt=""><figcaption>Latest · ${ddmm(aa[0].d)}</figcaption></figure></div>`:''}
 ${!aa.length&&first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
@@ -314,6 +315,23 @@ function demo(){const box=$('#leafbox');if(!box||turning)return;const a=albBy(S.
 
 /* ---------- Follow-along lessons ---------- */
 const PAINT={"Cadmium-Free Yellow Pale":'#f7e15a',"Winsor Yellow":'#f6d300',"Winsor Orange":'#f07a1a',"Cadmium-Free Red":'#d8322a',"Permanent Carmine":'#a3172e',"Permanent Rose":'#e0457b',"French Ultramarine":'#2b3f9e',"Ultramarine":'#2b3f9e',"Prussian Blue":'#1d3b5c',"Winsor Blue":'#0f4c8a',"Cerulean":'#3f8fc4',"Phthalo Turquoise":'#0b7f86',"Hooker's Green":'#2f5d2e',"Sap Green":'#5a8a2c',"Yellow Ochre":'#c9952f',"Raw Umber":'#6f5232',"Burnt Sienna":'#a0482a',"Payne's Gray":'#3b4250',"Ivory Black":'#1f1f1f'};
+/* "How do I mix this?": nearest recipe from his own 18-pan tin (Kubelka-Munk style mixing, CIEDE2000 distance) */
+const TIN=[['Winsor Yellow',[242,203,0]],['Cadmium-Free Yellow Pale',[246,218,80]],['Winsor Orange',[236,112,22]],['Cadmium-Free Red',[212,42,36]],['Permanent Carmine',[150,22,48]],['Permanent Rose',[218,60,116]],['French Ultramarine',[38,48,152]],['Prussian Blue',[22,46,82]],['Winsor Blue (Green Shade)',[12,62,140]],['Cerulean Blue',[44,132,190]],['Phthalo Turquoise',[0,112,122]],["Hooker's Green",[36,86,46]],['Permanent Sap Green',[88,128,38]],['Yellow Ochre',[202,147,52]],['Raw Umber',[108,82,52]],['Burnt Sienna',[158,72,40]],["Payne's Gray",[56,63,76]],['Ivory Black',[32,32,32]]];
+const MSTR=[['Whisper',.015,'6 brushfuls of water to 1 of paint'],['Pale',.05,'4 of water to 1 of paint'],['Middle',.16,'3 of water to 2 of paint'],['Strong',.42,'2 of water to 3 of paint'],['Rich',1,'almost no water, paint straight from the pan']],MPAP=[246,243,234],MSV=[...Array(9)].map((_,k)=>k%2?Math.sqrt(MSTR[k-1>>1][1]*MSTR[k+1>>1][1]):MSTR[k>>1][1]);
+const mKS=r=>{r=Math.min(.995,Math.max(.005,r));return(1-r)*(1-r)/(2*r)},mRK=k=>1+k-Math.sqrt(k*k+2*k),TINK=TIN.map(t=>t[1].map(v=>mKS(v/255))),PAPK=MPAP;
+function mixOf(ws,sv){const tot=ws.reduce((a,w)=>a+w[1],0),o=[0,0,0];for(let c=0;c<3;c++){let k=0;for(const[i,n]of ws)k+=n/tot*TINK[i][c];o[c]=Math.round(mRK(k*sv)*MPAP[c])}return o}
+function mLab(c){let[r,g,b]=c.map(v=>{v/=255;return v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92});let x=(r*.4124+g*.3576+b*.1805)/.95047,y=r*.2126+g*.7152+b*.0722,z=(r*.0193+g*.1192+b*.9505)/1.08883;const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=f(x);y=f(y);z=f(z);return[116*y-16,500*(x-y),200*(y-z)]}
+function mDE(A,B){const[L1,a1,b1]=A,[L2,a2,b2]=B,rad=Math.PI/180,C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cb=(C1+C2)/2,G=.5*(1-Math.sqrt(Cb**7/(Cb**7+25**7))),a1p=a1*(1+G),a2p=a2*(1+G),C1p=Math.hypot(a1p,b1),C2p=Math.hypot(a2p,b2),h=(x,y)=>{const t=Math.atan2(y,x)/rad;return t<0?t+360:t},h1=h(a1p,b1),h2=h(a2p,b2),dL=L2-L1,dC=C2p-C1p;let dh=h2-h1;if(C1p*C2p==0)dh=0;else if(dh>180)dh-=360;else if(dh<-180)dh+=360;const dH=2*Math.sqrt(C1p*C2p)*Math.sin(dh/2*rad),Lb=(L1+L2)/2,Cbp=(C1p+C2p)/2;let hb=h1+h2;if(C1p*C2p!=0)hb=Math.abs(h1-h2)>180?(h1+h2+360)/2:(h1+h2)/2;const T=1-.17*Math.cos((hb-30)*rad)+.24*Math.cos(2*hb*rad)+.32*Math.cos((3*hb+6)*rad)-.2*Math.cos((4*hb-63)*rad),dt=30*Math.exp(-(((hb-275)/25)**2)),Rc=2*Math.sqrt(Cbp**7/(Cbp**7+25**7)),SL=1+.015*(Lb-50)**2/Math.sqrt(20+(Lb-50)**2),SC=1+.045*Cbp,SH=1+.015*Cbp*T,RT=-Math.sin(2*dt*rad)*Rc;return Math.sqrt((dL/SL)**2+(dC/SC)**2+(dH/SH)**2+RT*(dC/SC)*(dH/SH))}
+const MIXC=new Map();
+const MFAV=new Set(['6,15','6,14','12,13','13,15','9,13']);const TINH=TIN.map(t=>{const l=mLab(t[1]);return Math.atan2(l[2],l[1])*180/Math.PI});
+function mixFor(rgb){const key=rgb.map(v=>v>>2).join(),hit=MIXC.get(key);if(hit)return hit;const T=mLab(rgb),Ct=Math.hypot(T[1],T[2]),pen=i=>i==17?3:0,far=(i,j)=>{let d=Math.abs(TINH[i]-TINH[j]);if(d>180)d=360-d;return Ct>22&&d>95?3:0};let best=null;const tryW=(ws,extra)=>{for(let s=0;s<9;s++){const c=mixOf(ws,MSV[s]),d=mDE(T,mLab(c))+extra;if(!best||d<best.sc)best={ws,s,c,sc:d}}};
+ for(let i=0;i<18;i++)tryW([[i,1]],pen(i));const R=[[3,1],[2,1],[1,1],[1,2],[1,3]],top=[];
+ for(let i=0;i<18;i++)for(let j=i+1;j<18;j++)for(const[a,b]of R){const ws=[[i,a],[j,b]],ex=1.6+pen(i)+pen(j)+far(i,j)-(MFAV.has(i+','+j)?1.2:0);for(let s=0;s<9;s++){const c=mixOf(ws,MSV[s]),d=mDE(T,mLab(c))+ex;top.push([d,ws]);if(!best||d<best.sc)best={ws,s,c,sc:d}}}
+ if(best.sc-1.6>4){top.sort((a,b)=>a[0]-b[0]);const seen=new Set();for(const[,ws]of top){const k=ws.map(w=>w[0]).join();if(seen.has(k))continue;seen.add(k);if(seen.size>6)break;for(let t=0;t<18;t++){if(ws.some(w=>w[0]==t))continue;const base=ws.map(w=>[w[0],w[1]*3]);tryW([...base,[t,1]],4+pen(t)+ws.reduce((a,w)=>a+pen(w[0]),0))}}}
+ best.de=mDE(T,mLab(best.c));best.white=T[0]>90&&Ct<14;best.dark=T[0]<mLab(mixOf([[17,1]],1))[0]-2;best.half=best.s%2==1;best.lo=best.s>>1;if(MIXC.size>400)MIXC.clear();MIXC.set(key,best);return best}
+function mixWords(m){const n=m.ws.length,nm=i=>TIN[i][0],parts=n==1?[nm(m.ws[0][0])]:n==2?(m.ws[0][1]==m.ws[1][1]?[`${nm(m.ws[0][0])} and ${nm(m.ws[1][0])}, equal amounts`]:(()=>{const[a,b]=m.ws[0][1]>m.ws[1][1]?m.ws:[m.ws[1],m.ws[0]];return[`${a[1]==2&&b[1]==1?'2 parts':a[1]+' parts'} ${nm(a[0])}`,`1 part ${nm(b[0])}`]})()):[`${nm(m.ws[0][0])} and ${nm(m.ws[1][0])}${m.ws[0][1]==m.ws[1][1]?'':', more '+nm(m.ws[0][1]>m.ws[1][1]?m.ws[0][0]:m.ws[1][0])}`,`a touch of ${nm(m.ws[2][0])}`];return parts}
+function mStr(m){return m.half?MSTR[m.lo][0]+' to '+MSTR[m.lo+1][0]:MSTR[m.lo][0]}
+function mixShort(m){return m.ws.map(w=>TIN[w[0]][0].replace('Cadmium-Free ','CF ').replace(' (Green Shade)','')).join(' + ')}
 function paintChips(s){const seen=new Set(),out=[];for(const [k,v] of Object.entries(PAINT)){if(s.includes(k)){const nm=k=='Ultramarine'?'French Ultramarine':k=='Cerulean'?'Cerulean Blue':k=='Sap Green'?'Permanent Sap Green':k;if(seen.has(v))continue;if(k=='Ultramarine'&&s.includes('French Ultramarine'))continue;seen.add(v);out.push(`<span class="pchip"><i style="background:${v}"></i>${nm}</span>`)}}return out.length?`<div class="pchips">${out.join('')}</div>`:''}
 function limg(sp){if(!sp)return '';if(sp.startsWith('b:'))return `img/bas/${sp.slice(2)}.webp`;if(sp.startsWith('f:')){const [,id,lv]=sp.split(':');const f=F.find(x=>x[0]==id);return f?IMG(f,+lv):''}return `img/lsn/${sp}.webp`}
 const LK=()=>S.lk=='m'?MS[S.li]:S.lk=='b'?BX[S.li]:S.lk=='q'?QX[S.li]:S.lk=='w'?WX[S.li]:LS[S.li];
@@ -329,7 +347,7 @@ const isDone=(k,i)=>k=='m'?!!MAST[MS[i].k]:k=='b'?!!BAS[BX[i].k]:k=='q'?!!BAS[QX
 const ttl=(k,i)=>k=='m'?MS[i].n:k=='b'?BX[i].t:k=='q'?QX[i].t:k=='w'?WX[i].t:L[i][0];
 function lintro(){const k=S.lk,i=S.li,o=LK(),st=stepsOf(k,i),hero=heroOf(k,i,o),bq=BQ(k),qn=k=='q'?qNeed(o.k):0;
  const tot=st.reduce((a,s)=>a+(+s[3]||0),0);
- return `<div class="scr lsn lin"><button class="back" data-act="lback">‹ Learn</button>
+ return `<div class="scr lsn lin"><button class="back" data-act="lback">‹ ${S.lfrom=='you'?'You':S.lfrom=='today'?'Today':'Learn'}</button>
 <div class="lgrid"><div class="lhero">${hero?`<img class="sheet" src="${hero}" alt="">`:`<div class="lblank">${k=='m'?'':'Day '+(i+1)}</div>`}</div>
 <div class="ltext"><div class="eyebrow acc">${bq?kindLbl(k,i,o)+(k=='b'?' · '+o.st:''):k=='m'?'Masters course · '+o.d:'Day '+(i+1)+' · Week '+(WK(i)+1)+': '+WEEKS[WK(i)]+' · from '+o.by}</div>
 <h1 class="big title" style="font-weight:500;margin-top:8px">${k=='m'?esc(o.n):esc(o.t)}</h1>${k=='m'?`<h2 class="ltag">${esc(o.t)}</h2>`:''}
@@ -352,7 +370,7 @@ function wireStep(){const w=$('#lsw');if(w){let x0=null,y0=0;w.addEventListener(
  $$('img[data-lk]').forEach(im=>{const lk=im.dataset.lk,ak=S.lattK&&attGet(lk,S.lattK)?S.lattK:null;IDB.get(ak||lk).then(b=>{if(b){im.src=URL.createObjectURL(b);im.hidden=false;im.parentElement.classList.add('has')}})});fillAtt()}
 function nextBtn(k,i){const n=i+1;if(k=='m'){if(!MS[n])return '';return `<button class="btn ghost full lnx" style="margin-top:10px" data-act="msn" data-i="${n}" ${isDone(k,i)?'':'hidden'}>Next: ${esc(MS[n].n)} ${I.arrow}</button>`}
  if(n>=L.length)return '';return `<button class="btn ghost full lnx" style="margin-top:10px" data-act="lsn" data-i="${n}" ${isDone(k,i)?'':'hidden'}>Next: Day ${n+1} · ${esc(L[n][0])} ${I.arrow}</button>`}
-function lFinish(btn){const k=S.lk,i=S.li;setTimeout(()=>{const nx=$('.lnx');if(nx){nx.hidden=false;nx.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,1.3,.4,1)'})}},400);if(k=='m'){const o=MS[i],was=!!MAST[o.k];MAST[o.k]=dk(todayD());save('fw.masters',MAST);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('M','M:'+o.k,`img/lsn/${o.k}-4.webp`,$('.lpair img'),o.n)}
+function lFinish(btn){const k=S.lk,i=S.li;kRec();setTimeout(()=>{const nx=$('.lnx');if(nx){nx.hidden=false;nx.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,1.3,.4,1)'})}},400);if(k=='m'){const o=MS[i],was=!!MAST[o.k];MAST[o.k]=dk(todayD());save('fw.masters',MAST);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('M','M:'+o.k,`img/lsn/${o.k}-4.webp`,$('.lpair img'),o.n)}
  else{const was=!!course[i];course[i]=dk(todayD());save('fw.course',course);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('C','C:'+i,courseThumb(i),$('.lpair img'),'Day '+(i+1))}}
 function zoomImg(im){const r=im.getBoundingClientRect(),ov=document.createElement('div');ov.className='pcov zoomov';const W=Math.min(innerWidth*.96,(innerHeight-40)*im.naturalWidth/im.naturalHeight),H=W*im.naturalHeight/im.naturalWidth,x=(innerWidth-W)/2,y=(innerHeight-H)/2;
  ov.innerHTML=`<img class="sheet" src="${im.src}" style="position:absolute;left:${x}px;top:${y}px;width:${W}px;height:${H}px;transform-origin:0 0">`;document.body.appendChild(ov);const z=ov.firstChild;
@@ -378,6 +396,14 @@ const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/>
  photo:'<svg class="i" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 012-2h2.5l1.5-2h5l1.5 2h2.5a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/></svg>'};
 function tabbar(){const pop=S._tab&&S._tab!=S.scr;S._tab=S.scr;return `<nav class="tabbar" aria-label="Tabs">${TABS.map(t=>`<button class="tab ${S.scr==t[0]?'on'+(pop?' pop':''):''}" data-act="scr" data-i="${t[0]}" ${S.scr==t[0]?'aria-current="page"':''}>${IC[t[0]]}<span>${t[1]}</span></button>`).join('')}</nav>`}
+/* Sunday keeper: one 30-minute painting a week, chosen from what he has learned, kept side by side */
+const KPOOL=[['q',1],['m',0],['q',0],['m',1],['m',5],['m',4],['m',2],['m',9],['m',3],['m',6],['m',8],['m',7]];let KEEP=load('fw.keep',{});
+const kSun=d=>addD(d,(7-d.getDay())%7),kWeek=d=>Math.round((kSun(d)-new Date(2026,11,27))/864e5/7),kOf=w=>{const n=KPOOL.length,[k,i]=KPOOL[((w%n)+n)%n],o=k=='m'?MS[i]:QX[i];return{k,i,o,w,key:'L:'+k+':'+o.k,sun:dk(addD(new Date(2026,11,27),w*7)),t:k=='m'?MS[i].n.split(' ').pop()+': '+MS[i].t:o.t}};
+const kRec=()=>{if(!S.keep)return;const c=kThis();if(S.keep==c.sun&&S.lk==c.k&&S.li==c.i){KEEP[c.sun]={k:c.k,i:c.i,t:Date.now()};save('fw.keep',KEEP)}S.keep=null},kThis=()=>kOf(kWeek(todayD())),kMine=c=>{const s=new Date(c.sun+'T00:00:00').getTime(),a=attOf(c.key).filter(x=>x.t>=s-6*864e5&&x.t<s+2*864e5);return a[0]};
+function keepCard(){const c=kThis(),dn=KEEP[c.sun],sd=todayD().getDay(),when=sd==0?'Today':sd==6?'Tomorrow':'This Sunday',past=[];for(let w=c.w;w>=Math.max(0,c.w-11);w--){const x=kOf(w),m=kMine(x);if(m||KEEP[x.sun])past.push([x,m])}
+ return `<div class="shead ysh"><h2 class="sub">Sunday keepers</h2><span class="note">${Object.keys(KEEP).length} kept</span></div><p class="note" style="margin:0 0 12px">One unhurried painting a week, chosen from what you have learned. They line up here so you can see yourself improve.</p>
+<div class="kcard"><img src="${heroOf(c.k,c.i,c.o)}" alt=""><div class="kb"><div class="eyebrow acc">${dn?'Kept this week':when}</div><h3>${esc(c.t)}</h3><p>${esc(c.k=='m'?c.o.idea||c.o.why||'':c.o.why||'')}</p><button class="btn ${dn?'ghost':''} sm" data-act="keep">${dn?'Paint it again':'Start your keeper'}</button></div></div>
+${past.length?`<div class="krow">${past.map(([x,m])=>`<figure>${m?`<img class="sheet" data-att="${esc(m.k)}" alt="">`:`<img class="sheet ex" src="${heroOf(x.k,x.i,x.o)}" alt="">`}<figcaption><b>Week ${x.w+1}</b>${new Date(x.sun+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</figcaption></figure>`).join('')}</div>`:''}`}
 function heroOf(k,i,o){return k=='m'?`img/lsn/${o.k}-4.webp`:k=='b'?limg(o.see):limg(o.hero)}
 /* paints become swatches; everything else stays as words, without repeating the paint names */
 function needCard(nd){if(!nd)return '';const sents=nd.split(/(?<=\.)\s+/),neg=x=>/^(leave|no |don.t|do not|skip|avoid)/i.test(x),ch=paintChips(sents.filter(x=>!neg(x)).join(' '));
@@ -417,9 +443,37 @@ ${go?`<button class="btn ghost full" data-act="lgo2">${go.startsWith('p:')?(()=>
 ${attStrip(key,S.lattK||(attOf(key)[0]||{}).k,'Your attempts')}
 ${pk?wayPick():''}${looks.length&&!pk?`<div class="bchk" role="group" aria-label="Check your painting">${looks.map((l,j)=>`<button class="bck" data-act="bck" data-i="${j}" aria-pressed="${!!ck[j]}"><span>${I.check}</span>${esc(l.split(/\.\s/)[0].replace(/\.$/,''))}</button>`).join('')}</div>`:''}
 ${pk?'':k=='w'?`<div class="eyebrow" style="margin:18px 0 8px">How much did you enjoy it?</div>${seg('feel',[[0,'Not much'],[1,'It was fine'],[2,'Loved it']],fe,'bfeel','wide')}`:`<div class="eyebrow" style="margin:18px 0 8px">How did it feel?</div>${seg('feel',[[0,'Easy'],[1,'Just right'],[2,'Hard']],fe,'bfeel','wide')}`}
+${o.k=='b2'?`<button class="ladc" data-act="ladder"><span class="ladm">${[0,1,2,3,4].map(j=>`<i style="opacity:${[.16,.32,.52,.76,1][j]}"></i>`).join('')}</span><span><b>Check your ladder</b>Photograph your five squares. The app measures each one and tells you which to fix.</span>${I.arrow}</button>`:''}
 ${k=='q'&&o.use?`<div class="eyebrow" style="margin:20px 0 8px">Use it on</div><div class="quse">${o.use.map(u=>`<figure><img class="sheet" src="${limg(u[0])}" alt="" loading="lazy" data-act="lzoom"><figcaption><b>${u[1]}</b>${esc(u[2])}</figcaption></figure>`).join('')}</div>`:''}
 ${q?`<button class="qlock" data-act="qsn" data-i="${qi}"><img src="${limg(q.hero)}" alt=""><span><b>${esc(q.t)}</b>${qn?`Opens in ${qn} more exercise${qn>1?'s':''}`:'Unlocked. Try it next'}</span>${qn?I.lock:I.arrow}</button>`:''}
 <div class="pmend"><button class="btn full" data-act="bfin">${BAS[o.k]?'Done':'Done for today'}</button>${nb?`<button class="lnk" data-act="bnext">Keep going: ${esc(nb.t)}</button>`:''}</div></div></div></div>`}
+/* Strength ladder checker: tap five squares on a photo; compare with an even Whisper-to-Rich ladder */
+const LADF=[.14,.33,.53,.76,1];/* an even ladder in lightness: each square a clear step darker */
+function ladder(){let ov=$('#ladov');ov&&ov.remove();ov=document.createElement('div');ov.id='ladov';ov.className='ladov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Check your strength ladder');document.body.appendChild(ov);
+ const st={img:null,taps:[],W:0,H:0,px:null};
+ const head=`<div class="ladh"><div><div class="eyebrow acc">Basics · Strength ladder</div><h2>Check your ladder</h2></div><button class="ib" data-lad="x" aria-label="Close">${IC.x}</button></div>`;
+ const pick=`<label class="btn ${st.img?'ghost sm':''}" style="cursor:pointer">${st.img?'Use another photo':'Photograph your ladder'}<input type="file" accept="image/*" capture="environment" hidden></label>`;
+ const draw=()=>{const cv=ov.querySelector('canvas');if(!cv||!st.img)return;const x=cv.getContext('2d');x.drawImage(st.img,0,0,st.W,st.H);const r=Math.max(10,st.W/60);
+  st.taps.forEach((t,j)=>{x.beginPath();x.arc(t.x,t.y,r*1.5,0,7);x.fillStyle='rgba(17,17,19,.78)';x.fill();x.lineWidth=r/4;x.strokeStyle='#F4F1EA';x.stroke();x.fillStyle='#F4F1EA';x.font=`600 ${r*1.5}px -apple-system,system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(j+1,t.x,t.y+1)})};
+ const Lat=(cx,cy)=>{const r=Math.max(4,Math.round(st.W/90)),v=[],cs=[];for(let y=cy-r;y<=cy+r;y+=2)for(let x=cx-r;x<=cx+r;x+=2){if(x<0||y<0||x>=st.W||y>=st.H)continue;const q=(y*st.W+x)*4,c=[st.px[q],st.px[q+1],st.px[q+2]];v.push([mLab(c)[0],c])}v.sort((a,b)=>a[0]-b[0]);return v[v.length>>1]};
+ const paperL=()=>{const a=[];for(let i=0;i<st.px.length;i+=4*97)a.push(mLab([st.px[i],st.px[i+1],st.px[i+2]])[0]);a.sort((p,q)=>p-q);return a[Math.floor(a.length*.92)]};
+ const result=()=>{const P=paperL(),m=st.taps.map(t=>Lat(Math.round(t.x),Math.round(t.y))),d=m.map(v=>Math.max(0,P-v[0])),D=d[4],tips=[],ok=[];
+  const rich=D>=42;for(let j=0;j<5;j++){const want=LADF[j]*Math.max(D,52),got=d[j],off=got-want,tol=Math.max(8,.15*Math.max(D,52)),prev=j?d[j-1]:0;let t='';
+   if(j&&got<prev+3)t=`Square ${j+1} is no darker than square ${j}. Add a little more paint to it.`;else if(j==4&&!rich)t='Square 5 is not rich enough. Use paint almost straight from the pan, with hardly any water.';else if(off>tol)t=`Square ${j+1} is too strong. Add ${j<2?'a lot more':'a little more'} water.`;else if(off<-tol)t=`Square ${j+1} is too pale. Add a little more paint.`;
+   ok.push(!t);if(t)tips.push(t)}
+  const n=ok.filter(Boolean).length,mx=Math.max(60,...d);
+  return `<div class="ladres"><div class="ladbars">${m.map((v,j)=>`<div class="lb ${ok[j]?'ok':'off'}"><div class="lbt"><i class="w" style="bottom:${LADF[j]*Math.max(D,52)/mx*100}%"></i><i class="g" style="height:${d[j]/mx*100}%;background:rgb(${v[1]})"></i></div><b>${j+1}</b><small>${MSTR[j][0]}</small><span>${ok[j]?I.check:'!'}</span></div>`).join('')}</div>
+<p class="ladkey"><i></i> where each square should sit · bar = how dark yours is</p>
+<h3>${n==5?'A lovely even ladder':n>=3?`${n} of 5 on target`:'Worth another go'}</h3>${n==5?'<p>Each step is a clear jump darker than the last. You now know how much water makes how much colour.</p>':`<ul>${tips.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul><p class="note">Paint just the squares that are off, on scrap, and check again.</p>`}
+<div class="row"><button class="btn ghost sm" data-lad="redo">Tap again</button>${pick}</div></div>`};
+ const paint=()=>{ov.innerHTML=`<div class="ladsheet">${head}${!st.img?`<div class="ladintro"><div class="ladm big">${[0,1,2,3,4].map(j=>`<i style="opacity:${[.16,.32,.52,.76,1][j]}"></i>`).join('')}</div><p>Lay your strength ladder flat in good light, with no shadow across it. Photograph it from straight above.</p>${pick}</div>`:
+  `<div class="ladimg"><canvas width="${st.W}" height="${st.H}"></canvas></div>${st.taps.length<5?`<p class="ladtap"><b>Tap square ${st.taps.length+1}</b>${st.taps.length?'':' · start with the palest'}</p><div class="row">${st.taps.length?'<button class="btn ghost sm" data-lad="undo">Undo</button>':''}${pick}</div>`:result()}`}</div>`;draw();
+  const fi=ov.querySelector('input[type=file]');fi&&fi.addEventListener('change',e=>{const f=e.target.files[0];f&&ldImg(f)});
+  const cv=ov.querySelector('canvas');cv&&cv.addEventListener('click',e=>{if(st.taps.length>=5)return;const r=cv.getBoundingClientRect();st.taps.push({x:(e.clientX-r.left)*st.W/r.width,y:(e.clientY-r.top)*st.H/r.height});if(navigator.vibrate)navigator.vibrate(8);paint()})};
+ const ldImg=b=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));st.W=Math.round(im.width*k);st.H=Math.round(im.height*k);const c=document.createElement('canvas');c.width=st.W;c.height=st.H;const x=c.getContext('2d');x.drawImage(im,0,0,st.W,st.H);st.px=x.getImageData(0,0,st.W,st.H).data;st.img=im;st.taps=[];paint()};im.src=u};
+ ov.addEventListener('click',e=>{const a=e.target.closest('[data-lad]');if(!a)return;const v=a.dataset.lad;if(v=='x'){ov.classList.remove('on');setTimeout(()=>ov.remove(),300)}else if(v=='undo'){st.taps.pop();paint()}else if(v=='redo'){st.taps=[];paint()}});
+ ov.__load=ldImg;paint();requestAnimationFrame(()=>ov.classList.add('on'));
+ const last=(attOf('L:b:b2')[0]||{}).k;if(last)IDB.get(last).then(b=>{if(b&&!st.img)ldImg(b)}).catch(()=>{})}
 /* brush-load pictures: a juicy stroke that pools, an even creamy stroke, a broken damp stroke */
 const LOADSVG=['<svg viewBox="0 0 58 42"><path d="M8 24c10-6 26-7 38-3" stroke="#2E4ABA" stroke-width="9" stroke-linecap="round" fill="none" opacity=".72"/><ellipse cx="47" cy="22" rx="5.5" ry="5" fill="#24399a" opacity=".9"/><circle cx="45" cy="20" r="1.6" fill="#fff" opacity=".75"/></svg>',
  '<svg viewBox="0 0 58 42"><path d="M8 23c10-5 26-6 41-3" stroke="#2E4ABA" stroke-width="8" stroke-linecap="round" fill="none" opacity=".85"/></svg>',
@@ -465,7 +519,7 @@ function today(){const t=todayD(),fi=figFor(t),f=F[fi],bi=bNext(),bx=bi<0?null:B
  :nl>=0?`<article class="hero2"><button class="hpic" data-act="lsn" data-i="${nl}"><img src="${courseThumb(nl)}" alt=""></button><div class="hbody2"><div class="eyebrow acc">Course · Day ${nl+1} of 30</div><h2 class="title">${esc(L[nl][0])}</h2><p>${esc(L[nl][2])}</p><button class="btn full big2" data-act="lsn" data-i="${nl}">${IC.play}Start</button></div></article>`:'';
  return `<div class="scr today2"><header class="thead2"><div><div class="eyebrow">${longD(t)}</div><h1 class="big">${greet()}</h1></div><div class="wdots" aria-label="This week: ${nw} of 7 days painted">${dots}</div></header>
 ${hero}${pathBar()}
-${WAY?`<button class="drow" data-act="wayday"><img src="${TH(f)}" alt=""><span><em class="eyebrow acc">Your way</em><b class="title">${esc(f[1])}</b><small>${WAYS[WAY]}: ${WAYDO[WAY][0].toLowerCase()}</small></span>${I.arrow}</button>`:''}
+${(()=>{const d=todayD().getDay(),c=kThis();if(!(d==0||d==5||d==6)||KEEP[c.sun])return '';return `<button class="drow" data-act="keep"><img src="${heroOf(c.k,c.i,c.o)}" alt=""><span><em class="eyebrow acc">${d==0?"Today's keeper":"Sunday keeper"}</em><b class="title">${esc(c.t)}</b><small>Take your time with it. It goes beside last week's.</small></span>${I.arrow}</button>`})()}${WAY?`<button class="drow" data-act="wayday"><img src="${TH(f)}" alt=""><span><em class="eyebrow acc">Your way</em><b class="title">${esc(f[1])}</b><small>${WAYS[WAY]}: ${WAYDO[WAY][0].toLowerCase()}</small></span>${I.arrow}</button>`:''}
 <button class="drow" data-act="warm"><img src="${TH(f)}" alt=""><span><em class="eyebrow">Today's drawing</em><b class="title">${esc(f[1])}</b><small>2-minute line warm-up · Spark</small></span>${I.arrow}</button>
 ${needBackup()?`<div class="card more"><div><h3>Back up your progress</h3><span class="note">${load('fw.backup',null)?'It has been over a week.':'You have not made a backup yet.'} Takes a few seconds.</span></div><button class="btn sm" data-act="bkgo">Back up</button></div>`:''}
 <section class="tsec"><h2 class="sub">Daily drawing</h2><p class="note">One drawing a day at your level, <b>${LV[S.lv]}</b>. You can go back, not forward.</p><div class="days">${days}</div>
@@ -576,7 +630,7 @@ return `<div class="scr phs ${p.src?'':'nophoto'}"><h1 class="big">Photo</h1><p 
 <div class="vsz" id="vsz"></div>${VS.crop?'<div class="vscrop">Crop for paper: drag and pinch the photo</div>':''}</div>
 <div class="vleg" id="vleg"></div>
 <div class="row phrow" style="justify-content:center;margin-top:6px"><button class="btn ghost sm" id="cmp">Hold for original</button><button class="chip ${VS.crop?'on':''}" data-vs="crop">${VS.crop?'Done cropping':'Crop for paper'}</button>${S.phfs?'':`<button class="chip" data-act="phfs">${I.expand} Full screen</button>`}</div></div>
-<p class="note" id="cap"></p><p class="note vshelp">Pinch or double-tap to zoom in. Press and hold anywhere to read its value. Tap a shape, or a value below, to see every part with that value.</p>`
+<p class="note" id="cap"></p><p class="note vshelp">Pinch or double-tap to zoom in. Press and hold anywhere to read its value and see how to mix that colour from your tin. Tap a shape, or a value below, to see every part with that value.</p>`
 :`<div class="phempty"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fv3" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".2 .58 .95"/><feFuncG type="discrete" tableValues=".2 .56 .93"/><feFuncB type="discrete" tableValues=".21 .54 .89"/></feComponentTransfer></filter></svg>
 <div class="phdemo"><img src="img/lsn/qsun-4.webp" alt=""><img class="v3" src="img/lsn/qsun-4.webp" alt=""><i></i><span class="l">Photo</span><span class="r">3 values</span></div>
 <h3>See the lights, middles and darks</h3><p class="note">Pick any photo. It becomes three to five simple values you can paint from.</p>
@@ -684,8 +738,12 @@ function vsLoupe(e){const lp=$('#loupe'),cv=$('#cv');if(!lp||!VS.L)return;const 
  const col=`rgb(${rr/c|0},${gg/c|0},${bb/c|0})`;let txt;
  if(VS.lab&&'vlw'.includes(S.ph.view)){const vv=VS.lab[i],nm=VNAMES[n][vv];txt=`<i style="background:${col}"></i><i style="background:rgb(${grey(VDISP[n][vv])})"></i><div><b>Value ${vv+1} of ${n} · ${nm}</b><span>${VTIP[nm][0].toUpperCase()+VTIP[nm].slice(1)} · lightness ${Math.round(Lv)}</span></div>`}
  else{const q=Math.round((100-Lv)/10);txt=`<i style="background:${col}"></i><i style="background:rgb(${grey(Lv)})"></i><div><b>Lightness ${Math.round(Lv)} of 100</b><span>${Lv>85?'Near paper white':Lv>62?'Light':Lv>40?'Middle':Lv>22?'Dark':'Darkest'} · step ${Math.min(10,Math.max(1,q))} on a 10-step scale</span></div>`}
- $('#lt').innerHTML=txt;const lx=e.clientX-v.left,ly=e.clientY-v.top;lp.style.left=Math.max(80,Math.min(v.width-80,lx))+'px';lp.style.top=(ly-170<0?ly+40:ly-170)+'px';lp.classList.add('on')}
-function wirePhoto(){const vv=$('#vsv'),cv=$('#cv');if(!vv||!cv)return;phInit();const pts=new Map();let d0=0,z0=1,c0=null,hold=0,moved=false,lastTap=0,downAt=null,mid0=null,v0=null;
+ VS.mcol=[rr/c|0,gg/c|0,bb/c|0];{const m=mixFor(VS.mcol);txt+=`<div class="lmix">${m.white?'Leave the paper white':'Mix · '+mixShort(m)+' · '+mStr(m)}</div>`}$('#lt').innerHTML=txt;const lx=e.clientX-v.left,ly=e.clientY-v.top;const LX=Math.max(80,Math.min(v.width-80,lx));lp.style.left=LX+'px';{const sx=v.left+LX,lo=sx-135,hi=sx+135,dx=lo<8?8-lo:hi>innerWidth-8?innerWidth-8-hi:0;$('#lt').style.transform=`translateX(${dx}px)`}lp.style.top=(ly-170<0?ly+40:ly-170)+'px';lp.classList.add('on')}
+function showMix(rgb){let el=$('#mixc');if(!el){el=document.createElement('div');el.className='mixc';el.id='mixc';el.setAttribute('role','dialog');el.setAttribute('aria-label','How to mix this');document.body.appendChild(el);el.getBoundingClientRect()}const m=mixFor(rgb),st=MSTR[m.lo],cl=m.de<4?'Very close':m.de<9?'Close':'As near as your tin gets',chips=m.ws.map(w=>`<span class="mxp"><i style="background:rgb(${TIN[w[0]][1]})"></i>${TIN[w[0]][0]}</span>`).join('');
+ if(m.white){el.innerHTML=`<div class="mxsw"><i style="background:rgb(${rgb})"></i><i style="background:rgb(${MPAP})"></i><small>Photo</small><small>Paper</small></div><div class="mxt"><div class="eyebrow">How to mix this</div><b>Leave the paper white</b><span>This is a near-white light. Paint around it and let the paper do the work. That is how watercolour shows its brightest lights.</span></div><button class="ib mxx" data-act="mixx" aria-label="Close">${IC.x}</button>`;el.classList.add('on');return}
+ el.innerHTML=`<div class="mxsw"><i style="background:rgb(${rgb})"></i><i style="background:rgb(${m.c})"></i><small>Photo</small><small>Your mix</small></div><div class="mxt"><div class="eyebrow">How to mix this</div><b>${mixWords(m).join(' + ')}</b><div class="mxc">${chips}</div><span>${m.half?`Between Strength ${m.lo+1} and ${m.lo+2} (${st[0]} and ${MSTR[m.lo+1][0]}): a little more water than ${MSTR[m.lo+1][2]}.`:`Strength ${m.lo+1} · ${st[0]}: ${st[2]}.`} ${cl}.${m.dark?' Watercolour cannot go this dark: use Strength 5 and keep it small.':''}${m.ws.length>1?' Mix in the lid, test on scrap.':''}</span></div><button class="ib mxx" data-act="mixx" aria-label="Close">${IC.x}</button>`;
+ el.classList.add('on')}
+function wirePhoto(){const vv=$('#vsv'),cv=$('#cv');if(!vv||!cv)return;{const mc=$('#mixc');mc&&mc.remove()}phInit();const pts=new Map();let d0=0,z0=1,c0=null,hold=0,moved=false,lastTap=0,downAt=null,mid0=null,v0=null;
  const dist=()=>{const v=[...pts.values()];return Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)},mid=()=>{const v=[...pts.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2}};
  vv.addEventListener('pointerdown',e=>{vv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;downAt={x:e.clientX,y:e.clientY,t:performance.now()};
   if(pts.size==2){clearTimeout(hold);VS.loupe=false;$('#loupe').classList.remove('on');d0=dist();z0=VS.crop?S.ph.z:VS.vz;mid0=mid();v0={x:VS.vx,y:VS.vy}}
@@ -699,7 +757,7 @@ function wirePhoto(){const vv=$('#vsv'),cv=$('#cv');if(!vv||!cv)return;phInit();
   o.x=e.clientX;o.y=e.clientY;
   if(pts.size==2){const dd=dist(),m=mid(),nz=Math.max(1,Math.min(10,z0*dd/d0)),vr=vv.getBoundingClientRect(),cx=mid0.x-vr.left-vr.width/2,cy=mid0.y-vr.top-vr.height/2;
    VS.vx=(v0.x-cx)*nz/z0+cx+(m.x-mid0.x);VS.vy=(v0.y-cy)*nz/z0+cy+(m.y-mid0.y);VS.vz=nz;vsApplyView()}});
- const up=e=>{if(!pts.delete(e.pointerId))return;clearTimeout(hold);if(VS.loupe&&!pts.size){VS.loupe=false;$('#loupe').classList.remove('on');return}
+ const up=e=>{if(!pts.delete(e.pointerId))return;clearTimeout(hold);if(VS.loupe&&!pts.size){VS.loupe=false;$('#loupe').classList.remove('on');if(VS.mcol)showMix(VS.mcol);return}
   if(pts.size==1){d0=0;const v=[...pts.values()][0];downAt={x:v.x,y:v.y,t:0};moved=true}
   if(!pts.size){if(VS.crop){savePh();drawSoon(false);return}
    if(!moved&&performance.now()-downAt.t<300){const now=performance.now();
@@ -817,7 +875,7 @@ if(S.scr=='ex'){const nx=S.seq[(S.pos+1)%S.seq.length];if(S.seq.length>1){const 
 $$('.sqb').forEach(b=>{const on=()=>{const x=$('#sb');x&&x.classList.add('sq')},off=()=>{const x=$('#sb');x&&x.classList.remove('sq')};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,off))});
 const pk=$('#peek');if(pk){const dn=()=>{$('#sb').classList.remove('hide')},up=()=>{if(S.hid&&!S.reveal)$('#sb').classList.add('hide')};pk.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(e=>pk.addEventListener(e,up))}}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function render(still){const old=blobState();const go=()=>{paint(still);blobs(old)};
+function render(still){{const mc=document.getElementById('mixc');if(mc&&S.scr!='photo')mc.remove()}const old=blobState();const go=()=>{paint(still);blobs(old)};
 if(!still&&document.startViewTransition&&!RM.matches){try{const vt=document.startViewTransition(go);[vt.ready,vt.finished,vt.updateCallbackDone].forEach(x=>x&&x.catch(()=>{}));return}catch(e){}}go()}
 function wireSwipe(){const sb=$('#sb');if(!sb||S.seq.length<2)return;let x0=null,y0=0;
 sb.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
@@ -889,6 +947,9 @@ else if(a=='calx'){S.cal=false;render(true)}
 else if(a=='cal'){save('fw.pxcm',Math.max(30,Math.min(90,pxcm()+(+i)*.5)));render(true)}
 else if(a=='gridt'){S.grid=!S.grid;save('fw.grid',S.grid);render(true)}
 else if(a=='phfs'){S.phfs=!S.phfs;render(true)}
+else if(a=='ladder'){ladder()}
+else if(a=='keep'){const c=kThis();S.keep=c.sun;if(c.k=='m'){lStop();S.lk='m';S.li=c.i;S.lfrom=S.scr;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}else bStart(c.k,c.i)}
+else if(a=='mixx'){const m=$('#mixc');m&&m.classList.remove('on')}
 else if(a=='theme'){pick(t);save('fw.theme',i);setTimeout(applyTheme,120)}
 else if(a=='bgo')bStart('b',+i,0)
 else if(a=='bsn')bStart('b',+i)
@@ -900,7 +961,7 @@ else if(a=='hx')closeHelp()
 else if(a=='speak')speak()
 else if(a=='bck'){const j=+i;S.bck=S.bck||[];S.bck[j]=!S.bck[j];t.setAttribute('aria-pressed',!!S.bck[j]);haptic(6)}
 else if(a=='bfeel'){pick(t);S.bfeel=+i}
-else if(a=='bfin'){const k0=S.lk,i0=S.li,o0=LK(),was=!!BAS[o0.k];bFinish();lStop();S.scr=S.lfrom&&['today','learn'].includes(S.lfrom)?S.lfrom:'today';render();if(!was&&!RM.matches)celebrate(k0,i0,o0);else setTimeout(()=>toastT('Saved. See you tomorrow.'),500)}
+else if(a=='bfin'){const k0=S.lk,i0=S.li,o0=LK(),was=!!BAS[o0.k];kRec();bFinish();lStop();S.scr=S.lfrom&&['today','learn'].includes(S.lfrom)?S.lfrom:'today';render();if(!was&&!RM.matches)celebrate(k0,i0,o0);else setTimeout(()=>toastT('Saved. See you tomorrow.'),500)}
 else if(a=='bnext'){bFinish();bStart(S.lk,S.li+1,0)}
 else if(a=='wsn')bStart('w',+i)
 else if(a=='wayday'&&WAY){const t0=todayD(),w=WAYDO[WAY];S.from='today';practise([figFor(t0)],0,{lv:w[1],tm:w[2],key:dk(t0)})}
@@ -908,7 +969,7 @@ else if(a=='wgo')bStart('w',+i,0)
 else if(a=='way'){WAY=t.dataset.i;save('fw.way',WAY);const sc=$('.scr'),y=sc?sc.scrollTop:0;render(true);const s2=$('.scr');s2&&(s2.scrollTop=y);haptic(10)}
 else if(a=='lclose'){lStop();if((BQ(S.lk))&&S.lfrom=='today'){S.scr='today';render()}else{S.scr='lintro';render()}}
 else if(a=='lsn'){lStop();S.lfrom=S.scr;S.lk='c';S.li=+i;S.lsn=+i;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}
-else if(a=='msn'){lStop();S.lk='m';S.li=+i;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}
+else if(a=='msn'){lStop();if(S.scr!='lintro'&&S.scr!='lstep')S.lfrom=S.scr;S.lk='m';S.li=+i;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}
 else if(a=='lstep'){S.ls=+i;S.ldir=1;S.scr='lstep';render();$('.scr')&&($('.scr').scrollTop=0)}
 else if(a=='lintro'){lStop();S.scr='lintro';render()}
 else if(a=='lnext')lGo(1)
@@ -917,7 +978,7 @@ else if(a=='ltimer')lTimer(+i)
 else if(a=='lzoom')zoomImg(t)
 else if(a=='lfin')lFinish(t)
 else if(a=='lgo2'){lStop();const g=S.lk=='m'?MS[S.li].go:L[S.li][4]||'';if(g=='sw'){S.ls=0;render()}else lessonGo(S.lk=='c'?S.li:-1,g)}
-else if(a=='lback'){lStop();S.scr='learn';render()}
+else if(a=='lback'){lStop();S.scr=S.scr=='lintro'&&['you','today'].includes(S.lfrom)?S.lfrom:'learn';render()}
 else if(a=='lgo')lessonGo(+i);
 else if(a=='sprsel'){pick(t);S.sprSel=+i}
 else if(a=='ldone'){course[+i]=dk(todayD());save('fw.course',course);done[dk(todayD())]=true;save('fw.done',done);t.innerHTML=I.check+'Done. Nice work';setTimeout(()=>{if(+i<29){S.lsn=+i+1;render()}},900)}

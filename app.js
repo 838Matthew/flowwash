@@ -333,7 +333,7 @@ function lintro(){const k=S.lk,i=S.li,o=LK(),st=stepsOf(k,i),hero=heroOf(k,i,o),
 <div class="ltext"><div class="eyebrow acc">${bq?kindLbl(k,i,o)+(k=='b'?' · '+o.st:''):k=='m'?'Masters course · '+o.d:'Day '+(i+1)+' · Week '+(WK(i)+1)+': '+WEEKS[WK(i)]+' · from '+o.by}</div>
 <h1 class="big title" style="font-weight:500;margin-top:8px">${k=='m'?esc(o.n):esc(o.t)}</h1>${k=='m'?`<h2 class="ltag">${esc(o.t)}</h2>`:''}
 <p class="lead">${esc(k=='m'?o.idea:o.why)}</p>
-<div class="card panel"><div class="eyebrow">You need</div><p class="note" style="margin:6px 0 0;color:var(--ink2)">${esc(k=='m'?o.paints:o.need)}</p>${paintChips(k=='m'?o.paints:o.need)}</div>
+${needCard(k=='m'?o.paints:o.need)}
 <div class="lsteps">${st.map((s,n)=>`<button class="lstp" data-act="lstep" data-i="${n}"><span class="n">${n+1}</span>${s[0]?`<img src="${limg(s[0])}" alt="" loading="lazy">`:''}<span class="lst"><b>${esc(s[1])}</b>${+s[3]?`<em>${fmtT(+s[3])}</em>`:''}</span></button>`).join('')}</div>
 ${qn?`<p class="qwarn">${I.lock}Best after ${(BASICS.unlock[o.k]||[]).filter(b=>!BAS[b]).map(b=>'Basics '+(BX.findIndex(x=>x.k==b)+1)).join(' and ')}. You can try it anyway.</p>`:''}<button class="btn full big2" data-act="lstep" data-i="0">${IC.play}${isDone(k,i)?'Paint it again':qn?'Try it anyway':'Start painting'}${tot?` · about ${Math.max(1,Math.round(tot/60))} min`:''}</button>
 ${bq?(k=='b'?`<div class="row" style="margin-top:14px;justify-content:space-between">${i>0?`<button class="chip" data-act="bsn" data-i="${i-1}">‹ Basics ${i}</button>`:'<span></span>'}${i<15?`<button class="chip" data-act="bsn" data-i="${i+1}">Basics ${i+2} ›</button>`:''}</div>`:''):k=='c'?`<div class="row" style="margin-top:14px;justify-content:space-between">${i>0?`<button class="chip" data-act="lsn" data-i="${i-1}">‹ Day ${i}</button>`:'<span></span>'}${i<29?`<button class="chip" data-act="lsn" data-i="${i+1}">Day ${i+2} ›</button>`:''}</div>`:`<div class="row" style="margin-top:14px;justify-content:space-between">${i>0?`<button class="chip" data-act="msn" data-i="${i-1}">‹ ${MS[i-1].n.split(' ').pop()}</button>`:'<span></span>'}${i<MS.length-1?`<button class="chip" data-act="msn" data-i="${i+1}">${MS[i+1].n.split(' ').pop()} ›</button>`:''}</div>`}
@@ -377,6 +377,10 @@ const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/>
  you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/></svg>'};
 function tabbar(){const pop=S._tab&&S._tab!=S.scr;S._tab=S.scr;return `<nav class="tabbar" aria-label="Tabs">${TABS.map(t=>`<button class="tab ${S.scr==t[0]?'on'+(pop?' pop':''):''}" data-act="scr" data-i="${t[0]}" ${S.scr==t[0]?'aria-current="page"':''}>${IC[t[0]]}<span>${t[1]}</span></button>`).join('')}</nav>`}
 function heroOf(k,i,o){return k=='m'?`img/lsn/${o.k}-4.webp`:k=='b'?limg(o.see):limg(o.hero)}
+/* paints become swatches; everything else stays as words, without repeating the paint names */
+function needCard(nd){if(!nd)return '';const sents=nd.split(/(?<=\.)\s+/),neg=x=>/^(leave|no |don.t|do not|skip|avoid)/i.test(x),ch=paintChips(sents.filter(x=>!neg(x)).join(' '));
+ let rest=nd;if(ch)rest=sents.map(x=>neg(x)?x:x.replace(/\.$/,'').split(/,\s*|\s+and\s+/).filter(it=>it.trim()&&!paintChips(it)).join(', ')).filter(Boolean).map(x=>{x=x.charAt(0).toUpperCase()+x.slice(1);return /[.!?]$/.test(x)?x:x+'.'}).join(' ');
+ return `<div class="card panel need"><div class="eyebrow">You need</div>${ch}${rest?`<p class="note" style="margin:${ch?'10px':'6px'} 0 0;color:var(--ink2)">${esc(rest)}</p>`:''}</div>`}
 function paintOf(txt){for(const [n,c] of Object.entries(PAINT))if(txt.includes(n))return c;return '#2b3f9e'}
 /* a step with no picture gets a recipe, never an empty box */
 function recipe(s,o,k,tm){const tg=s[5]||{},txt=s[1]+' '+s[2];
@@ -644,7 +648,7 @@ let vsQ=0;
 function draw(fast){const cv=$('#cv');if(!cv||!imgOK)return;phInit();vsPrep(fast);if('vlw'.includes(S.ph.view))vsValues();vsRender();vsLegend();vsBar();vsGrid();vsFit();vsApplyView()}
 const drawSoon=fast=>{cancelAnimationFrame(vsQ);vsQ=requestAnimationFrame(()=>draw(fast))};
 function vsGrid(){const p=S.ph,[w,h]=paperDims(),gv=$('#gov'),gr=p.grid;if(!gv)return;gv.style.backgroundImage='none';gv.style.boxShadow='none';
- if(gr!='0'){const cm=gr=='3'?null:+gr;const bw=cm?cm/w*100:33.333,bh=cm?cm/h*100:33.333;gv.style.backgroundImage='linear-gradient(to right,rgba(176,74,48,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(176,74,48,.55) 1px,transparent 1px)';gv.style.backgroundSize=`${bw}% ${bh}%`;gv.style.boxShadow='inset 0 0 0 1px rgba(176,74,48,.55)'}
+ if(gr!='0'){const cm=gr=='3'?null:+gr;const bw=cm?cm/w*100:33.333,bh=cm?cm/h*100:33.333;gv.style.backgroundImage='linear-gradient(to right,rgba(176,74,48,.36) 1px,transparent 1px),linear-gradient(to bottom,rgba(176,74,48,.36) 1px,transparent 1px)';gv.style.backgroundSize=`${bw}% ${bh}%`;gv.style.boxShadow='inset 0 0 0 1px rgba(176,74,48,.36)'}
  const nm=p.paper=='C'?'Custom':{A6:'A6',A5:'A5',A4:'A4',S:'Square'}[p.paper];$('#cap').textContent=`${nm} · ${+w.toFixed(1)} × ${+h.toFixed(1)} cm`+(gr=='0'?'':gr=='3'?' · thirds':` · each square is ${gr} cm on your paper`)}
 function vsFit(){const v=$('#vsv'),cv=$('#cv');if(!v||!cv||!VS.W)return;if(!v.closest('.phfs')){const mh=Math.max(320,innerHeight-330),want=Math.max(240,Math.min(mh,v.clientWidth*VS.H/VS.W+16));if(Math.abs(v.clientHeight-want)>2)v.style.height=want+'px'}else v.style.height='';const sc=Math.min(v.clientWidth/VS.W,v.clientHeight/VS.H);cv.style.width=Math.floor(VS.W*sc)+'px';cv.style.height=Math.floor(VS.H*sc)+'px'}
 addEventListener('resize',()=>{if(S.scr=='photo'){vsFit();vsApplyView();vsBar()}});
@@ -820,6 +824,7 @@ const leave=()=>{stop();S.full=false;S.sprint=0;S.lvSeq=null;S.lv=load("fw.lv",S
 document.addEventListener('keydown',e=>{if(S.scr=='cmp'&&e.key=='Escape'){S.scr='ex';render();return}if(S.scr=='photo'&&S.phfs&&e.key=='Escape'){S.phfs=false;render(true);return}if(S.scr!='ex'||e.target.tagName=='INPUT')return;if(S.full&&e.key=='Escape'){fsExit();return}if(e.key=='ArrowRight')step(1,!!S.sprint);else if(e.key=='ArrowLeft')step(-1,!!S.sprint);else if(e.key=='Escape')leave()});
 document.addEventListener('change',async e=>{const t=e.target;if(!t.matches||!t.matches('input[data-lk]')||!t.files||!t.files[0])return;const lk=t.dataset.lk,b=await shrink(t.files[0]);await IDB.set(lk,b);S.lattK=await attAdd(lk,b);haptic(8);render(true);toastT('Saved beside the example. Find it later under You.')});
 document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.cat,.day,.sg,.lesson,.drill,.mcard,.lstp')&&navigator.vibrate)navigator.vibrate(8);const t=e.target.closest('[data-act]');if(!t||t.tagName=='INPUT')return;const a=t.dataset.act,i=t.dataset.i;
+{const im=t.matches('.bcard,.qcard,.hpic,.mcard,.citem,.drow')&&t.querySelector('img');if(im&&!RM.matches){document.querySelectorAll('img[style*=view-transition-name]').forEach(x=>{if(x!=im)x.style.viewTransitionName=''});im.style.viewTransitionName=t.matches('.citem,.drow')?'stage':'hero'}}
 if(a=='scr'){if(i==S.scr&&S.cat==null)return;stop();S.scr=i;S.cat=null;render()}
 else if(a=='cat'){S.cat=+i<0?null:+i;render()}
 else if(a=='open'){const fi=+t.dataset.fig,seq=S.cat==null&&S.q?[fi]:catIdx(F[fi][3]);practise(seq,Math.max(0,seq.indexOf(fi)))}

@@ -690,3 +690,23 @@ canvas.pan{touch-action:none;cursor:grab}
  .pm .pmlist{display:none}
  .shelf{grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:140px;gap:18px;overflow-x:auto;margin:0 -44px;padding:14px 44px 8px;scroll-snap-type:x mandatory;scroll-padding:0 44px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
 }
+/* How to mix this: recipe from his own tin */
+.lt .lmix{flex-basis:100%;font-size:11px;color:var(--ink2,#c9c5bc);margin-top:4px;line-height:1.3}
+.lt{flex-wrap:wrap}
+.mixc{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;display:flex;gap:14px;align-items:flex-start;padding:14px 44px 14px 14px;border-radius:16px;background:rgba(22,22,24,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);color:#F4F1EA;text-align:left;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .22s,transform .38s cubic-bezier(.22,1.2,.36,1);touch-action:auto;max-width:560px;margin:0 auto}
+.mixc.on{opacity:1;transform:none;pointer-events:auto}
+.mxsw{display:grid;grid-template-columns:44px 44px;grid-template-rows:44px auto;gap:4px 4px;flex:none}
+.mxsw i{border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.mxsw i:first-child{border-radius:10px 3px 3px 10px}.mxsw i:nth-child(2){border-radius:3px 10px 10px 3px}
+.mxsw small{font-size:10px;color:rgba(244,241,234,.6);text-align:center}
+.mxt{min-width:0;flex:1}.mxt .eyebrow{color:#8EA4FF;margin-bottom:3px}
+.mxt b{display:block;font-family:'New York','Iowan Old Style',Georgia,serif;font-weight:500;font-size:17px;line-height:1.25;margin-bottom:8px;text-wrap:balance}
+.mxt>span{display:block;font-size:12.5px;line-height:1.45;color:rgba(244,241,234,.72)}
+.mxc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.mxc .mxp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 9px 4px 5px;border-radius:99px;background:rgba(255,255,255,.08)}
+.mxc .mxp i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mxx{position:absolute;top:8px;right:8px;width:32px;height:32px}
+[data-theme=chalk] .mixc{background:rgba(252,250,246,.9);color:#1c1c1e;box-shadow:0 14px 40px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.06)}
+[data-theme=chalk] .mxt>span,[data-theme=chalk] .mxsw small{color:rgba(28,28,30,.66)}
+[data-theme=chalk] .mxc .mxp{background:rgba(0,0,0,.05)}[data-theme=chalk] .mxt .eyebrow{color:#3a4fc4}
+@media(min-width:700px){.mixc{bottom:calc(env(safe-area-inset-bottom) + 28px);left:50%;right:auto;width:min(540px,calc(100vw - 48px));margin:0;transform:translate(-50%,16px) scale(.98)}.mixc.on{transform:translate(-50%,0)}}

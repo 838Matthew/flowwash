@@ -653,3 +653,10 @@ canvas.pan{touch-action:none;cursor:grab}
 ::view-transition-old(hero),::view-transition-new(hero),::view-transition-old(stage),::view-transition-new(stage){animation:none;mix-blend-mode:normal;height:100%;object-fit:cover}
 .hhead .seg{display:flex}.hhead .sg{flex:1;padding:0 8px;min-width:0}
 @media(min-width:1000px){.shelf{grid-template-columns:repeat(7,1fr);gap:26px 20px}}
+.wimg img{object-fit:contain;background:#fff;padding:6px}
+.wayp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
+.wayc{display:flex;flex-direction:column;gap:3px;padding:8px 8px 12px;border-radius:18px;border:0;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--spring),box-shadow .3s}
+.wayc img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:6px}
+.wayc b{font:600 14px/18px var(--sans)}.wayc small{font-size:12px;line-height:16px;color:var(--mute)}
+.wayc.on{box-shadow:inset 0 0 0 2px var(--accent)}.wayc:active{transform:scale(.96)}
+@media(max-width:699px){.pm:not(.pmdone) .pmnav{background:linear-gradient(to bottom,transparent,var(--bg) 22px);padding-top:22px;margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}}

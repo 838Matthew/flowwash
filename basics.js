@@ -99,5 +99,46 @@ quick:[
   ['qsun-4','Peel the tape','When it is bone dry, peel the tape slowly, pulling away from the painting.',0,'Clean white borders. Done.',{}]]}
 ],
 /* which quick-win lessons need which basics */
+/* Three ways week (days 17 to 23): one boat and one Santana house, each painted three ways, then pick a favourite. Pictures are library drawings: f:ID:level */
+three:[
+ {k:'w_boat_wc',way:'wc',t:'Boat, watercolour only',min:20,why:'Shapes made by colour alone, no outlines. The paint has to do all the talking.',need:'French Ultramarine, Winsor Yellow, Cadmium-Free Red, Permanent Rose. A5 paper, taped. A pencil for three faint guides only.',hero:'f:bt03r1:1',steps:[
+  ['f:bt03r1:2','Mix first','Make four puddles in the lid: French Ultramarine at strength 3 (3 brushfuls of water, 2 swirls of paint), Winsor Yellow at strength 2, Cadmium-Free Red at strength 3, and a violet of Ultramarine with a touch of Permanent Rose at strength 3.',0,'Four puddles ready before the brush touches the paper.',{s:3}],
+  ['f:bt03r1:2','Three faint guides','Very lightly in pencil: one long curve for the top of the hull, one for the bottom, and a box for the cabin. Nothing else.',0,'You can barely see the lines. They only tell the paint where to go.',{p:'dry'}],
+  ['f:bt03r1:1','Stripes','Creamy load of the blue: paint the top stripe of the hull in one pass. Rinse and dab. Yellow stripe just under it, leaving a hair of white paper between them so they do not run together. Then the red, down to the bottom curve.',0,'Three clean stripes with thin white gaps. Do not go back into them.',{p:'dry',b:'creamy',s:3}],
+  ['f:bt03r1:1','Cast shadow','Juicy load of the violet: one flat shadow under the boat, wider on the right. Rinse, dab, and soften its far edge with the clean damp brush.',60,'A shadow that sits the boat on the ground: crisp by the hull, soft far away.',{p:'dry',b:'juicy',s:3}],
+  ['f:bt03r1:0','Cabin and darks','When everything is dry: the cabin in a pale blue-grey at strength 2, the windows as small dabs at strength 4, the mast as one thin stroke with the tip.',120,'Only a few darks. Leave most of the cabin white.',{p:'dry',b:'creamy',s:2}],
+  ['','Stop and look','Put the brush down and step back two metres. On the next screen, say how much you enjoyed it.',0,'A boat made of colour, with no outlines at all.']]},
+ {k:'w_boat_pw',way:'pw',t:'Boat, pen and wash',min:20,why:'The pen carries the drawing, so the washes can be quick and loose. Lines first, colour second.',need:'Your black Pentel Pointliner 0.4 or the sepia Line Maker. The same four paints as yesterday.',hero:'f:bt03r1:0',steps:[
+  ['f:bt03r1:1','Pen first','Draw the boat with the pen in slow, steady lines: hull curve, bottom curve, cabin box, mast. Let lines overshoot at the corners.',300,'Lines that wobble and overshoot look alive. Do not rub anything out.'],
+  ['f:bt03r1:1','Let the ink dry','Give the ink a minute, then touch a corner with your fingertip. No smudge means it is ready for water.',60,'Both of your pens are waterproof once dry, so the lines will not run.'],
+  ['f:bt03r1:0','Loose washes','Creamy loads at strength 2 to 3: the blue, yellow and red stripes. Let the colour slip over the lines a little; it does not need to fill them exactly.',0,'Colour a little outside the lines is the charm of pen and wash.',{p:'dry',b:'creamy',s:3}],
+  ['f:bt03r1:0','Shadow, then stop','Juicy violet for the shadow under the hull. Then stop: the pen has already done the detail.',60,'Fewer washes than yesterday. The lines carry it.',{p:'dry',b:'juicy',s:3}],
+  ['','Stop and look','Lay it beside yesterday\'s boat. On the next screen, say how much you enjoyed this one.',0,'Which one would you hang up?']]},
+ {k:'w_boat_sk',way:'sk',t:'Boat, sketch only',min:15,why:'No paint at all. Just looking and lines, which you can do anywhere: a café, a bench, the harbour.',need:'A pencil or your pen, and any paper. No paint today.',hero:'f:bt03r1:2',steps:[
+  ['f:bt03r1:2','One big shape','In one minute, draw only the outside shape of the boat, as one closed outline.',60,'One closed shape. No cabin and no stripes yet.'],
+  ['f:bt03r1:1','Add the parts','Add the cabin, the mast and the lines of the stripes. Keep the pencil moving and do not rub out.',180,'A wrong line is fine. Draw a better one on top of it.'],
+  ['f:bt03r1:0','Shade with hatching','Hatch the shadow side and the shadow on the ground: lines at about 45 degrees, 2 mm apart. Cross-hatch only the darkest part, under the hull.',240,'Three values: bare paper, single hatching, cross-hatching.'],
+  ['','Stop and look','On the next screen, say how much you enjoyed it. Three days, three ways, one boat.',0,'No paint, and it still reads as a boat.']]},
+ {k:'w_house_wc',way:'wc',t:'Santana house, watercolour only',min:20,why:'The thatched house is one big triangle. Perfect for painting with colour alone.',need:'Cerulean Blue, Yellow Ochre, Raw Umber, French Ultramarine, Permanent Sap Green, a little Cadmium-Free Red. A5 paper, taped.',hero:'f:ms02r1:1',steps:[
+  ['f:ms02r1:2','Mix first','Puddles in the lid: Cerulean at strength 1, Yellow Ochre at strength 2, Raw Umber at strength 3, French Ultramarine at strength 3, Sap Green at strength 3, and a small one of Cadmium-Free Red.',0,'Every colour ready before you start.',{s:2}],
+  ['f:ms02r1:2','Faint guides','Very lightly in pencil: the big triangle of the roof, the door, two windows.',0,'Four shapes, barely visible.',{p:'dry'}],
+  ['f:ms02r1:1','Sky around the roof','Juicy Cerulean at strength 1: a few loose patches of sky beside the roof. Leave plenty of white.',0,'Broken patches of blue, not a solid sky.',{p:'dry',b:'juicy',s:1}],
+  ['f:ms02r1:1','Thatch','Creamy Yellow Ochre over the whole roof triangle. While it still has a sheen, drag a few Raw Umber streaks downwards with the tip.',60,'Soft streaks that follow the thatch downwards.',{p:'sheen',b:'creamy',s:2}],
+  ['f:ms02r1:0','Door, trim and bush','When the roof is dry: the door in red, the window frames as thin blue lines with the tip, and one juicy green blot for a bush at a corner.',120,'Small bright notes against the big pale triangle.',{p:'dry',b:'creamy',s:3}],
+  ['','Stop and look','Step back. On the next screen, say how much you enjoyed it.',0,'A house built from colour patches only.']]},
+ {k:'w_house_pw',way:'pw',t:'Santana house, pen and wash',min:20,why:'Lines for the windows and the thatch, quick colour on top.',need:'Your pen, and the same paints as yesterday.',hero:'f:ms02r1:0',steps:[
+  ['f:ms02r1:1','Pen first','With the pen: the roof triangle, the door, the windows, then a few downward strokes for the thatch.',300,'A few thatch strokes are enough. Do not draw every straw.'],
+  ['f:ms02r1:1','Let the ink dry','Wait a minute and test a corner with your fingertip.',60,'Dry ink will not run under the wash.'],
+  ['f:ms02r1:0','Washes over the lines','Creamy Yellow Ochre on the roof, red on the door, a touch of blue in the windows, a green blot for the bush. Strength 2 to 3.',0,'Quick, loose colour. The lines hold it together.',{p:'dry',b:'creamy',s:3}],
+  ['','Stop and look','Lay it beside yesterday\'s house. On the next screen, say how much you enjoyed it.',0,'Which version feels more like you?']]},
+ {k:'w_house_sk',way:'sk',t:'Santana house, sketch only',min:15,why:'The same house in lines and hatching. Notice how quickly it comes.',need:'A pencil or your pen, and any paper.',hero:'f:ms02r1:2',steps:[
+  ['f:ms02r1:2','One big triangle','In one minute: the roof triangle and the white wall below it.',60,'Two shapes. That is already the house.'],
+  ['f:ms02r1:1','Door, windows, bush','Add the door, the windows and a scribble of bush.',180,'Keep the pen moving.'],
+  ['f:ms02r1:0','Hatch the thatch','Short downward strokes on the roof, closer together on the shadow side.',240,'The roof looks darker where the strokes are closer.'],
+  ['','Stop and look','On the next screen, say how much you enjoyed it.',0,'Six pictures done this week.']]},
+ {k:'w_pick',way:'pick',t:'Choose your way',min:10,why:'Six pictures, three ways. Pick the one you most wanted to keep doing, and the app will lead with it.',need:'This week\'s six pictures.',hero:'f:bt03r1:1',steps:[
+  ['f:bt03r1:1','Lay them out','Put all six pictures side by side. Photograph them together if you like.',0,'Do not judge the skill. Notice which one you enjoyed making.'],
+  ['f:ms02r1:1','Pick your way','On the next screen, choose the way you enjoyed most. From tomorrow, your daily lesson leads with it.',0,'There is no wrong answer. You can change it any time.']]}
+],
 unlock:{q_sea5:['b3','b5'],q_sunset15:['b7','b8']}
 };

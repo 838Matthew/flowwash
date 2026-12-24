@@ -680,3 +680,13 @@ canvas.pan{touch-action:none;cursor:grab}
 @keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 @keyframes cin{from{opacity:0}}@keyframes cout{to{opacity:0}}
 .toast{width:max-content;text-align:center}
+/* iPad held upright: lessons stack, picture on top, so nothing is squeezed */
+@media(min-width:700px) and (max-width:999px) and (orientation:portrait){
+ .lgrid{flex-direction:column!important;gap:22px}
+ .lgrid>.lhero,.lgrid>.lpair{position:static!important;flex:none!important;width:100%;max-width:640px;margin:0 auto}
+ .lgrid>.ltext{min-width:0!important;width:100%;max-width:640px;margin:0 auto}
+ .pm .pmvis{min-height:320px;max-height:46vh}
+ .pm .pmvis .pmfig .sheet,.pm .pmvis>.sheet{max-height:calc(46vh - 40px);object-fit:contain}
+ .pm .pmlist{display:none}
+ .shelf{grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:140px;gap:18px;overflow-x:auto;margin:0 -44px;padding:14px 44px 8px;scroll-snap-type:x mandatory;scroll-padding:0 44px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
+}

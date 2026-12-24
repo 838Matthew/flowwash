@@ -102,14 +102,14 @@ const nextL=()=>{for(let i=0;i<L.length;i++)if(!course[i])return i;return -1};
 const nDone=()=>Object.keys(course).length;
 
 /* ---------- Screens ---------- */
-const itemCard=(i,j)=>{const f=F[i];return `<button class="cat item" data-act="open" data-fig="${i}" style="--j:${Math.min(j,24)}"><img class="sheet" src="${TH(f)}" alt="" loading="lazy"><h3>${esc(f[1])}</h3><span>${esc(f[2])}</span></button>`};
+const itemCard=(i,j)=>{const f=F[i];return `<button class="bcard citem" data-act="open" data-fig="${i}" style="--j:${Math.min(j,24)}"><span class="bimg"><img src="${TH(f)}" alt="" loading="lazy">${drawn[f[0]]?`<i class="bok">${I.check}</i>`:''}</span><b>${esc(f[1])}</b><small>${esc(f[2])}</small></button>`};
 function results(){const q=S.q.trim().toLowerCase();if(!q)return '';const r=[];for(let i=0;i<NF&&r.length<60;i++){const f=F[i];if((f[1]+' '+f[2]+' '+CATS[f[3]][1]).toLowerCase().includes(q))r.push(i)}
 return r.length?`<p class="note" style="margin:14px 0 0">${r.length==60?'First 60 matches':r.length+' found'}</p><div class="lib figs">${r.map(itemCard).join('')}</div>`:`<p class="note" style="margin-top:14px">Nothing found for “${esc(S.q)}”.</p>`}
 function lib(){if(S.cat==null)return `<div class="scr"><h1 class="big">Library</h1><p class="lead">${NF.toLocaleString()} drawings, each at four levels.</p>
 <input class="search" type="search" placeholder="Search: boat, café, Lisbon, dancer…" data-act="q" value="${esc(S.q)}" autocomplete="off">
 <div id="res">${results()}</div>
 <div class="row" style="margin-top:16px"><button class="btn" data-act="pall">Practise everything, shuffled</button></div>
-<div class="lib cats">${CATS.map((c,i)=>{const ix=catIdx(i);if(!ix.length)return '';return `<button class="cat" data-act="cat" data-i="${i}" style="--j:${i}"><img class="sheet" src="${TH(F[ix[0]])}" alt="" loading="lazy"><h3>${c[1]}</h3><span>${ix.length} drawings · ${c[2]}</span></button>`}).join('')}</div>
+<div class="lib cats">${CATS.map((c,i)=>{const ix=catIdx(i);if(!ix.length)return '';return `<button class="bcard ccat" data-act="cat" data-i="${i}" style="--j:${i}"><span class="bimg"><img src="${TH(F[ix[0]])}" alt="" loading="lazy"></span><em>${ix.length} drawings</em><b>${c[1]}</b><small>${c[2]}</small></button>`}).join('')}</div>
 ${myList().length?`<h2 class="sub">Your paintings</h2><div class="mine">${myList().map(([id,m])=>`<button class="cat" data-act="cmpopen" data-fig="${F.findIndex(f=>f[0]==id)}"><img class="sheet" data-my="${id}" alt=""><h3 style="margin-top:2px">${esc((F.find(f=>f[0]==id)||[,''])[1])}</h3><span>${LV[m.lv]} · ${m.d.slice(8)}/${m.d.slice(5,7)}${m.sc!=null?' · '+m.sc+' of 3':''}</span></button>`).join('')}</div>`:''}
 <div class="card dl"><div style="flex:1;min-width:200px"><div class="eyebrow">Offline</div><div id="offl" class="note">Checking…</div><div class="bar" style="margin-top:10px"><i id="dlbar" style="width:0"></i></div></div><button class="btn sm" data-act="dlall" id="dlbtn">${I.dl}Download all</button></div></div>`;
 const c=CATS[S.cat],ix=catIdx(S.cat);return `<div class="scr"><button class="back" data-act="cat" data-i="-1">‹ Library</button><h1 class="big">${c[1]}</h1><p class="lead" style="margin-bottom:14px">${c[2]}. ${ix.length} drawings.</p>
@@ -132,20 +132,17 @@ ${a=='sw'?`<div class="swatches">${SWC.map(s=>`<div class="swatch" style="backgr
 
 function ex(){const f=F[S.fig],lv=S.lvSeq?S.lvSeq[S.pos]:S.lv,n=S.seq.length,nav=n>1,sl=S.dir>0?'slideL':S.dir<0?'slideR':'';S.dir=0;
 const tms=[[0,'Off'],[1,'1'],[2,'2'],[5,'5'],[10,'10'],[15,'15']];
-return `<div class="scr exs"><div class="exhead"><button class="back" data-act="close">‹ Close</button>${nav?`<span class="count">${S.lvSeq?LV[lv]+' · ':''}${S.pos+1} of ${n}</span>`:''}</div>
+return `<div class="scr exs"><div class="exhead"><button class="ib" data-act="close" aria-label="Close">${IC.x}</button>${nav?`<span class="count">${S.lvSeq?LV[lv]+' · ':''}${S.pos+1} of ${n}</span>`:''}</div>
 <div class="ex"><div class="exL"><div class="stagebox ${S.hid&&!S.reveal?'hide':''}" id="sb"><img class="sheet ${sl}" src="${IMG(f,lv)}" alt="${esc(f[1])}, ${LV[lv]}" draggable="false">${S.grid?'<div class="g3" id="g3"></div>':''}
 <button class="fsbtn" data-act="fs" aria-label="Full screen">${I.expand}</button>
 ${S.sprint?`<div class="sprint"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-dasharray="150.8" id="spc" style="stroke-dashoffset:${150.8*(1-S.sleft/S.sprint)}"/></svg><span id="spv">${S.sleft}</span></div>`:''}</div>
-${nav?`<div class="nav"><button class="btn ghost" data-act="prev" aria-label="Previous drawing">‹ Previous</button><button class="btn" data-act="next" aria-label="Next drawing">Next ›</button></div>`:''}
-<button class="btn ghost full" id="peek" style="margin-top:10px;${S.hid&&!S.reveal?'':'display:none'}">Hold to peek</button>
-<button class="btn ghost full sqb" style="margin-top:10px">Hold to squint</button></div>
+<div class="exbar">${nav?`<button class="rb" data-act="prev" aria-label="Previous drawing">${IC.back}</button>`:'<i></i>'}<div class="exmid"><button class="pill" id="peek" style="${S.hid&&!S.reveal?'':'display:none'}">Hold to peek</button><button class="pill sqb">${IC.eye}<span>Hold to squint</span></button></div>${nav?`<button class="rb fw" data-act="next" aria-label="Next drawing">${IC.back}</button>`:'<i></i>'}</div></div>
 <div class="exR"><div class="eyebrow">${CATS[f[3]][1]}</div><h1 class="big exT">${esc(f[1])}</h1><p class="note" style="margin:4px 0 16px">${esc(f[2])}</p>
 ${S.lvSeq?'':seg('lv',LV.map((l,i)=>[i,l]),lv,'lv','wide')}
 <p class="note" style="margin:10px 0 16px"><b style="color:var(--ink)">${LV[lv]}.</b> ${LD[lv]}</p>
 ${S.sprint?`<div class="card panel"><div class="eyebrow">Sprint</div><p class="note" style="margin:4px 0 10px">A new drawing every ${S.sprint<60?S.sprint+' seconds':S.sprint/60+' min'}. Keep the pen moving.</p><button class="btn full" data-act="spstop">${S.run?'Pause':'Resume'}</button><div class="sw" style="padding-bottom:0;margin-top:12px"><span>Thirds grid</span><input class="tg" type="checkbox" data-act="grid" ${S.grid?'checked':''} aria-label="Thirds grid"></div></div>`
-:`<div class="card panel"><div class="eyebrow">Timer</div><div class="timer" id="tmv">${S.tm?fmt(S.run?S.left:S.tm*60):'Off'}</div>
-<div style="margin:12px 0">${seg('tm',tms,S.tm,'tm','wide')}</div>
-${S.tm?`<button class="btn full" data-act="go">${S.run?'Stop':'Start'}</button>`:''}
+:`<div class="card panel exset"><div class="tmhead"><div><div class="eyebrow">Timer</div>${S.tm?`<div class="timer" id="tmv">${fmt(S.run?S.left:S.tm*60)}</div>`:`<p class="note" style="margin:4px 0 0">Pick minutes to time yourself.</p>`}</div>${S.tm?`<button class="btn sm tmgo" data-act="go">${S.run?'Stop':IC.play+'Start'}</button>`:''}</div>
+<div style="margin:12px 0 4px">${seg('tm',tms,S.tm,'tm','wide')}</div>
 <div class="sw"><span>Flash and hide<br><span class="note">Shows 5s, hides 8s. Stops you tracing.</span></span><input class="tg" type="checkbox" data-act="flash" ${S.flash?'checked':''} aria-label="Flash and hide"></div>
 <div class="sw"><span>Thirds grid<br><span class="note">Lines over the drawing to place the big shapes.</span></span><input class="tg" type="checkbox" data-act="grid" ${S.grid?'checked':''} aria-label="Thirds grid"></div>
 <div class="sw" style="padding-bottom:0"><span>Always reveal<br><span class="note">Keep it visible, no hiding.</span></span><input class="tg" type="checkbox" data-act="rev" ${S.reveal?'checked':''} aria-label="Always reveal"></div></div>`}
@@ -165,16 +162,17 @@ function hardest(){const c={};Object.entries(RATE).forEach(([id,r])=>{const f=F.
  let best=null;Object.entries(c).forEach(([k,v])=>{if(v[0]>=2&&v[1]/v[0]>=.4&&(!best||v[1]/v[0]>best[1]))best=[+k,v[1]/v[0]]});return best}
 function heat(){const t=todayD(),start=addD(t,-7*12-((t.getDay()+6)%7));let h='';for(let i=0;i<7*13;i++){const d=addD(start,i);if(d>t)break;const k=dk(d);h+=`<i class="${done[k]?'on':''} ${k==dk(t)?'now':''}" title="${k}"></i>`}return h}
 function you(){const st=streak(),bs=bestStreak(),cnt=Object.keys(drawn).length,ml=myList(),aa=attAll(),ins=insight(),hd=hardest(),lb=load('fw.backup',null);
-const first=ml[ml.length-1],last=ml[0];
+const first=ml[ml.length-1],last=ml[0],fresh=!st&&!bs&&!cnt&&!aa.length&&!ml.length;
 const percat=CATS.map((c,i)=>{const ix=catIdx(i);const n=ix.filter(j=>drawn[F[j][0]]).length;return [c,ix.length,n,i]}).filter(x=>x[1]);
 return `<div class="scr"><h1 class="big">You</h1><p class="lead">Every drawing you make, and what to work on next.</p>
-<div class="stats ystats"><div class="card stat"><b>${st}</b><span>day streak</span></div><div class="card stat"><b>${bs}</b><span>best streak</span></div><div class="card stat"><b>${cnt}</b><span>drawings done</span></div><div class="card stat"><b>${aa.length||ml.length}</b><span>paintings saved</span></div></div>
-<div class="card panel" style="margin-top:14px"><div class="eyebrow">Last 13 weeks</div><div class="heat">${heat()}</div><p class="note" style="margin:8px 0 0">Each square is a day. Filled means you painted. Level now: <b style="color:var(--ink)">${LV[S.lv]}</b>.</p></div>
-<h2 class="sub">Postcard albums</h2><p class="note" style="margin:0 0 14px">Every drawing you mark as drawn becomes a postcard. Fill an album to finish a collection.</p>${shelf()}
+${fresh?`<div class="hero2 yhero"><div class="hpic"><img src="img/lsn/qsea-4.webp" alt=""></div><div class="hbody2"><div class="eyebrow acc">Your wall</div><h2>Your first painting goes here</h2><p>Every drawing and painting you finish lands on this page, beside the picture you painted from.</p><button class="btn full big2" data-act="bgo">${IC.play}Start painting</button></div></div>`
+:`<div class="ysum">${[[st,st==1?'day streak':'day streak'],[bs,'best streak'],[cnt,cnt==1?'drawing':'drawings'],[aa.length||ml.length,(aa.length||ml.length)==1?'painting':'paintings']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+<div class="card panel yheat"><div class="shead"><div class="eyebrow">Last 13 weeks</div><span class="note">Level: <b style="color:var(--ink)">${LV[S.lv]}</b></span></div><div class="heat">${heat()}</div></div>`}
+<div class="shead ysh"><h2 class="sub">Postcard albums</h2><span class="note">${albums().reduce((t,a)=>t+aStats(a).n,0)} collected</span></div><p class="note" style="margin:0 0 4px">Every drawing you mark as drawn becomes a postcard.</p>${shelf()}
 ${aa.length>1?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-att="${esc(aa[aa.length-1].k)}" alt=""><figcaption>First · ${ddmm(aa[aa.length-1].d)}</figcaption></figure><figure><img class="sheet" data-att="${esc(aa[0].k)}" alt=""><figcaption>Latest · ${ddmm(aa[0].d)}</figcaption></figure></div>`:''}
 ${!aa.length&&first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
-<h2 class="sub">What to work on</h2>
-${ins?`<div class="card panel">${['Darks in the right places','Whites kept','Big shape right'].map((q,i)=>`<div class="hb"><span>${q}</span><div class="bar"><i style="width:${Math.round(ins.hit[i]*100)}%"></i></div><b>${Math.round(ins.hit[i]*100)}%</b></div>`).join('')}
+${fresh?'':`<h2 class="sub">What to work on</h2>`}
+${fresh?'':ins?`<div class="card panel">${['Darks in the right places','Whites kept','Big shape right'].map((q,i)=>`<div class="hb"><span>${q}</span><div class="bar"><i style="width:${Math.round(ins.hit[i]*100)}%"></i></div><b>${Math.round(ins.hit[i]*100)}%</b></div>`).join('')}
 <p class="note" style="margin:12px 0 12px">From your last ${ins.n} marked ${ins.n==1?'painting':'paintings'}. Your weak spot is <b style="color:var(--ink)">${FIX[ins.w][1].toLowerCase()}</b>. ${FIX[ins.w][2]}</p><button class="btn sm" data-act="lsn" data-i="${FIX[ins.w][0]}">Practise ${FIX[ins.w][1].toLowerCase()}</button></div>`
 :`<div class="card panel"><p class="note" style="margin:0">Photograph a painting with <b style="color:var(--ink)">Compare</b> and tick the three checks. After one or two, this shows your weak spot and the lesson that fixes it.</p></div>`}
 ${hd?`<div class="card more" style="margin-top:12px"><div><h3>${CATS[hd[0]][1]} feel hard</h3><span class="note">You rated ${Math.round(hd[1]*100)}% of them hard. Try a few one level looser.</span></div><button class="btn ghost sm" data-act="hardgo" data-i="${hd[0]}">Practise 5</button></div>`:''}
@@ -228,10 +226,10 @@ function card(it){const g=it.got,d=typeof g=='string'?g:dk(todayD()),f=it.f,m=f&
 function leafHTML(a,pg){const its=a.items.slice(pg*PER,pg*PER+PER);
  return `<div class="leaf2"><div class="pgno">${pg+1}</div>${its.map(it=>`<div class="pk ${it.got?'got':''}" data-id="${esc(it.id)}">${it.got?card(it):`<div class="pghost"><img src="${it.th}" alt="" draggable="false"><span>${esc(it.title)}</span></div>`}<div class="slv"></div></div>`).join('')}${'<div class="pk blank"><div class="slv"></div></div>'.repeat(PER-its.length)}</div>`}
 function album(){const a=albBy(S.alb)||albums()[0],s=aStats(a),pages=Math.max(1,Math.ceil(s.N/PER)),pg=Math.min(S.apg||0,pages-1),pc=s.N?s.n/s.N*100:0;
- return `<div class="scr albs"><div class="exhead"><button class="back" data-act="albx">‹ You</button><button class="chip" data-act="albdemo">Preview the animations</button></div>
+ return `<div class="scr albs"><div class="exhead"><button class="back" data-act="albx">‹ You</button></div>
 <div class="albhead"><div><div class="eyebrow">${a.key=='M'?'Masters course':'Postcard album'}</div><h1 class="big title" style="font-weight:500">${esc(a.name)}</h1><p class="note" style="margin:0">${s.n} of ${s.N} collected. ${a.key=='M'?'Finish a Masters lesson to earn its postcard.':a.key=='C'?'Finish a lesson to earn its postcard.':'Mark a drawing as drawn to earn its postcard.'} Tap a card to lift it out. Drag the corner to turn.</p></div><div class="ring ringbig" style="--p:${pc};--h:${a.hue}"><span>${Math.round(pc)}%</span></div></div>
 <div class="folio2" id="folio" style="--c:${a.hue}"><div class="leafbox" id="leafbox">${leafHTML(a,pg)}</div>${S.albOpen?`<div class="acover" id="acover"><div class="acv" style="background-image:url(img/alb/cover-${a.cov}.webp);filter:${a.fl||'none'}"></div><div class="aplate"><span>${a.key=='M'?'The':'Postcards'}</span><b>${esc(a.name)}</b></div></div>`:''}<div class="curlhint"></div></div>
-<div class="pgnav"><button class="chip" data-act="apg" data-i="-1" aria-label="Previous page">‹</button><span class="count" id="pgc">Page ${pg+1} of ${pages}</span><button class="chip" data-act="apg" data-i="1" aria-label="Next page">›</button></div></div>`}
+<div class="pgnav"><button class="chip" data-act="apg" data-i="-1" aria-label="Previous page">‹</button><span class="count" id="pgc">Page ${pg+1} of ${pages}</span><button class="chip" data-act="apg" data-i="1" aria-label="Next page">›</button></div><button class="tlink" data-act="albdemo">${IC.play}See how a postcard is earned</button></div>`}
 function openCover(){const c=$('#acover');S.albOpen=false;if(!c){arrive();return}
  const a=albBy(S.alb),P=PLATE[a.cov],W=c.clientWidth,H=c.clientHeight,r=a.cov=='ochre'?721/600:731/600,bh=W*r,oy=H-bh,pl=c.querySelector('.aplate');
  let y=oy+bh*(P[1]+P[3])/2;if(y<H*.18)y=H*.36;else{pl.style.width=W*(P[2]-P[0])+'px';pl.style.minWidth='0';pl.style.height=bh*(P[3]-P[1])+'px';pl.style.padding='0';pl.style.display='flex';pl.style.flexDirection='column';pl.style.justifyContent='center'}pl.style.top=y+'px';pl.style.left=W*(P[0]+P[2])/2+'px';
@@ -318,7 +316,14 @@ const PAINT={"Cadmium-Free Yellow Pale":'#f7e15a',"Winsor Yellow":'#f6d300',"Win
 function paintChips(s){const seen=new Set(),out=[];for(const [k,v] of Object.entries(PAINT)){if(s.includes(k)){const nm=k=='Ultramarine'?'French Ultramarine':k=='Cerulean'?'Cerulean Blue':k=='Sap Green'?'Permanent Sap Green':k;if(seen.has(v))continue;if(k=='Ultramarine'&&s.includes('French Ultramarine'))continue;seen.add(v);out.push(`<span class="pchip"><i style="background:${v}"></i>${nm}</span>`)}}return out.length?`<div class="pchips">${out.join('')}</div>`:''}
 function limg(sp){if(!sp)return '';if(sp.startsWith('b:'))return `img/bas/${sp.slice(2)}.webp`;if(sp.startsWith('f:')){const [,id,lv]=sp.split(':');const f=F.find(x=>x[0]==id);return f?IMG(f,+lv):''}return `img/lsn/${sp}.webp`}
 const LK=()=>S.lk=='m'?MS[S.li]:S.lk=='b'?BX[S.li]:S.lk=='q'?QX[S.li]:LS[S.li];
-const stepsOf=(k,i)=>k=='m'?MS[i].steps.map((s,n)=>[`${MS[i].k}-${n+1}`].concat(s)):k=='b'?BX[i].steps:k=='q'?QX[i].steps:LS[i].steps;
+const stepsOf=(k,i)=>k=='m'?MS[i].steps.map((s,n)=>auto([`${MS[i].k}-${n+1}`].concat(s))):k=='b'?BX[i].steps:k=='q'?QX[i].steps:LS[i].steps.map(auto);
+/* Paper / Brush / Strength chips for course and Masters steps, read from the step's own words */
+const TAGC=new Map();function auto(st){if(st[5])return st;if(TAGC.has(st[2]))return st.concat([TAGC.get(st[2])]);const t=st[2].toLowerCase(),o={};
+ if(/\b(wash|paint|brush|water|colour|strength|puddle|wet|ultramarine|sienna|ochre|cerulean|rose|gray|grey|green|yellow|orange)\b/.test(t)&&!/^(draw|sketch|with a pencil|in pencil)/.test(t)){
+ if(/wet the (whole )?(paper|sky|sheet)|wet paper|while (it is |still )?wet|still wet|into the wet|wet.in.wet/.test(t))o.p='wet';else if(/shine (just )?(starts to )?go|sheen|loses its shine/.test(t))o.p='sheen';else if(/still damp|damp paper/.test(t))o.p='damp';else if(/when (it is |completely |fully )?dry|once (it is )?dry|dry paper|bone dry|on dry/.test(t))o.p='dry';
+ if(/creamy|thick paint/.test(t))o.b='creamy';else if(/damp brush|thirsty brush|dry brush|drybrush|\blift (it|the|out|off)/.test(t))o.b='damp';else if(/juicy|loaded|full brush|float in|flood|drop in/.test(t))o.b='juicy';
+ const m=t.match(/strength (\d)/);if(m)o.s=+m[1];else if(/\bwhisper\b/.test(t))o.s=1;else if(/\bpale\b/.test(t))o.s=2;else if(/\brich\b/.test(t))o.s=5}
+ const r=Object.keys(o).length?o:null;TAGC.set(st[2],r);return st.concat([r])}
 const isDone=(k,i)=>k=='m'?!!MAST[MS[i].k]:k=='b'?!!BAS[BX[i].k]:k=='q'?!!BAS[QX[i].k]:!!course[i];
 const ttl=(k,i)=>k=='m'?MS[i].n:k=='b'?BX[i].t:k=='q'?QX[i].t:L[i][0];
 function lintro(){const k=S.lk,i=S.li,o=LK(),st=stepsOf(k,i),hero=heroOf(k,i,o),bq=k=='b'||k=='q',qn=k=='q'?qNeed(o.k):0;
@@ -370,7 +375,7 @@ const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/>
  learn:'<svg class="i" viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg>',
  photo:'<svg class="i" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 012-2h2.5l1.5-2h5l1.5 2h2.5a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/></svg>'};
-function tabbar(){return `<nav class="tabbar" aria-label="Tabs">${TABS.map(t=>`<button class="tab ${S.scr==t[0]?'on':''}" data-act="scr" data-i="${t[0]}" ${S.scr==t[0]?'aria-current="page"':''}>${IC[t[0]]}<span>${t[1]}</span></button>`).join('')}</nav>`}
+function tabbar(){const pop=S._tab&&S._tab!=S.scr;S._tab=S.scr;return `<nav class="tabbar" aria-label="Tabs">${TABS.map(t=>`<button class="tab ${S.scr==t[0]?'on'+(pop?' pop':''):''}" data-act="scr" data-i="${t[0]}" ${S.scr==t[0]?'aria-current="page"':''}>${IC[t[0]]}<span>${t[1]}</span></button>`).join('')}</nav>`}
 function heroOf(k,i,o){return k=='m'?`img/lsn/${o.k}-4.webp`:k=='b'?limg(o.see):limg(o.hero)}
 function paintOf(txt){for(const [n,c] of Object.entries(PAINT))if(txt.includes(n))return c;return '#2b3f9e'}
 /* a step with no picture gets a recipe, never an empty box */
@@ -393,7 +398,7 @@ ${tm&&!tInVis?`<button class="ltimer" data-act="ltimer" data-i="${tm}" id="ltime
 <ol class="pmlist">${st.map((x,j)=>`<li class="${j<n?'on':j==n?'cur':''}"><span>${j<n?I.check:j+1}</span>${esc(x[1])}</li>`).join('')}</ol>
 <div class="pmnav"><button class="pmback" data-act="lprev" aria-label="Previous step">${IC.back}</button><button class="btn pmnext" data-act="lnext">${n==st.length-1?(k=='b'||k=='q'?"I've painted it":'Your turn'):'Next step'}</button></div></div></div></div>`}
 function lDone(k,i,o,st){const hero=heroOf(k,i,o)||limg(st[st.length-1][0]),key='L:'+k+':'+(k=='m'?o.k:k=='b'||k=='q'?o.k:i),bq=k=='b'||k=='q';
- const pair=`<div class="lpair"><figure><img class="sheet" src="${hero}" alt="" data-act="lzoom"><figcaption>Example</figcaption></figure><figure><label class="lmine" id="lmine"><img class="sheet" data-lk="${key}" alt="" hidden><span>${I.cam||'<svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'}${attOf(key).length?'Add another photo':'Add a photo of yours'}</span><input type="file" accept="image/*" capture="environment" data-lk="${key}" hidden></label><figcaption>Yours</figcaption></figure></div>`;
+ const pair=`<div class="lpair"><figure><img class="sheet" src="${hero}" alt="" data-act="lzoom"><figcaption>Example</figcaption></figure><figure><label class="lmine" id="lmine"><img class="sheet" data-lk="${key}" alt="" hidden><span>${I.cam||'<svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'}${attOf(key).length?'Add another photo':'Photograph yours'}</span><input type="file" accept="image/*" capture="environment" data-lk="${key}" hidden></label><figcaption>Yours</figcaption></figure></div>`;
  if(!bq){const go=k=='m'?o.go:L[i][4]||'';
   return `<div class="scr lsn lstepS pm">${pmTop(st,st.length,true)}<div class="lgrid">${pair}<div class="ltext">${attStrip(key,S.lattK||(attOf(key)[0]||{}).k,'Your attempts')}<div class="eyebrow acc">Your turn</div><h1 class="pmh">${k=='m'?'Now paint your own':'Now practise'}</h1><p class="pmt">${esc(k=='m'?o.your:'Put it into practice with fresh subjects, at the right level and time.')}</p>
 ${go?`<button class="btn ghost full" data-act="lgo2">${go.startsWith('p:')?(()=>{const [,c,lv,tm,nn]=go.split(':');return `Practise: ${nn} ${nn==1?'drawing':'drawings'} at ${LV[+lv]}, ${tm} min`})():go.startsWith('ph')?'Open the photo tool':go.startsWith('sp')?'Start the sprint':go=='lad'?'Start the ladder':go=='sw'?'Back to the strips':'Practise'}</button>`:''}
@@ -456,10 +461,10 @@ function learn(){const nl=nextL(),bi=bNext();
 <div class="shead"><h2 class="sub">Basics</h2><span class="note">16 exercises · ${bi<0?'all done':'start here'}</span></div>
 ${BASICS.stages.map((s,si)=>`<div class="eyebrow stg">${si+1} · ${s.t}</div><div class="hscroll">${BX.map((x,j)=>x.stage==si?bThumb(x,j):'').join('')}</div>`).join('')}
 <div class="shead"><h2 class="sub">Quick loose landscapes</h2><span class="note">Unlock as you go</span></div>
-<div class="hscroll q">${QX.map((x,j)=>{const n=qNeed(x.k);return `<button class="qcard" data-act="qsn" data-i="${j}"><span class="qimg"><img src="${limg(x.hero)}" alt="" loading="lazy"><i>${x.min} MIN</i></span><b>${esc(x.t)}</b><em>${BAS[x.k]?'Done':n?'Opens after '+n+' more basics · try anyway':'Open'}</em></button>`}).join('')}</div>
+<div class="hscroll q">${QX.map((x,j)=>{const n=qNeed(x.k);return `<button class="qcard" data-act="qsn" data-i="${j}"><span class="qimg"><img src="${limg(x.hero)}" alt="" loading="lazy"><i>${x.min} MIN</i></span><b>${esc(x.t)}</b><em>${BAS[x.k]?'Done':n?I.lock+' After '+n+' more basics':'Ready to paint'}</em></button>`}).join('')}</div>
 <div class="shead"><h2 class="sub">The 30-day course</h2><span class="note">${nDone()} of 30 done</span></div>
 ${nl<0?'':`<button class="lrow card tap" data-act="lsn" data-i="${nl}"><span><em class="eyebrow">${nDone()?'Up next':'Start here'} · Day ${nl+1}</em><b>${esc(L[nl][0])}</b><small>${esc(L[nl][2])}</small></span>${I.arrow}</button>`}
-<div class="weeks">${WEEKS.map((w,wi)=>`<div class="week"><div class="eyebrow">Week ${wi+1}</div><h2>${w}</h2><div class="lessons">${L.map((l,i)=>WK(i)!=wi?'':`<button class="card tap lesson ${course[i]?'done':''} ${i==nl?'next':''}" data-act="lsn" data-i="${i}" style="--j:${i%8}"><span class="n">${course[i]?I.check:i+1}</span><div><div class="eyebrow">Day ${i+1}${course[i]?' · done':i==nl?' · up next':''}</div><h3>${l[0]}</h3><p>${l[1]}</p></div></button>`).join('')}</div></div>`).join('')}</div>
+<div class="weeks">${WEEKS.map((w,wi)=>{const ix=L.map((l,i)=>i).filter(i=>WK(i)==wi),nd=ix.filter(i=>course[i]).length,cur=WK(nl<0?0:nl)==wi;return `<details class="week" ${cur?'open':''}><summary><span><em class="eyebrow">Week ${wi+1} · ${nd?nd+' of '+ix.length+' done':ix.length+' days'}</em><b>${w}</b></span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lessons">${L.map((l,i)=>WK(i)!=wi?'':`<button class="card tap lesson ${course[i]?'done':''} ${i==nl?'next':''}" data-act="lsn" data-i="${i}" style="--j:${i%8}"><span class="n">${course[i]?I.check:i+1}</span><div><div class="eyebrow">Day ${i+1}${course[i]?' · done':i==nl?' · up next':''}</div><h3>${l[0]}</h3><p>${l[1]}</p></div></button>`).join('')}</div></details>`}).join('')}</div>
 ${mastersRow()}
 <h2 class="sub">Drills</h2><p class="note" style="margin:0">Short, repeatable warm-ups.</p>
 <div class="drills">${DR.map((d,j)=>`<button class="card tap drill" data-act="drill" data-i="${j}" style="--j:${j}"><div class="eyebrow">${d[1]}</div><h3>${d[0]}</h3><p>${d[2]}</p></button>`).join('')}</div>
@@ -542,7 +547,7 @@ const vN=()=>Math.max(2,Math.min(5,+S.ph.n||3));
 function photo(){phInit();const p=S.ph,n=vN();const g=(k,l)=>seg('ph'+k,l,p[k],'ph','').replace(/data-act="ph"/g,`data-act="ph" data-k="${k}"`);const vv='vlw'.includes(p.view);
 const views=[['c','Colour'],['g','Grey'],['v','Values'],['l','Lines'],['w','Washes']];
 const fsbar=S.phfs?`<div class="vsfs">${g('view',views)}${vv?g('n',[['2','2'],['3','3'],['4','4'],['5','5']]):''}<button class="chip" data-act="phfs">Done</button></div>`:'';
-return `<div class="scr phs"><h1 class="big">Photo</h1><p class="lead">Turn any photo into a clear value plan for line and wash.</p>
+return `<div class="scr phs ${p.src?'':'nophoto'}"><h1 class="big">Photo</h1><p class="lead">Turn any photo into a clear value plan for line and wash.</p>
 <div class="ex"><div class="exL">${p.src?`<div class="${S.phfs?'phfs':''}" id="phwrap">${fsbar}
 <div class="vsview" id="vsv"><div class="vsstage" id="vss"><canvas id="cv"></canvas><div class="gridov" id="gov"></div></div>
 <div class="loupe" id="loupe"><canvas id="lc" width="300" height="300"></canvas><div class="lt" id="lt"></div></div>
@@ -550,7 +555,10 @@ return `<div class="scr phs"><h1 class="big">Photo</h1><p class="lead">Turn any 
 <div class="vleg" id="vleg"></div>
 <div class="row phrow" style="justify-content:center;margin-top:6px"><button class="btn ghost sm" id="cmp">Hold for original</button><button class="chip ${VS.crop?'on':''}" data-vs="crop">${VS.crop?'Done cropping':'Crop for paper'}</button>${S.phfs?'':`<button class="chip" data-act="phfs">${I.expand} Full screen</button>`}</div></div>
 <p class="note" id="cap"></p><p class="note vshelp">Pinch or double-tap to zoom in. Press and hold anywhere to read its value. Tap a shape, or a value below, to see every part with that value.</p>`
-:`<div class="empty">No photo yet<label class="btn" style="cursor:pointer">Choose a photo<input type="file" accept="image/*" data-act="file" style="display:none"></label><button class="btn ghost" data-act="sample">Try a sample</button></div>`}</div>
+:`<div class="phempty"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fv3" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".2 .58 .95"/><feFuncG type="discrete" tableValues=".2 .56 .93"/><feFuncB type="discrete" tableValues=".21 .54 .89"/></feComponentTransfer></filter></svg>
+<div class="phdemo"><img src="img/lsn/qsun-4.webp" alt=""><img class="v3" src="img/lsn/qsun-4.webp" alt=""><i></i><span class="l">Photo</span><span class="r">3 values</span></div>
+<h3>See the lights, middles and darks</h3><p class="note">Pick any photo. It becomes three to five simple values you can paint from.</p>
+<div class="row"><label class="btn" style="cursor:pointer">Choose a photo<input type="file" accept="image/*" data-act="file" style="display:none"></label><button class="btn ghost" data-act="sample">Try a sample</button></div></div>`}</div>
 <div class="exR">${p.src?`<label class="btn ghost sm" style="margin-bottom:14px;cursor:pointer">Change photo<input type="file" accept="image/*" data-act="file" style="display:none"></label>`:''}
 <div class="ctl"><div class="eyebrow">View</div>${g('view',views)}</div>
 ${vv?`<div class="ctl"><div class="eyebrow">How many values</div>${g('n',[['2','2'],['3','3'],['4','4'],['5','5']])}</div>
@@ -724,7 +732,7 @@ let myImg=new Image(),myOK=false,refImg=new Image();
 function rectFor(im,ar,v){const iw=im.naturalWidth,ih=im.naturalHeight;let sw=iw,sh=iw/ar;if(sh>ih){sh=ih;sw=ih*ar}sw/=v.z;sh/=v.z;let sx=v.cx*iw-sw/2,sy=v.cy*ih-sh/2;sx=Math.max(0,Math.min(iw-sw,sx));sy=Math.max(0,Math.min(ih-sh,sy));v.cx=(sx+sw/2)/iw;v.cy=(sy+sh/2)/ih;return[sx,sy,sw,sh]}
 const CHECKS=['Darkest darks in the same places','Whites of the paper kept','Biggest shape the right size and angle'];
 function cmp(){const f=F[S.fig],c=S.cv,m=MY[f[0]]||{},at=attGet(f[0],S.attK),ck=(at&&at.ck)||m.ck||[],na=attOf(f[0]).length;
-return `<div class="scr cmps"><div class="exhead"><button class="back" data-act="cmpclose">‹ Back to the drawing</button><span class="count">${esc(f[1])} · ${LV[S.lv]}</span></div>
+return `<div class="scr cmps"><div class="exhead"><button class="back" data-act="cmpclose">‹ Drawing</button><span class="count">${esc(f[1])} · ${LV[S.lv]}</span></div>
 <h1 class="big">Compare</h1><p class="lead" style="margin-bottom:14px">Drag and pinch your photo to line it up with the reference.</p>
 <div class="row" style="margin-bottom:14px">${seg('cvm',[['side','Side by side'],['over','Overlay']],c.mode,'cv').replace(/data-act="cv"/g,'data-act="cv" data-k="mode"')}${seg('cvv',[['0','Colour'],['3','3 values'],['2','Shapes']],c.val,'cv').replace(/data-act="cv"/g,'data-act="cv" data-k="val"')}</div>
 ${c.mode=='side'?`<div class="pair"><figure><canvas id="cr" width="800" height="600"></canvas><figcaption>Reference</figcaption></figure><figure><canvas id="cm" width="800" height="600" class="pan"></canvas><figcaption>Yours</figcaption></figure></div>`
@@ -734,7 +742,7 @@ ${na?`<div class="cmpatt">${attStrip(f[0],S.attK,at?`Showing ${at.k==attOf(f[0])
 ${CHECKS.map((q,i)=>`<div class="sw"><span>${i+1}. ${q}</span><input class="tg" type="checkbox" data-act="ck" data-i="${i}" ${ck[i]?'checked':''} aria-label="${q}"></div>`).join('')}
 <p class="note" id="ckmsg" style="margin:10px 0 0">${ckMsg(ck)}</p></div>
 <div class="row" style="margin-top:14px"><label class="btn ghost" style="cursor:pointer">Add another photo<input type="file" accept="image/*" data-act="mine" style="display:none"></label><button class="chip" data-act="cvreset">Reset position</button>${at?'<button class="chip" data-act="attdel">Remove this photo</button>':''}</div></div>`}
-function ckMsg(ck){const n=ck.filter(Boolean).length,miss=CHECKS.findIndex((q,i)=>!ck[i]);return n==3?'3 of 3. Try the next level looser.':`${n} of 3. Next time, just work on: ${CHECKS[miss].toLowerCase()}.`}
+function ckMsg(ck){const n=ck.filter(Boolean).length,miss=CHECKS.findIndex((q,i)=>!ck[i]);return n==0?'Squint at both, then tick what matches.':n==3?'3 of 3. Try the next level looser.':`${n} of 3. Next time, just work on: ${CHECKS[miss].toLowerCase()}.`}
 function drawCmp(fast){if(!myOK)return;const c=S.cv,sig=c.val=='0'?0:1.4;
 const paint=(cv,im,v,alpha)=>{const x=cv.getContext('2d',{willReadFrequently:true});const r=v?rectFor(im,cv.width/cv.height,v):[0,0,im.naturalWidth,im.naturalHeight];x.globalAlpha=alpha==null?1:alpha;x.imageSmoothingQuality='high';x.drawImage(im,...r,0,0,cv.width,cv.height);x.globalAlpha=1;return x};
 if(c.mode=='side'){const a=$('#cr'),b=$('#cm');if(!a||!b)return;if(refImg.complete&&refImg.naturalWidth){const x=paint(a,refImg,null);procCtx(x,a.width,a.height,c.val,sig,0)}const y=paint(b,myImg,c);procCtx(y,b.width,b.height,c.val,sig,0)}

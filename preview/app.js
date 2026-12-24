@@ -177,6 +177,7 @@ ${fresh?'':ins?`<div class="card panel">${['Darks in the right places','Whites k
 :`<div class="card panel"><p class="note" style="margin:0">Photograph a painting with <b style="color:var(--ink)">Compare</b> and tick the three checks. After one or two, this shows your weak spot and the lesson that fixes it.</p></div>`}
 ${hd?`<div class="card more" style="margin-top:12px"><div><h3>${CATS[hd[0]][1]} feel hard</h3><span class="note">You rated ${Math.round(hd[1]*100)}% of them hard. Try a few one level looser.</span></div><button class="btn ghost sm" data-act="hardgo" data-i="${hd[0]}">Practise 5</button></div>`:''}
 ${aa.length?attWall(aa):ml.length?`<h2 class="sub">All your paintings</h2><div class="lib figs">${ml.map(([id,m],j)=>`<button class="cat" data-act="cmpopen" data-fig="${F.findIndex(f=>f[0]==id)}" style="--j:${Math.min(j,20)}"><img class="sheet" data-my="${id}" alt=""><h3 style="margin-top:2px">${esc((F.find(f=>f[0]==id)||[,''])[1])}</h3><span>${LV[m.lv]} · ${ddmm(m.d)}</span></button>`).join('')}</div>`:''}
+<h2 class="sub">Appearance</h2><div class="card panel"><p class="note" style="margin:0 0 12px">Gallery dark, chalk, or follow your device.</p>${seg('theme',[['grey','Dark'],['chalk','Chalk'],['auto','Auto']],load('fw.theme','grey'),'theme','wide')}</div>
 <h2 class="sub">Backup</h2><div class="card panel"><p class="note" style="margin:0 0 12px">Saves your streak, course, ratings, settings and painting photos to one file. Keep it in Files or iCloud Drive. If anything goes wrong, Restore puts it all back.</p>
 <div class="row"><button class="btn sm" data-act="bk">Back up now</button><label class="btn ghost sm" style="cursor:pointer">Restore from file<input type="file" accept=".json,application/json" data-act="rs" style="display:none"></label></div>
 <p class="note" id="bkmsg" style="margin:12px 0 0">${lb?'Last backup: '+lb.slice(8)+'/'+lb.slice(5,7)+'/'+lb.slice(0,4)+'.':'No backup yet.'} <span id="pst"></span></p></div></div>`}
@@ -472,7 +473,7 @@ ${needBackup()?`<div class="card more"><div><h3>Back up your progress</h3><span 
 ${bx&&nl>=0?`<button class="lrow card tap" data-act="lsn" data-i="${nl}"><span><em class="eyebrow">Course · Day ${nl+1} of 30</em><b>${esc(L[nl][0])}</b><small>${esc(L[nl][1])}</small></span>${I.arrow}</button>`:''}
 ${B?`<div class="badges">${B}</div>`:''}
 <div class="card more"><div><h3>Want more?</h3><span class="note">${NF.toLocaleString()} drawings, one after another.</span></div><button class="btn ghost sm" data-act="pall">Practise freely</button></div>
-<div class="card more" style="flex-direction:column;align-items:stretch"><div><h3>Appearance</h3><span class="note">Gallery dark, chalk, or follow your device.</span></div>${seg('theme',[['grey','Dark'],['chalk','Chalk'],['auto','Auto']],load('fw.theme','grey'),'theme','wide')}</div></div>`}
+</div>`}
 function bThumb(x,j){return `<button class="bcard ${BAS[x.k]?'done':''} ${j==bNext()?'next':''}" data-act="bsn" data-i="${j}" style="--j:${j%8}"><span class="bimg"><img src="${limg(x.see)}" alt="" loading="lazy">${BAS[x.k]?`<i class="bok">${I.check}</i>`:''}</span><em>${j+1} · ${j==bNext()?'Up next · ':''}${x.min} min</em><b>${esc(x.t)}</b></button>`}
 function learn(){const nl=nextL(),bi=bNext();
  return `<div class="scr learn2"><h1 class="big">Learn</h1>

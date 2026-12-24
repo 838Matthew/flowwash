@@ -646,3 +646,10 @@ canvas.pan{touch-action:none;cursor:grab}
  .pm:not(.pmdone) .pmnav{margin-top:auto;padding-top:12px}
 }
 .pmrec em{text-wrap:balance}
+.phs .ctl .seg{display:flex;width:100%}.phs .ctl .sg{flex:1;padding:0 6px;min-width:0}
+.need .pchips{margin-top:10px}
+.lhero:not(.pmvis) .sheet{view-transition-name:hero}
+::view-transition-group(hero),::view-transition-group(stage){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+::view-transition-old(hero),::view-transition-new(hero),::view-transition-old(stage),::view-transition-new(stage){animation:none;mix-blend-mode:normal;height:100%;object-fit:cover}
+.hhead .seg{display:flex}.hhead .sg{flex:1;padding:0 8px;min-width:0}
+@media(min-width:1000px){.shelf{grid-template-columns:repeat(7,1fr);gap:26px 20px}}

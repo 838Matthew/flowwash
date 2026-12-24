@@ -168,6 +168,7 @@ return `<div class="scr"><h1 class="big">You</h1><p class="lead">Every drawing y
 ${fresh?`<div class="hero2 yhero"><div class="hpic"><img src="img/lsn/qsea-4.webp" alt=""></div><div class="hbody2"><div class="eyebrow acc">Your wall</div><h2>Your first painting goes here</h2><p>Every drawing and painting you finish lands on this page, beside the picture you painted from.</p><button class="btn full big2" data-act="bgo">${IC.play}Start painting</button></div></div>`
 :`<div class="ysum">${[[st,st==1?'day streak':'day streak'],[bs,'best streak'],[cnt,cnt==1?'drawing':'drawings'],[aa.length||ml.length,(aa.length||ml.length)==1?'painting':'paintings']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
 <div class="card panel yheat"><div class="shead"><div class="eyebrow">Last 13 weeks</div><span class="note">Level: <b style="color:var(--ink)">${LV[S.lv]}</b></span></div><div class="heat">${heat()}</div></div>`}
+${keepCard()}
 <div class="shead ysh"><h2 class="sub">Postcard albums</h2><span class="note">${albums().reduce((t,a)=>t+aStats(a).n,0)} collected</span></div><p class="note" style="margin:0 0 4px">Every drawing you mark as drawn becomes a postcard.</p>${shelf()}
 ${aa.length>1?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-att="${esc(aa[aa.length-1].k)}" alt=""><figcaption>First · ${ddmm(aa[aa.length-1].d)}</figcaption></figure><figure><img class="sheet" data-att="${esc(aa[0].k)}" alt=""><figcaption>Latest · ${ddmm(aa[0].d)}</figcaption></figure></div>`:''}
 ${!aa.length&&first&&last&&first[0]!=last[0]?`<h2 class="sub">Day one and now</h2><div class="pair ba"><figure><img class="sheet" data-my="${first[0]}" alt=""><figcaption>First · ${first[1].d.slice(8)}/${first[1].d.slice(5,7)}</figcaption></figure><figure><img class="sheet" data-my="${last[0]}" alt=""><figcaption>Latest · ${last[1].d.slice(8)}/${last[1].d.slice(5,7)}</figcaption></figure></div>`:''}
@@ -346,7 +347,7 @@ const isDone=(k,i)=>k=='m'?!!MAST[MS[i].k]:k=='b'?!!BAS[BX[i].k]:k=='q'?!!BAS[QX
 const ttl=(k,i)=>k=='m'?MS[i].n:k=='b'?BX[i].t:k=='q'?QX[i].t:k=='w'?WX[i].t:L[i][0];
 function lintro(){const k=S.lk,i=S.li,o=LK(),st=stepsOf(k,i),hero=heroOf(k,i,o),bq=BQ(k),qn=k=='q'?qNeed(o.k):0;
  const tot=st.reduce((a,s)=>a+(+s[3]||0),0);
- return `<div class="scr lsn lin"><button class="back" data-act="lback">‹ Learn</button>
+ return `<div class="scr lsn lin"><button class="back" data-act="lback">‹ ${S.lfrom=='you'?'You':S.lfrom=='today'?'Today':'Learn'}</button>
 <div class="lgrid"><div class="lhero">${hero?`<img class="sheet" src="${hero}" alt="">`:`<div class="lblank">${k=='m'?'':'Day '+(i+1)}</div>`}</div>
 <div class="ltext"><div class="eyebrow acc">${bq?kindLbl(k,i,o)+(k=='b'?' · '+o.st:''):k=='m'?'Masters course · '+o.d:'Day '+(i+1)+' · Week '+(WK(i)+1)+': '+WEEKS[WK(i)]+' · from '+o.by}</div>
 <h1 class="big title" style="font-weight:500;margin-top:8px">${k=='m'?esc(o.n):esc(o.t)}</h1>${k=='m'?`<h2 class="ltag">${esc(o.t)}</h2>`:''}
@@ -369,7 +370,7 @@ function wireStep(){const w=$('#lsw');if(w){let x0=null,y0=0;w.addEventListener(
  $$('img[data-lk]').forEach(im=>{const lk=im.dataset.lk,ak=S.lattK&&attGet(lk,S.lattK)?S.lattK:null;IDB.get(ak||lk).then(b=>{if(b){im.src=URL.createObjectURL(b);im.hidden=false;im.parentElement.classList.add('has')}})});fillAtt()}
 function nextBtn(k,i){const n=i+1;if(k=='m'){if(!MS[n])return '';return `<button class="btn ghost full lnx" style="margin-top:10px" data-act="msn" data-i="${n}" ${isDone(k,i)?'':'hidden'}>Next: ${esc(MS[n].n)} ${I.arrow}</button>`}
  if(n>=L.length)return '';return `<button class="btn ghost full lnx" style="margin-top:10px" data-act="lsn" data-i="${n}" ${isDone(k,i)?'':'hidden'}>Next: Day ${n+1} · ${esc(L[n][0])} ${I.arrow}</button>`}
-function lFinish(btn){const k=S.lk,i=S.li;setTimeout(()=>{const nx=$('.lnx');if(nx){nx.hidden=false;nx.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,1.3,.4,1)'})}},400);if(k=='m'){const o=MS[i],was=!!MAST[o.k];MAST[o.k]=dk(todayD());save('fw.masters',MAST);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('M','M:'+o.k,`img/lsn/${o.k}-4.webp`,$('.lpair img'),o.n)}
+function lFinish(btn){const k=S.lk,i=S.li;kRec();setTimeout(()=>{const nx=$('.lnx');if(nx){nx.hidden=false;nx.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,1.3,.4,1)'})}},400);if(k=='m'){const o=MS[i],was=!!MAST[o.k];MAST[o.k]=dk(todayD());save('fw.masters',MAST);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('M','M:'+o.k,`img/lsn/${o.k}-4.webp`,$('.lpair img'),o.n)}
  else{const was=!!course[i];course[i]=dk(todayD());save('fw.course',course);done[dk(todayD())]=true;save('fw.done',done);btn.innerHTML=I.check+'Finished';if(!was)earnKey('C','C:'+i,courseThumb(i),$('.lpair img'),'Day '+(i+1))}}
 function zoomImg(im){const r=im.getBoundingClientRect(),ov=document.createElement('div');ov.className='pcov zoomov';const W=Math.min(innerWidth*.96,(innerHeight-40)*im.naturalWidth/im.naturalHeight),H=W*im.naturalHeight/im.naturalWidth,x=(innerWidth-W)/2,y=(innerHeight-H)/2;
  ov.innerHTML=`<img class="sheet" src="${im.src}" style="position:absolute;left:${x}px;top:${y}px;width:${W}px;height:${H}px;transform-origin:0 0">`;document.body.appendChild(ov);const z=ov.firstChild;
@@ -395,6 +396,14 @@ const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/>
  photo:'<svg class="i" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 012-2h2.5l1.5-2h5l1.5 2h2.5a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/></svg>'};
 function tabbar(){const pop=S._tab&&S._tab!=S.scr;S._tab=S.scr;return `<nav class="tabbar" aria-label="Tabs">${TABS.map(t=>`<button class="tab ${S.scr==t[0]?'on'+(pop?' pop':''):''}" data-act="scr" data-i="${t[0]}" ${S.scr==t[0]?'aria-current="page"':''}>${IC[t[0]]}<span>${t[1]}</span></button>`).join('')}</nav>`}
+/* Sunday keeper: one 30-minute painting a week, chosen from what he has learned, kept side by side */
+const KPOOL=[['q',1],['m',0],['q',0],['m',1],['m',5],['m',4],['m',2],['m',9],['m',3],['m',6],['m',8],['m',7]];let KEEP=load('fw.keep',{});
+const kSun=d=>addD(d,(7-d.getDay())%7),kWeek=d=>Math.round((kSun(d)-new Date(2026,11,27))/864e5/7),kOf=w=>{const n=KPOOL.length,[k,i]=KPOOL[((w%n)+n)%n],o=k=='m'?MS[i]:QX[i];return{k,i,o,w,key:'L:'+k+':'+o.k,sun:dk(addD(new Date(2026,11,27),w*7)),t:k=='m'?MS[i].n.split(' ').pop()+': '+MS[i].t:o.t}};
+const kRec=()=>{if(!S.keep)return;const c=kThis();if(S.keep==c.sun&&S.lk==c.k&&S.li==c.i){KEEP[c.sun]={k:c.k,i:c.i,t:Date.now()};save('fw.keep',KEEP)}S.keep=null},kThis=()=>kOf(kWeek(todayD())),kMine=c=>{const s=new Date(c.sun+'T00:00:00').getTime(),a=attOf(c.key).filter(x=>x.t>=s-6*864e5&&x.t<s+2*864e5);return a[0]};
+function keepCard(){const c=kThis(),dn=KEEP[c.sun],sd=todayD().getDay(),when=sd==0?'Today':sd==6?'Tomorrow':'This Sunday',past=[];for(let w=c.w;w>=Math.max(0,c.w-11);w--){const x=kOf(w),m=kMine(x);if(m||KEEP[x.sun])past.push([x,m])}
+ return `<div class="shead ysh"><h2 class="sub">Sunday keepers</h2><span class="note">${Object.keys(KEEP).length} kept</span></div><p class="note" style="margin:0 0 12px">One unhurried painting a week, chosen from what you have learned. They line up here so you can see yourself improve.</p>
+<div class="kcard"><img src="${heroOf(c.k,c.i,c.o)}" alt=""><div class="kb"><div class="eyebrow acc">${dn?'Kept this week':when}</div><h3>${esc(c.t)}</h3><p>${esc(c.k=='m'?c.o.idea||c.o.why||'':c.o.why||'')}</p><button class="btn ${dn?'ghost':''} sm" data-act="keep">${dn?'Paint it again':'Start your keeper'}</button></div></div>
+${past.length?`<div class="krow">${past.map(([x,m])=>`<figure>${m?`<img class="sheet" data-att="${esc(m.k)}" alt="">`:`<img class="sheet ex" src="${heroOf(x.k,x.i,x.o)}" alt="">`}<figcaption><b>Week ${x.w+1}</b>${new Date(x.sun+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</figcaption></figure>`).join('')}</div>`:''}`}
 function heroOf(k,i,o){return k=='m'?`img/lsn/${o.k}-4.webp`:k=='b'?limg(o.see):limg(o.hero)}
 /* paints become swatches; everything else stays as words, without repeating the paint names */
 function needCard(nd){if(!nd)return '';const sents=nd.split(/(?<=\.)\s+/),neg=x=>/^(leave|no |don.t|do not|skip|avoid)/i.test(x),ch=paintChips(sents.filter(x=>!neg(x)).join(' '));
@@ -510,7 +519,7 @@ function today(){const t=todayD(),fi=figFor(t),f=F[fi],bi=bNext(),bx=bi<0?null:B
  :nl>=0?`<article class="hero2"><button class="hpic" data-act="lsn" data-i="${nl}"><img src="${courseThumb(nl)}" alt=""></button><div class="hbody2"><div class="eyebrow acc">Course · Day ${nl+1} of 30</div><h2 class="title">${esc(L[nl][0])}</h2><p>${esc(L[nl][2])}</p><button class="btn full big2" data-act="lsn" data-i="${nl}">${IC.play}Start</button></div></article>`:'';
  return `<div class="scr today2"><header class="thead2"><div><div class="eyebrow">${longD(t)}</div><h1 class="big">${greet()}</h1></div><div class="wdots" aria-label="This week: ${nw} of 7 days painted">${dots}</div></header>
 ${hero}${pathBar()}
-${WAY?`<button class="drow" data-act="wayday"><img src="${TH(f)}" alt=""><span><em class="eyebrow acc">Your way</em><b class="title">${esc(f[1])}</b><small>${WAYS[WAY]}: ${WAYDO[WAY][0].toLowerCase()}</small></span>${I.arrow}</button>`:''}
+${(()=>{const d=todayD().getDay(),c=kThis();if(!(d==0||d==5||d==6)||KEEP[c.sun])return '';return `<button class="drow" data-act="keep"><img src="${heroOf(c.k,c.i,c.o)}" alt=""><span><em class="eyebrow acc">${d==0?"Today's keeper":"Sunday keeper"}</em><b class="title">${esc(c.t)}</b><small>Take your time with it. It goes beside last week's.</small></span>${I.arrow}</button>`})()}${WAY?`<button class="drow" data-act="wayday"><img src="${TH(f)}" alt=""><span><em class="eyebrow acc">Your way</em><b class="title">${esc(f[1])}</b><small>${WAYS[WAY]}: ${WAYDO[WAY][0].toLowerCase()}</small></span>${I.arrow}</button>`:''}
 <button class="drow" data-act="warm"><img src="${TH(f)}" alt=""><span><em class="eyebrow">Today's drawing</em><b class="title">${esc(f[1])}</b><small>2-minute line warm-up · Spark</small></span>${I.arrow}</button>
 ${needBackup()?`<div class="card more"><div><h3>Back up your progress</h3><span class="note">${load('fw.backup',null)?'It has been over a week.':'You have not made a backup yet.'} Takes a few seconds.</span></div><button class="btn sm" data-act="bkgo">Back up</button></div>`:''}
 <section class="tsec"><h2 class="sub">Daily drawing</h2><p class="note">One drawing a day at your level, <b>${LV[S.lv]}</b>. You can go back, not forward.</p><div class="days">${days}</div>
@@ -939,6 +948,7 @@ else if(a=='cal'){save('fw.pxcm',Math.max(30,Math.min(90,pxcm()+(+i)*.5)));rende
 else if(a=='gridt'){S.grid=!S.grid;save('fw.grid',S.grid);render(true)}
 else if(a=='phfs'){S.phfs=!S.phfs;render(true)}
 else if(a=='ladder'){ladder()}
+else if(a=='keep'){const c=kThis();S.keep=c.sun;if(c.k=='m'){lStop();S.lk='m';S.li=c.i;S.lfrom=S.scr;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}else bStart(c.k,c.i)}
 else if(a=='mixx'){const m=$('#mixc');m&&m.classList.remove('on')}
 else if(a=='theme'){pick(t);save('fw.theme',i);setTimeout(applyTheme,120)}
 else if(a=='bgo')bStart('b',+i,0)
@@ -951,7 +961,7 @@ else if(a=='hx')closeHelp()
 else if(a=='speak')speak()
 else if(a=='bck'){const j=+i;S.bck=S.bck||[];S.bck[j]=!S.bck[j];t.setAttribute('aria-pressed',!!S.bck[j]);haptic(6)}
 else if(a=='bfeel'){pick(t);S.bfeel=+i}
-else if(a=='bfin'){const k0=S.lk,i0=S.li,o0=LK(),was=!!BAS[o0.k];bFinish();lStop();S.scr=S.lfrom&&['today','learn'].includes(S.lfrom)?S.lfrom:'today';render();if(!was&&!RM.matches)celebrate(k0,i0,o0);else setTimeout(()=>toastT('Saved. See you tomorrow.'),500)}
+else if(a=='bfin'){const k0=S.lk,i0=S.li,o0=LK(),was=!!BAS[o0.k];kRec();bFinish();lStop();S.scr=S.lfrom&&['today','learn'].includes(S.lfrom)?S.lfrom:'today';render();if(!was&&!RM.matches)celebrate(k0,i0,o0);else setTimeout(()=>toastT('Saved. See you tomorrow.'),500)}
 else if(a=='bnext'){bFinish();bStart(S.lk,S.li+1,0)}
 else if(a=='wsn')bStart('w',+i)
 else if(a=='wayday'&&WAY){const t0=todayD(),w=WAYDO[WAY];S.from='today';practise([figFor(t0)],0,{lv:w[1],tm:w[2],key:dk(t0)})}
@@ -959,7 +969,7 @@ else if(a=='wgo')bStart('w',+i,0)
 else if(a=='way'){WAY=t.dataset.i;save('fw.way',WAY);const sc=$('.scr'),y=sc?sc.scrollTop:0;render(true);const s2=$('.scr');s2&&(s2.scrollTop=y);haptic(10)}
 else if(a=='lclose'){lStop();if((BQ(S.lk))&&S.lfrom=='today'){S.scr='today';render()}else{S.scr='lintro';render()}}
 else if(a=='lsn'){lStop();S.lfrom=S.scr;S.lk='c';S.li=+i;S.lsn=+i;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}
-else if(a=='msn'){lStop();S.lk='m';S.li=+i;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}
+else if(a=='msn'){lStop();if(S.scr!='lintro'&&S.scr!='lstep')S.lfrom=S.scr;S.lk='m';S.li=+i;S.scr='lintro';render();$('.scr')&&($('.scr').scrollTop=0)}
 else if(a=='lstep'){S.ls=+i;S.ldir=1;S.scr='lstep';render();$('.scr')&&($('.scr').scrollTop=0)}
 else if(a=='lintro'){lStop();S.scr='lintro';render()}
 else if(a=='lnext')lGo(1)
@@ -968,7 +978,7 @@ else if(a=='ltimer')lTimer(+i)
 else if(a=='lzoom')zoomImg(t)
 else if(a=='lfin')lFinish(t)
 else if(a=='lgo2'){lStop();const g=S.lk=='m'?MS[S.li].go:L[S.li][4]||'';if(g=='sw'){S.ls=0;render()}else lessonGo(S.lk=='c'?S.li:-1,g)}
-else if(a=='lback'){lStop();S.scr='learn';render()}
+else if(a=='lback'){lStop();S.scr=S.scr=='lintro'&&['you','today'].includes(S.lfrom)?S.lfrom:'learn';render()}
 else if(a=='lgo')lessonGo(+i);
 else if(a=='sprsel'){pick(t);S.sprSel=+i}
 else if(a=='ldone'){course[+i]=dk(todayD());save('fw.course',course);done[dk(todayD())]=true;save('fw.done',done);t.innerHTML=I.check+'Done. Nice work';setTimeout(()=>{if(+i<29){S.lsn=+i+1;render()}},900)}

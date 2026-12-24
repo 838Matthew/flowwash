@@ -737,3 +737,13 @@ canvas.pan{touch-action:none;cursor:grab}
 .lb.ok span{background:rgba(142,164,255,.18);color:#8EA4FF}.lb.ok span .i{width:13px;height:13px}.lb.off span{background:rgba(255,140,90,.18);color:#ff9a6a}
 .ladkey{font-size:11.5px!important;margin:8px 0 0}.ladkey i{display:inline-block;width:16px;border-top:2px dashed #8EA4FF;vertical-align:middle;margin-right:4px}
 [data-theme=chalk] .ladc{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}[data-theme=chalk] .lbt{background:rgba(0,0,0,.04)}[data-theme=chalk] .ladov{background:rgba(0,0,0,.3)}
+/* Sunday keepers */
+.kcard{display:flex;gap:16px;align-items:stretch;background:var(--card,#1b1b1e);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.kcard>img{width:38%;max-width:260px;object-fit:cover;background:#F2EEE6;flex:none}
+.kcard .kb{padding:16px 16px 16px 0;min-width:0}.kcard h3{font-family:'New York','Iowan Old Style',Georgia,serif;font-weight:500;font-size:19px;line-height:1.2;margin:4px 0 6px}
+.kcard p{font-size:13px;line-height:1.45;color:var(--ink2,rgba(244,241,234,.7));margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.krow{display:grid;grid-auto-flow:column;grid-auto-columns:120px;gap:12px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 6px;scroll-padding:0 20px;scrollbar-width:none}.krow::-webkit-scrollbar{display:none}
+.krow figure{margin:0}.krow img{width:120px;height:90px;object-fit:cover;border-radius:4px;background:#F2EEE6;box-shadow:0 6px 16px rgba(0,0,0,.3)}.krow img.ex{opacity:.45;filter:grayscale(.4)}
+.krow figcaption{font-size:11px;color:var(--ink2,rgba(244,241,234,.6));margin-top:6px}.krow figcaption b{display:block;color:var(--ink,#F4F1EA);font-size:12px}
+@media(max-width:420px){.kcard{flex-direction:column;gap:0}.kcard>img{width:100%;max-width:none;aspect-ratio:16/9}.kcard .kb{padding:14px 16px 16px}}
+[data-theme=chalk] .kcard{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}

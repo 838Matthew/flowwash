@@ -140,5 +140,46 @@ three:[
   ['f:bt03r1:1','Lay them out','Put all six pictures side by side. Photograph them together if you like.',0,'Do not judge the skill. Notice which one you enjoyed making.'],
   ['f:ms02r1:1','Pick your way','On the next screen, choose the way you enjoyed most. From tomorrow, your daily lesson leads with it.',0,'There is no wrong answer. You can change it any time.']]}
 ],
+/* Oil pastel basics (26 Dec): for a complete beginner with the Sennelier 12 introductory set. Step tag r = pressure 1-5.
+   Methods from beginner teachers: light pressure first and heavy last, finger blending for smooth gradients (Smitha Rao), sky gradients over a horizon (Michelle Gooi), layering to mix, scratching through, white last. Pictures: img/lsn/op-*. */
+pastel:[
+ {k:'p1',t:'Meet your pastels',min:5,why:'Oil pastels are like soft, creamy crayons. How hard you press changes everything, so start by feeling it.',need:'Orange and Delft Blue. A5 paper taped down, kitchen roll or baby wipes.',hero:'op-12',steps:[
+  ['','Set up','Tape your paper to the table or a board on all four sides. Put kitchen roll or baby wipes beside you. Oil pastel never dries, so keep a scrap of paper under your hand to stop smudges.',0,'Paper flat and taped, wipes ready.'],
+  ['op-11','Three pressures','Take Orange (fourth from the top in the box). Hold it near the tip like a pencil. Draw a stripe as gently as stroking a cat: pressure 1. Under it, press as if writing your name: pressure 3. Under that, press firmly until no paper shows: pressure 5.',0,'Speckled, then half covered, then solid and shiny.',{r:3}],
+  ['op-12','Side and tip','Peel back a little of the paper sleeve on Delft Blue. Lay it on its side and drag it sideways for one wide band. Then use the tip to draw three thin wavy lines.',0,'One wide soft band, three thin lines.',{r:2}],
+  ['op-12','Wipe the tip','Pastels pick up other colours as you work. Before each new colour, rub the tip on kitchen roll until it shows its true colour again. Do this every time.',0,'Clean colour on every stroke.']]},
+ {k:'p2',t:'The pressure ladder',min:5,why:'Five squares, one colour, five pressures. Once your hand knows these, every picture gets easier.',need:'Delft Blue, a pencil.',hero:'op-23',steps:[
+  ['op-21','Five boxes','With a pencil, draw five boxes in a row, each about the size of a stamp. Fill the first with Delft Blue at pressure 1: barely touching, so the paper sparkles through.',0,'Mostly paper with blue speckles.',{r:1}],
+  ['op-22','Boxes 2, 3 and 4','Box 2 at pressure 2, a little firmer. Box 3 at pressure 3. Box 4 at pressure 4, firm enough that only tiny white dots are left. Short sideways strokes, all the same direction.',0,'Each box clearly darker than the last.',{r:3}],
+  ['op-23','Box 5','Press hard and go over it twice. Pressure 5 is thick and shiny, with no paper showing at all.',0,'Solid, glossy blue.',{r:5}],
+  ['op-23','Check it','Look at all five. If two look the same, go back over the second one a little harder. Then photograph it and use Check your ladder on the next screen.',0,'Five clear steps from pale to rich.']]},
+ {k:'p3',t:'Two colours, one blend',min:10,why:'A smooth change from yellow to orange is the start of every sunset. Your finger does the magic.',need:'Lemon Yellow, Orange, kitchen roll.',hero:'op-34',steps:[
+  ['op-31','Yellow first','Lemon Yellow (sixth from the top). Light sideways strokes, pressure 2, over the left two thirds of a box about the size of a postcard.',0,'Even pale yellow, paper still showing.',{r:2}],
+  ['op-32','Orange from the other side','Orange, pressure 2, over the right two thirds. The two colours overlap in the middle.',0,'Orange covering the right side and the middle.',{r:2}],
+  ['op-33','Light over dark','Go back over the middle with Lemon Yellow, pressure 3. A lighter colour on top pulls the two together. Wipe the tip first.',0,'The middle turns a warm yellow-orange.',{r:3}],
+  ['op-34','Blend with your finger','Wipe your finger dry. Rub small circles across the middle, then long sideways strokes from yellow into orange. Wipe your finger, then smooth from orange back into yellow.',0,'No line where the colours meet.']]},
+ {k:'p4',t:'Mixing by layering',min:10,why:'Your box has no pink, purple or grey. You make them by layering one colour over another.',need:'Lemon Yellow, Delft Blue, Red, White.',hero:'op-42',steps:[
+  ['op-41','First layer light','Draw four boxes. Fill the first with Lemon Yellow at pressure 2. Keep it light: a heavy first layer is too slippery for anything to stick on top.',0,'Pale yellow with paper showing.',{r:2}],
+  ['op-42','Green, orange, purple, pink','Over the yellow, add Delft Blue at pressure 2 to make green. Box 2: Lemon Yellow, then Red, makes orange-red. Box 3: Red, then Delft Blue, makes purple. Box 4: Red, then White at pressure 4, makes pink.',0,'Four new colours your box does not have.',{r:2}],
+  ['op-42','The golden rule','Light pressure first, heavy last. Once a patch is heavy and shiny, more colour will slide around instead of mixing. Write it at the top of your page.',0,'Light first, heavy last.']]},
+ {k:'p5',t:'Marks that make things',min:10,why:'Flowers, grass, trees and shadows are just four marks. Learn them and you can draw a whole garden.',need:'Red, Lemon Yellow, White, Dark Green, Cinnabar Green, Dark Brown, French Ultramarine.',hero:'op-54',steps:[
+  ['op-51','Dots for flowers','Tap the tip straight down on the paper, pressure 4. Red, Lemon Yellow and a few White dots, in a loose cloud.',0,'Round dots, not dashes.',{r:4}],
+  ['op-52','Flicks for grass','Cinnabar Green (the brighter green). Start at the bottom and flick upwards fast, lifting as you go, so each blade ends in a point. Add a few Dark Green flicks between them.',0,'Thin pointed blades, all slightly different.',{r:3}],
+  ['op-53','Little loops for trees','Dark Green, then Cinnabar Green: small scribbled loops in a bunch, like a cauliflower. Add a short Dark Brown trunk underneath.',0,'Bumpy round tree tops.',{r:3}],
+  ['op-54','Lines for shadow','French Ultramarine (the dark navy). Short parallel lines in one direction, then cross them in the other direction. The closer the lines, the darker the shadow.',0,'A woven patch of shadow.',{r:2}]]},
+ {k:'p6',t:'Scratch it out',min:10,why:'Bright colour hidden under dark, then scratched back out. Instant stars, grass and fireworks.',need:'Lemon Yellow, Red, Orange, Light Blue, French Ultramarine, Black, a cocktail stick or the end of a paperclip.',hero:'op-63',steps:[
+  ['op-61','Bright underneath','Fill a postcard-sized box with Lemon Yellow at pressure 5. Across the top third, add patches of Red, Orange and Light Blue, also pressure 5.',0,'Thick, shiny, bright colour, no paper showing.',{r:5}],
+  ['op-62','Dark on top','Cover the whole box with French Ultramarine at pressure 5, then go over it lightly with Black.',0,'All the bright colour hidden.',{r:5}],
+  ['op-63','Scratch','With a cocktail stick, scratch little stars in the top, grass flicks along the bottom, and a spiral in the middle. Wipe the wax off the stick now and then.',0,'Bright lines glowing out of the dark.']]},
+ {k:'p7',t:'Light on top',min:5,why:'There is no paper left to save on a heavy area, so the brightest lights go on last, thick and white.',need:'Light Blue, French Ultramarine, White.',hero:'op-72',steps:[
+  ['op-71','Sky and sea','Light Blue across the top quarter, pressure 4. French Ultramarine below it, pressure 4.',0,'Two solid bands.',{r:4}],
+  ['op-72','Sparkles and a paler sky','White over the Light Blue, pressure 3: the sky turns paler. Then wipe the tip and press short White dashes onto the sea, pressure 5.',0,'Pale sky and bright white sparkles on dark water.',{r:5}]]},
+ {k:'p8',t:'Your first picture: sunset over the sea',min:15,why:'Everything you have learned in one small picture. It always looks good, so enjoy it.',need:'Pencil, Lemon Yellow, Orange, Red, Delft Blue, French Ultramarine, Dark Brown, Black, White. Paper taped down.',hero:'op-85',steps:[
+  ['op-81','The horizon','With a pencil, draw one light straight line across, about a third of the way up the paper.',0,'One faint line. That is the sea\'s edge.'],
+  ['op-82','Sky in three bands','Lemon Yellow just above the line, pressure 2. Orange above that, overlapping it. Red at the very top, pressure 1. A touch of Delft Blue in the top corners.',0,'Three soft bands, paper still showing.',{r:2}],
+  ['op-83','Blend the sky, add the sea','Go over each join with the lighter colour, then blend with your finger in long sideways strokes. Below the line: Delft Blue, pressure 3, then French Ultramarine at the bottom, pressure 4.',0,'A glowing sky and a deep sea.',{r:3}],
+  ['op-84','A dark headland','On the left, draw a hill sitting on the horizon. Fill it with Dark Brown at pressure 5, then a little Black over it.',0,'A solid dark shape against the glow.',{r:5}],
+  ['op-85','Sun, sparkle and birds','Lemon Yellow sun, then a White dab in its middle, pressure 5. Short White and yellow dashes straight down the sea under it. Three tiny Black V birds with the tip. Then stop.',0,'A bright path of light on the water.',{r:5}]]}
+],
 unlock:{q_sea5:['b3','b5'],q_sunset15:['b7','b8']}
 };
